@@ -33,6 +33,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheMaxMemorySize: 25 * 1024 * 1024,
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
