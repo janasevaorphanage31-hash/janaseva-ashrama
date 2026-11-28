@@ -1,0 +1,23 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    # Runs every 10 minutes to prevent Render free container from sleeping
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Ping Janaseva Ashrama Health Endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Origin
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://www.janasevaashrama.org/api/health)
+          echo "Health check HTTP status: $STATUS"
+          if [ "$STATUS" -eq 200 ]; then
+            echo "Service is healthy and active."
+          else
+            echo "Warning: Received HTTP $STATUS"
+          fi
