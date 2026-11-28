@@ -17,9 +17,9 @@ export const pool =
   globalForDb.__arenaNextJsPostgresqlPool ??
   new Pool({
     connectionString: databaseUrl,
-    max: Number(process.env.DB_POOL_MAX || 10),
-    idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: 5_000,
+    max: Number(process.env.DB_POOL_MAX || 3),
+    idleTimeoutMillis: 5_000,
+    connectionTimeoutMillis: 3_000,
     allowExitOnIdle: true,
   });
 
