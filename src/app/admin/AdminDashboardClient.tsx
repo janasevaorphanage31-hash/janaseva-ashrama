@@ -36,16 +36,12 @@ const AdminMarketingHub = dynamic(
   () => import("@/components/admin/AdminMarketingHub").then((m) => m.AdminMarketingHub),
   { ssr: false, loading: AdminTabSkeleton }
 );
-const AdminTelecallerCRM = dynamic(
-  () => import("@/components/admin/AdminTelecallerCRM").then((m) => m.AdminTelecallerCRM),
-  { ssr: false, loading: AdminTabSkeleton }
-);
 const WhatsAppDashboard = dynamic(
   () => import("@/components/admin/whatsapp/WhatsAppDashboard").then((m) => m.WhatsAppDashboard),
   { ssr: false, loading: AdminTabSkeleton }
 );
 
-type Tab = "analytics" | "crm" | "whatsapp" | "telecallers" | "subscriptions" | "marketing" | "celebrations" | "content" | "media" | "catalogs" | "documents" | "community" | "team";
+type Tab = "analytics" | "crm" | "whatsapp" | "subscriptions" | "marketing" | "celebrations" | "content" | "media" | "catalogs" | "documents" | "community" | "team";
 
 interface AdminDashboardProps {
   initialSession: {
@@ -128,7 +124,6 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
       "analytics",
       "crm",
       "whatsapp",
-      "telecallers",
       "subscriptions",
       "marketing",
       "celebrations",
@@ -154,9 +149,8 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
     }
   }
 
-  // Unified 6-Module Workspace Mapping (Mobile-First Architecture)
+  // Unified Workspace Mapping (Customer & Website-First Architecture)
   const primaryModule = useMemo(() => {
-    if (activeTab === "telecallers") return "calling";
     if (activeTab === "crm" || activeTab === "subscriptions" || activeTab === "documents") return "donations";
     if (activeTab === "whatsapp") return "whatsapp";
     if (activeTab === "team") return "team";
@@ -173,9 +167,8 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
     return "overview";
   }, [activeTab]);
 
-  function handleModuleSwitch(module: "overview" | "calling" | "donations" | "whatsapp" | "team" | "ashrama") {
+  function handleModuleSwitch(module: "overview" | "donations" | "whatsapp" | "team" | "ashrama") {
     if (module === "overview") handleTabChange("analytics");
-    else if (module === "calling") handleTabChange("telecallers");
     else if (module === "donations") {
       if (activeTab !== "crm" && activeTab !== "subscriptions" && activeTab !== "documents") {
         handleTabChange("crm");
@@ -2064,7 +2057,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none py-0.5">
           {[
             { id: "overview", label: "📊 Overview" },
-            { id: "calling", label: "📞 Calling CRM" },
             { id: "donations", label: "💳 Donations & 80G" },
             { id: "whatsapp", label: "💬 WhatsApp Hub" },
             { id: "ashrama", label: "⚙️ Ashrama Ops" },
@@ -2299,19 +2291,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   </div>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => handleTabChange("telecallers")}
-                  className="group flex items-center gap-3 rounded-2xl bg-white p-3 text-left border border-teal-900/10 shadow-xs hover:border-teal-700 hover:bg-cream/40 transition active:scale-95 cursor-pointer"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-xl text-sky-700">
-                    📞
-                  </span>
-                  <div className="min-w-0">
-                    <span className="font-bold text-xs sm:text-sm text-teal-950 block truncate">Calling CRM</span>
-                    <span className="text-[10px] text-teal-900/60 block truncate">15 Callers · Leads</span>
-                  </div>
-                </button>
 
                 <button
                   type="button"
@@ -3667,10 +3646,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
         </div>
       )}
 
-      {/* ==================== ANTIGRAVITY 15 TELECALLER CRM TAB ==================== */}
-      {activeTab === "telecallers" && (
-        <AdminTelecallerCRM />
-      )}
 
       {/* ==================== RECURRING AUTO-PAY & MRR TAB ==================== */}
       {activeTab === "subscriptions" && (
@@ -10023,18 +9998,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
             <span className="text-[10px] tracking-tight">Pulse</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleModuleSwitch("calling")}
-            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition min-w-[54px] min-h-[44px] cursor-pointer ${
-              primaryModule === "calling"
-                ? "text-teal-950 font-black bg-teal-900/10 ring-1 ring-teal-900/15"
-                : "text-teal-950/60 hover:text-teal-950 font-medium"
-            }`}
-          >
-            <span className="text-lg">📞</span>
-            <span className="text-[10px] tracking-tight">Calls</span>
-          </button>
 
           <button
             type="button"

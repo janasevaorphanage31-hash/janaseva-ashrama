@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
-import { recordPaymentAttribution } from "@/lib/antigravity-crm";
+import { db, ensureDbSchema } from "@/db";
+import { donations } from "@/db/schema";
+import { eq } from "drizzle-orm";
 import {
   checkoutSignatureValid,
   subscriptionSignatureValid,
   fetchRazorpayPayment,
   captureRazorpayPayment,
+  markPaid,
   razorpayConfigured,
 } from "@/lib/payments";
 import { clean, clientIp, rateLimit } from "@/lib/server-utils";
@@ -98,38 +101,29 @@ export async function POST(req: Request) {
       );
     }
 
-    // 2. Synchronize attribution into BOTH agDonations and donations
+    // 2. Synchronize attribution into public donations table
+    await ensureDbSchema();
     const finalTxnId = paymentId || `pay_sim_${Date.now()}`;
     const finalOrderId = orderId || (subscriptionId ? `sub_${subscriptionId}` : `order_${Date.now()}`);
     const finalAmount = amount && !isNaN(amount) && amount > 0 ? amount : 1000;
 
-    await recordPaymentAttribution({
-      txnId: finalTxnId,
-      gatewayOrderId: finalOrderId,
-      amount: finalAmount,
-      callerRefId,
-      leadId,
-      donorName,
-      donorPhone,
-      donorEmail,
-      metadata: {
-        occasion,
-        prayerNote,
-        donorPan,
-        frequency,
-        subscriptionId: subscriptionId || null,
-        clientVerified: true,
-        verifiedAt: new Date().toISOString(),
-      },
-    });
+    if (orderId) {
+      const [existing] = await db
+        .select()
+        .from(donations)
+        .where(eq(donations.razorpayOrderId, orderId))
+        .limit(1);
+
+      if (existing) {
+        await markPaid(existing.id, finalTxnId);
+      }
+    }
 
     return NextResponse.json({
       success: true,
       txnId: finalTxnId,
       orderId: finalOrderId,
       amount: finalAmount,
-      callerRefId,
-      attributedTo: callerRefId,
     });
   } catch (err: any) {
     console.error("[CHECKOUT VERIFY ERROR]", err);
