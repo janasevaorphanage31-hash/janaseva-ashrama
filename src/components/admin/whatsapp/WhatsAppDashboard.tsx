@@ -37,10 +37,6 @@ export function WhatsAppDashboard({ initialSession, initialTab = "inbox" }: What
   const [contacts, setContacts] = useState<any[]>([]);
   const [contactsLoading, setContactsLoading] = useState(false);
   const [contactSearch, setContactSearch] = useState("");
-  const [newContactModal, setNewContactModal] = useState(false);
-  const [newPhone, setNewPhone] = useState("");
-  const [newName, setNewName] = useState("");
-  const [newLang, setNewLang] = useState("en");
 
   // Templates State
   const [templates, setTemplates] = useState<any[]>([]);
@@ -52,7 +48,7 @@ export function WhatsAppDashboard({ initialSession, initialTab = "inbox" }: What
   const [campaignsLoading, setCampaignsLoading] = useState(false);
   const [newCampaignModal, setNewCampaignModal] = useState(false);
   const [campName, setCampName] = useState("");
-  const [campPurpose, setCampPurpose] = useState("ANNADANA_APPEAL");
+  const [campPurpose] = useState("ANNADANA_APPEAL");
   const [campSegment, setCampSegment] = useState("ALL");
   const [campText, setCampText] = useState("");
   const [campTemplateName, setCampTemplateName] = useState("");

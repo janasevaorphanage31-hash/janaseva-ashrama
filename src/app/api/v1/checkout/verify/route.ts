@@ -17,8 +17,7 @@ export const dynamic = "force-dynamic";
 /**
  * Client Checkout Verification Endpoint
  * Validates Razorpay payment signature from client-side modal,
- * confirms capture status, and synchronizes attribution atomically into
- * both `ag_donations` (influencer/telecaller stats) and `donations` (public donor wall & 80G receipt).
+ * confirms capture status, and updates verified `donations` status.
  */
 export async function POST(req: Request) {
   try {
@@ -35,18 +34,7 @@ export async function POST(req: Request) {
     const paymentId = clean(body.paymentId || body.razorpay_payment_id, 64);
     const signature = clean(body.signature || body.razorpay_signature, 128);
     const subscriptionId = clean(body.subscriptionId || body.razorpay_subscription_id, 64);
-
-    const rawRef = clean(body.callerRefId || body.callerRef || "DIRECT", 32).toUpperCase();
-    const callerRefId = /^[A-Z0-9_-]+$/.test(rawRef) ? rawRef : "DIRECT";
-    const leadId = body.leadId ? Number(body.leadId) : null;
     const amount = Number(body.amount);
-    const donorName = clean(body.donorName, 80) || "Janaseva Supporter";
-    const donorPhone = clean(body.donorPhone, 20) || null;
-    const donorEmail = clean(body.donorEmail, 100) || null;
-    const donorPan = clean(body.donorPan, 10)?.toUpperCase() || null;
-    const occasion = clean(body.occasion, 50) || null;
-    const prayerNote = clean(body.prayerNote, 250) || null;
-    const frequency = clean(body.frequency, 20) || "onetime";
 
     const isProduction = process.env.NODE_ENV === "production";
     const allowDemo = process.env.ALLOW_DEMO_SEED === "true";

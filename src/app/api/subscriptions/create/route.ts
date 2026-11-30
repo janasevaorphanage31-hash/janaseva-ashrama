@@ -13,9 +13,6 @@ import { NAME_REGEX, PAN_REGEX } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 
-const MIN_MONTHLY = 50; // ₹50 min monthly pledge
-const MAX_MONTHLY = 100_000; // ₹1,00,000 max monthly pledge
-
 export async function POST(req: Request) {
   try {
     if (!rateLimit(`sub_crt:${clientIp(req)}`, 15, 10 * 60_000)) {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { donations, impactGifts } from "@/db/schema";
+import { donations } from "@/db/schema";
 import { markDemoPaid, razorpayConfigured } from "@/lib/payments";
 import { clean, clientIp, rateLimit } from "@/lib/server-utils";
 

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { BANGALORE_LOCALITIES, LocalityData } from "@/lib/locations-data";
+import { BANGALORE_LOCALITIES } from "@/lib/locations-data";
 import { SITE } from "@/lib/site";
 
 interface PageProps {

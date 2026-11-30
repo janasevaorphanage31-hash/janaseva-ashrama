@@ -45,7 +45,7 @@ export function CartProvider({ catalog, children }: { catalog: ImpactItem[]; chi
   const [donateInitialOccasion, setDonateInitialOccasion] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    // 1. Globally persist telecaller referral parameter (?ref=TCxx)
+    // 1. Persist campaign/partner referral parameter (?ref=CODE)
     if (typeof window !== "undefined") {
       try {
         const urlParams = new URLSearchParams(window.location.search);

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SITE } from "@/lib/site";
 import { track } from "@/lib/track";
 
 export interface CommunityMemberRow {

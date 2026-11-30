@@ -482,7 +482,7 @@ export function SiteContentManager({
               Live Daily Meals Status (Today at Janaseva)
             </h3>
             <p className="text-xs text-teal-900/60 mt-0.5">
-              Live daily meal tracker shown to visitors and telecallers. Update daily breakfast, lunch, snacks, and dinner menus, sponsor status, and amounts.
+              Live daily meal tracker shown to website visitors. Update daily breakfast, lunch, snacks, and dinner menus, sponsor status, and amounts.
             </p>
           </div>
 

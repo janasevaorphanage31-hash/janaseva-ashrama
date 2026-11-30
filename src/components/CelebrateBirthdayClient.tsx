@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "./CartProvider";
 import { formatINR, SITE } from "@/lib/site";
-import type { WishVideoItem, CelebrationPackageItem, SiteContentMap } from "@/lib/site-content";
+import type { WishVideoItem, SiteContentMap } from "@/lib/site-content";
 import { track } from "@/lib/track";
 import { trackViewContent, trackLead } from "@/lib/tracking";
 import {
@@ -18,18 +18,12 @@ import {
   sanitizePan,
   sanitizeName,
   NAME_REGEX,
-  EMAIL_REGEX,
-  PAN_REGEX,
 } from "@/lib/validation";
 import { ValidationErrorModal } from "./ValidationErrorModal";
 import {
-  BirthdayCakeIcon,
-  BlessingsHeartIcon,
-  FeastPlatterIcon,
   VisitAshramaIcon,
   CalendarSlotIcon,
   MapPinIcon,
-  TaxShieldIcon,
   WhatsAppStatusIcon,
   InstagramStoryIcon,
   TrendingSparkIcon,
@@ -146,7 +140,7 @@ export function CelebrateBirthdayClient({
   content?: Partial<SiteContentMap>;
   wishVideos?: WishVideoItem[];
 }) {
-  const { setCustom, setDedicatedAmount, openBottomDonate } = useCart();
+  const { setDedicatedAmount } = useCart();
   const rawPackages = content?.celebrationPackages;
   const packages: FeastPackage[] =
     rawPackages && rawPackages.length > 0

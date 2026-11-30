@@ -522,85 +522,9 @@ export const communityMembers = pgTable(
 
 /**
  * ============================================================================
- * ANTIGRAVITY CRM: 15 TELECALLERS & BIRTHDAY LEAD ATTRIBUTION SYSTEM
+ * DONATION ATTRIBUTION & CREATOR CAMPAIGNS
  * ============================================================================
  */
-
-export const agTelecallers = pgTable("ag_telecallers", {
-  callerId: text("caller_id").primaryKey(), // e.g. "TC01", "TC02" ... "TC15"
-  name: text("name").notNull(),
-  whatsappNumber: text("whatsapp_number").notNull(),
-  email: text("email").notNull().unique(),
-  passwordHash: text("password_hash").notNull(),
-  dailyQuota: integer("daily_quota").notNull().default(50),
-  isActive: boolean("is_active").notNull().default(true),
-  isWorkingToday: boolean("is_working_today").notNull().default(true),
-  attendanceDate: text("attendance_date"),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at").notNull().defaultNow(),
-});
-
-export const agLeads = pgTable(
-  "ag_leads",
-  {
-    leadId: serial("lead_id").primaryKey(),
-    stream: text("stream").notNull().default("DIRECT_DONOR"), // "PARENTS" | "DIRECT_DONOR"
-    name: text("name").notNull(), // Celebrant or Donor name
-    parentName: text("parent_name"), // For PARENTS stream
-    childName: text("child_name"), // For PARENTS stream
-    phone: text("phone").notNull(),
-    whatsappPhone: text("whatsapp_phone"), // Alternate WhatsApp number if different from calling SIM
-    email: text("email"),
-    dobDay: integer("dob_day").notNull(), // 1 - 31
-    dobMonth: integer("dob_month").notNull(), // 1 - 12 (leap-year agnostic)
-    assignedCallerId: text("assigned_caller_id").references(() => agTelecallers.callerId, { onDelete: "set null" }),
-    status: text("status").notNull().default("Pending"), // Pending | Interested | Rejected | Reschedule | Donated
-    dispositionReason: text("disposition_reason"), // Structured reason for disposition (cross-caller visibility)
-    preferredLanguage: text("preferred_language"), // Donor language preference (kn | en | hi | te | ta)
-    validationStatus: text("validation_status").notNull().default("UNVERIFIED"), // UNVERIFIED | VALID_INTERESTED | VALID_DONATED | VALID_CALLBACK | SOFT_REJECT | JUNK_INVALID
-    uploadBatchId: text("upload_batch_id"), // Unique batch session identifier for atomic rollback & audit tracking
-    lastDonationYear: integer("last_donation_year"),
-    lifetimeDonations: integer("lifetime_donations").notNull().default(0),
-    rescheduleDate: timestamp("reschedule_date"),
-    lastContactedAt: timestamp("last_contacted_at"),
-    createdAt: timestamp("created_at").notNull().defaultNow(),
-    updatedAt: timestamp("updated_at").notNull().defaultNow(),
-  },
-  (t) => [
-    index("ag_leads_dob_idx").on(t.dobMonth, t.dobDay),
-    index("ag_leads_assigned_idx").on(t.assignedCallerId, t.status),
-    index("ag_leads_phone_idx").on(t.phone),
-    index("ag_leads_stream_dob_idx").on(t.stream, t.dobMonth, t.dobDay, t.status),
-    index("ag_leads_validation_idx").on(t.validationStatus),
-    index("ag_leads_batch_idx").on(t.uploadBatchId),
-  ],
-);
-
-export const agCallLogs = pgTable(
-  "ag_call_logs",
-  {
-    logId: serial("log_id").primaryKey(),
-    leadId: integer("lead_id").notNull().references(() => agLeads.leadId, { onDelete: "cascade" }),
-    callerId: text("caller_id").notNull(),
-    disposition: text("disposition").notNull(), // Interested | Rejected | Reschedule | No_Answer | Wrong_Number | Donated
-    reason: text("reason"), // Structured reason for disposition
-    callbackTime: timestamp("callback_time"),
-    notes: text("notes"),
-    amount: integer("amount"), // Optional donation amount in INR
-    utr: text("utr"), // Optional UTR / transaction ID
-    isEdited: boolean("is_edited").notNull().default(false), // True if telecaller edited this log
-    editedAt: timestamp("edited_at"),
-    originalDisposition: text("original_disposition"),
-    originalAmount: integer("original_amount"),
-    eodSubmitted: boolean("eod_submitted").notNull().default(false), // Shift submitted to admin
-    createdAt: timestamp("created_at").notNull().defaultNow(),
-  },
-  (t) => [
-    index("ag_call_logs_lead_idx").on(t.leadId),
-    index("ag_call_logs_caller_idx").on(t.callerId, t.createdAt),
-    index("ag_call_logs_eod_idx").on(t.callerId, t.eodSubmitted),
-  ],
-);
 
 export const agDonations = pgTable(
   "ag_donations",
@@ -611,7 +535,7 @@ export const agDonations = pgTable(
     currency: text("currency").notNull().default("INR"),
     paymentStatus: text("payment_status").notNull().default("captured"),
     callerRefId: text("caller_ref_id"),
-    leadId: integer("lead_id").references(() => agLeads.leadId, { onDelete: "set null" }),
+    leadId: integer("lead_id"),
     donorName: text("donor_name"),
     donorPhone: text("donor_phone"),
     donorEmail: text("donor_email"),
@@ -629,30 +553,6 @@ export const agDonations = pgTable(
     index("ag_donations_caller_idx").on(t.callerRefId, t.createdAt),
     index("ag_donations_order_idx").on(t.gatewayOrderId),
     index("ag_donations_verif_idx").on(t.verificationStatus, t.createdAt),
-  ],
-);
-
-export const agDailySubmissions = pgTable(
-  "ag_daily_submissions",
-  {
-    submissionId: serial("submission_id").primaryKey(),
-    callerId: text("caller_id").notNull(),
-    submissionDate: text("submission_date").notNull(), // YYYY-MM-DD
-    totalCalls: integer("total_calls").notNull().default(0),
-    totalInterested: integer("total_interested").notNull().default(0),
-    totalDonated: integer("total_donated").notNull().default(0),
-    claimedAmount: integer("claimed_amount").notNull().default(0),
-    verifiedAmount: integer("verified_amount").notNull().default(0),
-    submissionType: text("submission_type").notNull().default("MANUAL"), // MANUAL | AUTO_EOD
-    status: text("status").notNull().default("SUBMITTED"), // SUBMITTED | REVIEWED | UNLOCKED
-    submittedAt: timestamp("submitted_at").notNull().defaultNow(),
-    reviewedBy: text("reviewed_by"),
-    reviewedAt: timestamp("reviewed_at"),
-    notes: text("notes"),
-  },
-  (t) => [
-    index("ag_daily_sub_caller_date_idx").on(t.callerId, t.submissionDate),
-    index("ag_daily_sub_status_idx").on(t.status),
   ],
 );
 

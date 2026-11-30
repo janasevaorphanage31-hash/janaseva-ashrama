@@ -34,7 +34,6 @@ export function BottomDonationDrawer() {
     donateInitialTierId,
     donateInitialPurpose,
     donateInitialOccasion,
-    setCustom,
     setDedicatedAmount,
     total,
   } = useCart();

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { SITE, FORM_10AC, JJ_ACT_REGISTRATION, BANK_DETAILS } from "@/lib/site";
+import { SITE, BANK_DETAILS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "How to Sponsor Meals & Donate to Orphanages in Bangalore (2026 Guide) · 80G Tax Exemption",

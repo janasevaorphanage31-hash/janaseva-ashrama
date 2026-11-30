@@ -11,11 +11,9 @@ import {
   validatePan,
   validateFutureDate,
   validateAmount,
-  sanitizeNumeric,
-  sanitizePan,
 } from "@/lib/validation";
 import { ValidationErrorModal } from "@/components/ValidationErrorModal";
-import { CURATED_GALLERY, type GalleryItem } from "@/data/ashrama-curated-gallery";
+import { CURATED_GALLERY } from "@/data/ashrama-curated-gallery";
 import type { TodayMealStatusItem } from "@/lib/site-content";
 
 const AdminTabSkeleton = () => (
@@ -329,8 +327,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
   const [campaignsLoading, setCampaignsLoading] = useState(false);
   const [newCampaignModalOpen, setNewCampaignModalOpen] = useState(false);
   const [editingCampaign, setEditingCampaign] = useState<any | null>(null);
-  const [whatsappTemplate, setWhatsappTemplate] = useState("shagun");
-  const [whatsappCustomMsg, setWhatsappCustomMsg] = useState("");
 
   // Today Updates list state
   const [todayUpdatesList, setTodayUpdatesList] = useState<any[]>([]);
@@ -9580,7 +9576,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                 const fd = new FormData(e.currentTarget);
                 const caption = String(fd.get("caption") || customizingCuratedItem.title).trim();
                 const kannada = String(fd.get("kannada") || "").trim();
-                const desc = String(fd.get("description") || "").trim();
                 const alt = kannada ? `${caption} - ${kannada}` : caption;
                 void handleSaveCustomizedCurated({
                   url: String(fd.get("url") || customizingCuratedItem.url),

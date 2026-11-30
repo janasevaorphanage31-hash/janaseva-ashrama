@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import Image from "next/image";
 import { formatINR } from "@/lib/site";
 import { SiteContentManager } from "./SiteContentManager";
 
@@ -1238,7 +1237,7 @@ function RowCard({
 
 /** Full-Featured Edit Modal for Updating Catalog Media, Schemes, and Copy */
 function EditModal({
-  tab,
+  tab: _tab,
   item,
   onClose,
   onSave,

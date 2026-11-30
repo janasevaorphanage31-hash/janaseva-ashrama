@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { and, desc, gte, sql } from "drizzle-orm";
+import { desc, gte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { celebrationBookings } from "@/db/schema";
 import { clean, clientIp, isEmail, isPhone, normalizePhone, rateLimit } from "@/lib/server-utils";

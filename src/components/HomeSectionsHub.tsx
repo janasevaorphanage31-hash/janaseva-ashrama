@@ -204,7 +204,7 @@ export function HomeSectionsHub({
   siteContent,
   approvedMedia,
 }: HomeSectionsHubProps) {
-  // Default to 'tiers' (Sponsor 25 Boys) as 90% of NGO telecaller focus is on this campaign
+  // Default to 'tiers' (Sponsor 25 Boys) as the primary NGO campaign focus
   const [activeMode, setActiveMode] = useState<HomeMode>("tiers");
   const hubRef = useRef<HTMLDivElement>(null);
   const activeModeRef = useRef<HomeMode>(activeMode);

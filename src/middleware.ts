@@ -40,10 +40,7 @@ export function middleware(req: NextRequest) {
 
   // ── 1. RATE LIMITING FOR SENSITIVE ENDPOINTS ──
   // A. Auth / Login routes: Max 10 attempts per minute (prevents credential brute force)
-  if (
-    pathname.startsWith("/api/admin/login") ||
-    pathname.startsWith("/api/v1/auth/login")
-  ) {
+  if (pathname.startsWith("/api/admin/login")) {
     if (!checkRateLimit(`auth:${ip}`, 10, 60_000)) {
       return NextResponse.json(
         { error: "Too many login attempts. Please wait 60 seconds before retrying." },
@@ -83,10 +80,9 @@ export function middleware(req: NextRequest) {
   }
 
   // ── 3. AUTH ON EVERY ADMIN API ROUTE ──
-  // Intercept /api/admin/* and /api/v1/admin/* (except /api/admin/login)
+  // Intercept /api/admin/* (except /api/admin/login)
   const isAdminApi =
-    (pathname.startsWith("/api/admin/") && pathname !== "/api/admin/login") ||
-    pathname.startsWith("/api/v1/admin/");
+    pathname.startsWith("/api/admin/") && pathname !== "/api/admin/login";
 
   if (isAdminApi && !hasAdminCookie) {
     return NextResponse.json(
@@ -185,12 +181,11 @@ export function middleware(req: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Only invoke middleware for admin routes, portal routes, and API endpoints.
+     * Only invoke middleware for admin routes and API endpoints.
      * Public static/ISR pages are served directly from Edge CDN (0ms compute)
      * with security headers and redirects configured in next.config.ts.
      */
     "/admin/:path*",
-    "/portal/:path*",
     "/api/:path*",
   ],
 };

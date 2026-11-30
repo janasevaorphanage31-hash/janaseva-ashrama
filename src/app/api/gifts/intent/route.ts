@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { impactGifts } from "@/db/schema";
 import { clean, clientIp, makeRef, rateLimit } from "@/lib/server-utils";

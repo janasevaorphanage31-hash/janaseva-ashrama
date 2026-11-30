@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireAdminPage } from "@/lib/admin-auth";
-import { Container, Section } from "@/components/ui";
+import { Container } from "@/components/ui";
 import AdminDashboardClient from "./AdminDashboardClient";
 
 export const metadata: Metadata = { title: "Janaseva Ashrama Admin Suite" };

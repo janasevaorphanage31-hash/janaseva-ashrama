@@ -93,7 +93,7 @@ function ThankYouClientInner() {
             </div>
           )}
 
-          {/* Telecaller Attribution Badge */}
+          {/* Referral Attribution Badge */}
           {callerRef && callerRef !== "DIRECT" && (
             <div className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-1.5 text-xs text-white backdrop-blur-sm border border-white/20">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { donationLines, donations } from "@/db/schema";
 import { createRazorpayOrder, razorpayConfigured, razorpayKeyId } from "@/lib/payments";

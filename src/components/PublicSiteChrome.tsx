@@ -15,13 +15,13 @@ import { BottomNav } from "@/components/BottomNav";
  * PublicSiteChrome renders customer-facing website components (Header, Footer,
  * Live Donation Toasts, Floating WhatsApp, Bottom Nav, Donation Drawer).
  *
- * For all /admin and /portal routes, it completely suppresses the customer
+ * For all /admin routes, it completely suppresses the customer
  * website chrome and public donation widgets, providing a pure, uncluttered
- * operational workspace for staff and telecallers.
+ * operational workspace.
  */
 export function PublicSiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isStaffWorkspace = pathname?.startsWith("/admin") || pathname?.startsWith("/portal");
+  const isStaffWorkspace = pathname?.startsWith("/admin");
   const isCheckout = pathname === "/checkout" || pathname === "/donate" || pathname === "/give";
 
   if (isStaffWorkspace) {
