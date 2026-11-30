@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Container, PageHero, Section } from "@/components/ui";
 import { CreatorsClient } from "@/components/CreatorsClient";
-
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,6 +39,12 @@ export const metadata: Metadata = {
 export default function CreatorsPage() {
   return (
     <>
+      <SubpageJsonLd
+        path="/creators"
+        title="Creator & Influencer Impact Campaigns | Janaseva Ashrama"
+        description="Launch an approved Janaseva fundraising campaign for your audience with one shareable page, UPI QR code, and transparent contribution progress."
+        breadcrumbLabel="Creator Campaigns"
+      />
       <Breadcrumbs items={[{ label: "Creator Campaigns" }]} />
       <PageHero
         eyebrow="Creator campaigns"

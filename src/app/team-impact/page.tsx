@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -38,6 +39,12 @@ export const metadata: Metadata = {
 export default function TeamImpactPage() {
   return (
     <>
+      <SubpageJsonLd
+        path="/team-impact"
+        title="Team Impact Campaigns · Group Giving · Janaseva Ashrama"
+        description="Rally your friends, colleagues, college alumni, or community around a shared goal to sponsor education, meals, or shelter for resident boys."
+        breadcrumbLabel="Team Impact"
+      />
       <Breadcrumbs items={[{ label: "Team Impact" }]} />
       <PageHero
         eyebrow="Team Impact"

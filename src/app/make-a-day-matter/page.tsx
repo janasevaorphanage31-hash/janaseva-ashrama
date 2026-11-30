@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { JsonLdScript, SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -89,6 +92,40 @@ const OCCASIONS_DATA = [
 export default function MakeDayMatterPage() {
   return (
     <>
+      <SubpageJsonLd
+        path="/make-a-day-matter"
+        title="Make a Day Matter · Occasion Giving · Janaseva Ashrama Bangalore"
+        description="Turn your birthday, anniversary, first salary, or memorial day into wholesome daily meals and learning support for children at Janaseva Ashrama. Form 10AC 80G tax benefit."
+        breadcrumbLabel="Make a Day Matter"
+      />
+      <JsonLdScript
+        data={{
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: "How to Dedicate a Special Occasion at Janaseva Ashrama",
+          description: "3 simple steps to dedicate meals or stationery on a birthday, anniversary, or remembrance day.",
+          step: [
+            {
+              "@type": "HowToStep",
+              position: 1,
+              name: "Select Your Milestone",
+              text: "Pick birthday, wedding anniversary, first salary, or memorial remembrance and choose meals or stationery.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 2,
+              name: "Give Directly or Invite Friends",
+              text: "Dedicate via UPI/Razorpay checkout or start a shareable group campaign with a printable QR code.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 3,
+              name: "Receive Instant Receipt & Blessing Proof",
+              text: "Download your Form 10AC 80G receipt and receive WhatsApp photo/video updates from Turahalli campus.",
+            },
+          ],
+        }}
+      />
       <Breadcrumbs items={[{ label: "Make a Day Matter" }]} />
       <PageHero
         eyebrow="Occasion Giving"
@@ -97,7 +134,15 @@ export default function MakeDayMatterPage() {
       />
 
       <Section tone="cream" className="py-12">
-        <Container>
+        <Container className="space-y-10">
+          <AioAnswerCapsule
+            id="occasion-giving-answer"
+            eyebrow="Occasion Seva · Birthdays, Anniversaries & Remembrance"
+            question="How can I dedicate a birthday, anniversary, or memorial day to children in Bengaluru?"
+            answer="Choose a single meal (₹101), educational kit (₹250), WhatsApp singing blessing video (₹700), bakery cake & song (₹1,500), or full-day 4-meal Annadana (₹4,500) for all 25 boys. Donors receive instant 80G tax receipts and photo/video confirmation."
+            primaryCta={{ label: "Book Birthday Seva →", href: "/celebrate-birthday" }}
+            secondaryCta={{ label: "Sponsor Direct Needs →", href: "/donate" }}
+          />
           {/* Two Immediate Pathways */}
           <div className="grid gap-6 md:grid-cols-2 mb-12">
             <div className="rounded-3xl bg-teal-900 p-8 text-white shadow-lg flex flex-col justify-between">
@@ -241,6 +286,10 @@ export default function MakeDayMatterPage() {
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-10">
+            <SevaComparisonTable variant="birthday" id="occasion-packages" />
           </div>
         </Container>
       </Section>

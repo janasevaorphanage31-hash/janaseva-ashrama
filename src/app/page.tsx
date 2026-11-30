@@ -1,6 +1,7 @@
 import { CinematicHero } from "@/components/CinematicHero";
 import { HorizontalMovingReel } from "@/components/HorizontalMovingReel";
 import { HomeSectionsHub } from "@/components/HomeSectionsHub";
+import { HomeAioSxoSection } from "@/components/sxo/HomeAioSxoSection";
 import { Track } from "@/components/Track";
 import {
   getDocuments,
@@ -42,6 +43,9 @@ export default async function Home() {
         siteContent={siteContent}
         approvedMedia={approvedMedia}
       />
+
+      {/* 4. Pure SSR AIO + SXO Quick Overview, Intent Router, Comparison Table & 80G Calculator */}
+      <HomeAioSxoSection />
     </>
   );
 }

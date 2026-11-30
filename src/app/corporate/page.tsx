@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Container, PageHero, Section } from "@/components/ui";
 import { CorporateFormClient } from "@/components/CorporateFormClient";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -211,6 +214,19 @@ export default function CorporatePage() {
           </div>
 
           <CorporateFormClient />
+
+          <div className="mt-10 space-y-8">
+            <AioAnswerCapsule
+              id="csr-quick-answer"
+              eyebrow="Section 135 CSR Implementation Partner"
+              question="Is Janaseva Ashrama approved for Corporate CSR grants under MCA Form CSR-1?"
+              answer={`Yes. Legal society ${SITE.legalName} holds active MCA Form CSR-1 approval (${SITE.csrNumber}, ROC-Delhi), Form 10AC Section 80G (${SITE.urn}), permanent Section 12AA exemption, and Govt. of Karnataka JJ Act Form 28 registration (${SITE.jjActNumber}) for nutrition and education of 25 resident boys in Bengaluru.`}
+              primaryCta={{ label: "Open Company Impact Hub →", href: "/company-impact" }}
+              secondaryCta={{ label: "Sponsor Employee Meals Today →", href: "/donate" }}
+            />
+            <SevaComparisonTable variant="csr" id="csr-due-diligence-matrix" />
+            <TaxSavingsCalculator defaultAmount={50000} />
+          </div>
         </Container>
       </Section>
     </>

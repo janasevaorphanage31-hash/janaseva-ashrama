@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
+import { CampusAboutSection } from "@/components/sxo/CampusAboutSection";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Ashrama Campus & Future Facility Plan | Janaseva Ashrama Bangalore",
+  title: "About Janaseva Ashrama & Active Campus (Turahalli, Bengaluru)",
   description:
-    "Explore the Janaseva Ashrama Turahalli, Subramanyapura residential facility and our proposed future campus expansion roadmap for healthcare, learning, and skill development.",
+    "About Janaseva Ashrama in Turahalli, Subramanyapura, Bengaluru 560061: Govt JJ Act registered (KA18CH0242) home for 25 resident boys (ages 7–18), daily schedule, visiting hours (10 AM–6 PM), 80G tax benefit, and future campus plan.",
   alternates: {
     canonical: `${SITE.url}/campus`,
   },
   openGraph: {
-    title: "Ashrama Campus & Facilities · Janaseva Ashrama Bangalore",
-    description: "Explore the Janaseva Ashrama residential home in Turahalli, Bengaluru.",
+    title: "About Janaseva Ashrama & Active Campus · Bengaluru",
+    description:
+      "Licensed Turahalli boys home (25 resident boys, JJ Act KA18CH0242, Est. 2013), visiting directions, daily routine, and proposed future campus vision.",
     url: `${SITE.url}/campus`,
     siteName: SITE.name,
     locale: "en_IN",
@@ -22,31 +25,30 @@ export const metadata: Metadata = {
         url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
         width: 1200,
         height: 675,
-        alt: "Janaseva Ashrama Campus Bangalore",
+        alt: "Janaseva Ashrama Active Campus in Turahalli, Bengaluru",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashrama Campus · Janaseva Ashrama Bangalore",
-    description: "Residential facility & care for 25 boys in Turahalli, Bangalore.",
+    title: "About Janaseva Ashrama & Active Campus · Bengaluru",
+    description: "Residential home & care for 25 boys in Turahalli, Bengaluru 560061.",
     images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
   },
 };
-
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export default function CampusPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
+        "@type": ["WebPage", "AboutPage"],
         "@id": `${SITE.url}/campus#webpage`,
         url: `${SITE.url}/campus`,
-        name: "Ashrama Campus & Future Facility Plan | Janaseva Ashrama Bangalore",
+        name: "About Janaseva Ashrama & Active Campus (Turahalli, Bengaluru)",
         description:
-          "Explore Janaseva Ashrama's Turahalli residential children's home in South Bengaluru and the proposed phased expansion plan for permanent classrooms, library, and healthcare spaces.",
+          "About Janaseva Ashrama's active Turahalli residential home caring for 25 boys in South Bengaluru, visiting hours, daily care schedule, statutory credentials, and future campus expansion roadmap.",
+        dateModified: "2026-11-30",
         mainEntity: {
           "@type": "Place",
           name: `${SITE.name} Campus (Turahalli, Bengaluru)`,
@@ -65,7 +67,7 @@ export default function CampusPage() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-          { "@type": "ListItem", position: 2, name: "Campus & Facilities", item: `${SITE.url}/campus` },
+          { "@type": "ListItem", position: 2, name: "About & Campus", item: `${SITE.url}/campus` },
         ],
       },
     ],
@@ -77,14 +79,26 @@ export default function CampusPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Breadcrumbs items={[{ label: "Campus & Facilities" }]} />
+      <Breadcrumbs items={[{ label: "About & Campus" }]} />
       <PageHero
-        eyebrow="Proposed future project"
-        title="A future campus we can build together."
-        lead="The future campus is a proposal, not an existing facility. Its scope, funding progress and timelines will be updated only from verified project records."
+        eyebrow="About Janaseva Ashrama · Turahalli, Bengaluru"
+        title="A Licensed Home for 25 Boys Today. A Permanent Campus Tomorrow."
+        lead={`Active since 2013 under ${SITE.legalName}, nurturing 25 orphaned and underserved boys (ages 7–18) with daily satvik meals, schooling, and motherly care at ${SITE.locality}, Bengaluru ${SITE.pincode}.`}
       />
-      <Section tone="cream">
+      <CampusAboutSection />
+      <Section id="future-expansion" tone="sand">
         <Container className="max-w-5xl">
+          <div className="mb-6">
+            <span className="inline-block rounded-md bg-gold px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-teal-950">
+              Proposed Future Expansion (Separate from Current Operations)
+            </span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-teal-950">
+              Future Permanent Campus Vision
+            </h2>
+            <p className="mt-1.5 text-sm text-teal-950/75">
+              While the 25 boys live and study at our active Turahalli campus today, our trust is planning a permanent long-term expansion in three clear phases.
+            </p>
+          </div>
           <div className="grid gap-4 md:grid-cols-3">
             {[
               ["Phase 1", "Planning, approvals and foundational work"],

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Container, PageHero, Section } from "@/components/ui";
 import { CelebrateBirthdayClient } from "@/components/CelebrateBirthdayClient";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -227,8 +230,20 @@ export default async function CelebrateBirthdayPage() {
       />
 
       <Section tone="cream" className="py-12 md:py-16">
-        <Container className="max-w-6xl">
-          <CelebrateBirthdayClient content={siteContent} wishVideos={siteContent.wishVideos} />
+        <Container className="max-w-6xl space-y-10">
+          <AioAnswerCapsule
+            id="birthday-quick-answer"
+            eyebrow="Birthday Celebration at Orphanage · Bengaluru 560061"
+            question="How much does it cost to celebrate a birthday with 25 children at Janaseva Ashrama?"
+            answer={`Packages start at ₹700 for a Personalized WhatsApp Birthday Song & Ayu Suktam blessing video held by all 25 boys (delivered within 3 hours). In-person or remote options include 1kg Eggless Cake & Song (₹1,500), Vidya Daan School Kits (₹2,100), Badam Milk & Fruit Party (₹2,501), Non-Veg Dum Biryani Feast (₹7,500), and Complete 24-Hour Birthday Seva (₹7,501) with 80G receipts.`}
+            primaryCta={{ label: "Choose Package Below ↓", href: "#packages" }}
+            secondaryCta={{ label: "Visit Campus & Timings →", href: "/campus" }}
+          />
+          <div id="packages">
+            <CelebrateBirthdayClient content={siteContent} wishVideos={siteContent.wishVideos} />
+          </div>
+          <SevaComparisonTable variant="birthday" id="birthday-comparison-table" />
+          <TaxSavingsCalculator defaultAmount={1500} />
 
           {/* Deep SEO / AEO Answer Engine FAQ Section */}
           <div className="mt-16 rounded-3xl bg-white p-6 sm:p-10 shadow-sm ring-1 ring-teal-900/10">

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -51,6 +53,12 @@ const skills = [
 export default function SkillGivingPage() {
   return (
     <>
+      <SubpageJsonLd
+        path="/skill-giving"
+        title="Give Your Skill · Skill-Based Volunteering · Janaseva Ashrama Bangalore"
+        description="Share your professional expertise with resident children at Janaseva Ashrama. Teaching, coding, arts, photography, healthcare, and mentoring."
+        breadcrumbLabel="Skill Giving"
+      />
       <Breadcrumbs items={[{ label: "Skill Giving" }]} />
       <PageHero
         eyebrow="Give your skill"
@@ -58,7 +66,7 @@ export default function SkillGivingPage() {
         lead="Tell Janaseva what you can do. The team can review your skill, timing and safeguarding requirements before matching it to an activity."
       />
       <Section tone="cream">
-        <Container className="max-w-4xl">
+        <Container className="max-w-5xl space-y-8">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
             {skills.map((s) => (
               <div
@@ -69,12 +77,15 @@ export default function SkillGivingPage() {
               </div>
             ))}
           </div>
-          <Link
-            href="/get-involved?interest=Other#join"
-            className="mt-7 inline-block rounded-xl bg-saffron px-6 py-3 text-sm font-bold text-white hover:bg-saffron-dark transition"
-          >
-            Tell us your skill
-          </Link>
+          <div>
+            <Link
+              href="/get-involved?interest=Other#join"
+              className="inline-block rounded-xl bg-saffron px-6 py-3 text-sm font-bold text-white hover:bg-saffron-dark transition"
+            >
+              Tell us your skill →
+            </Link>
+          </div>
+          <SevaComparisonTable variant="volunteer" id="skill-tracks" />
         </Container>
       </Section>
     </>

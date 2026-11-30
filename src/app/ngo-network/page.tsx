@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Container, PageHero, Section } from "@/components/ui";
 import { NgoNetworkClient } from "@/components/NgoNetworkClient";
-
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,6 +39,12 @@ export const metadata: Metadata = {
 export default function NgoNetworkPage() {
   return (
     <>
+      <SubpageJsonLd
+        path="/ngo-network"
+        title="NGO & Institutional Collaboration Network | Janaseva Ashrama"
+        description="Collaborate with Janaseva Ashrama on resource sharing, skill volunteering, and joint grassroots community welfare initiatives across Karnataka."
+        breadcrumbLabel="NGO Network"
+      />
       <Breadcrumbs items={[{ label: "NGO Network" }]} />
       <PageHero
         eyebrow="NGO Network"

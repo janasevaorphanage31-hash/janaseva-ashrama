@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MetaAdsDonateComponent } from "@/components/MetaAdsDonateComponent";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -113,6 +116,19 @@ export default function GivePage() {
       >
         <MetaAdsDonateComponent />
       </Suspense>
+
+      <div className="mx-auto max-w-5xl mt-10 space-y-8 pb-8">
+        <AioAnswerCapsule
+          id="give-quick-answer"
+          eyebrow="Quick Donation & 80G Summary"
+          question="What can my online donation sponsor for Janaseva Ashrama boys today?"
+          answer={`Even ₹51 serves warm breakfast or ₹101 serves a full satvik lunch; ₹700 books a 25-boy personalized WhatsApp birthday song; ₹1,500 feeds all 25 boys breakfast; ₹4,500 covers all 4 meals for a full day. Every verified payment earns an instant Form 10AC Section 80G tax deduction receipt.`}
+          primaryCta={{ label: "Book Birthday Blessing (₹700+) →", href: "/celebrate-birthday" }}
+          secondaryCta={{ label: "Verify 80G & JJ Act →", href: "/transparency" }}
+        />
+        <SevaComparisonTable variant="sponsorship" />
+        <TaxSavingsCalculator defaultAmount={2500} />
+      </div>
     </div>
   );
 }

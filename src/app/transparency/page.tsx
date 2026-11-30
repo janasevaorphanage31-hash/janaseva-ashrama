@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/ui";
+import { Container, PageHero, Section } from "@/components/ui";
 import { TransparencySection } from "@/components/sections/TransparencySection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { getDocuments } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
@@ -101,6 +104,20 @@ export default async function TransparencyPage() {
       />
       <Breadcrumbs items={[{ label: "Transparency & Governance" }]} />
       <PageHero eyebrow="Trust" title="Transparency" lead="Documents, governance, policies and how your donation is handled." />
+      <Section tone="cream" className="py-10">
+        <Container className="space-y-8">
+          <AioAnswerCapsule
+            id="transparency-answer"
+            eyebrow="Statutory & Tax Exemption Verification"
+            question="Is Janaseva Ashrama in Bengaluru government-registered and 80G tax-exempt?"
+            answer={`Yes. Operated by ${SITE.legalName} (PAN: ${SITE.pan}, Est. 02/04/2013), Janaseva Ashrama holds a valid Govt. of Karnataka JJ Act Form 28 license (${SITE.jjActNumber} for 25 boys), Income Tax Form 10AC 80G approval (${SITE.urn}), permanent Section 12AA exemption, and MCA Form CSR-1 (${SITE.csrNumber}).`}
+            primaryCta={{ label: "Donate With 80G Receipt →", href: "/donate" }}
+            secondaryCta={{ label: "Calculate Tax Saved ↓", href: "#tax-calculator" }}
+          />
+          <SevaComparisonTable variant="csr" id="statutory-summary-table" />
+          <TaxSavingsCalculator defaultAmount={2500} />
+        </Container>
+      </Section>
       <TransparencySection docs={docs} standalone />
     </>
   );

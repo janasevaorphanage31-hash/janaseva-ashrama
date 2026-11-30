@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { ImpactCart } from "@/components/ImpactCart";
 import { DonationFAQ } from "@/components/DonationFAQ";
-import { Container, PageHero } from "@/components/ui";
+import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -75,7 +78,22 @@ export default function ImpactPage() {
       <Breadcrumbs items={[{ label: "Direct Impact" }]} />
       <PageHero eyebrow="Your Impact" title="Choose what you want to make possible." lead="Build your contribution from current impact areas, review the total, then continue to secure checkout." />
       <ImpactCart page />
-      <section className="bg-cream px-5 pb-16"><Container><DonationFAQ /></Container></section>
+      <Section tone="sand" className="py-10">
+        <Container className="space-y-8">
+          <AioAnswerCapsule
+            id="impact-summary"
+            tone="sand"
+            eyebrow="Direct Child-Care Basket Summary"
+            question="How does the Janaseva Ashrama direct-needs sponsorship model allocate funds?"
+            answer={`Every item in your giving basket—whether ₹100 meals, ₹250 school kits, ₹300 hygiene essentials, or ₹500 healthcare support—goes 100% directly toward the 25 boys aged 7–18 at ${SITE.locality}, Bengaluru. Every verified order issues an instant Form 10AC Section 80G tax receipt.`}
+            primaryCta={{ label: "Sponsor Via Quick Seva →", href: "/donate" }}
+            secondaryCta={{ label: "Verify Certificates →", href: "/transparency" }}
+          />
+          <SevaComparisonTable variant="sponsorship" />
+          <TaxSavingsCalculator defaultAmount={1500} />
+        </Container>
+      </Section>
+      <section className="bg-cream px-5 pb-16 pt-10"><Container><DonationFAQ /></Container></section>
     </>
   );
 }

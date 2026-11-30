@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { BANGALORE_LOCALITIES } from "@/lib/locations-data";
 import { SITE } from "@/lib/site";
 
@@ -204,6 +207,19 @@ export default function OrphanageBangaloreIndexPage() {
                 </Link>
               ))}
             </div>
+          </div>
+
+          <div className="mt-10 space-y-8">
+            <AioAnswerCapsule
+              id="bangalore-orphanage-answer"
+              eyebrow="Local Verification · South Bengaluru Child Care Home"
+              question="Is Janaseva Ashrama a verified, government-licensed orphanage near me in Bengaluru?"
+              answer={`Yes. Located in Turahalli, Subramanyapura (Banashankari 6th Stage, Bengaluru ${SITE.pincode}), Janaseva Ashrama is licensed under Govt. of Karnataka JJ Act Form 28 (${SITE.jjActNumber}) to nurture 25 resident boys (ages 7–18). Families from Jayanagar, JP Nagar, Banashankari, Uttarahalli, RR Nagar, Indiranagar, and Whitefield visit daily (10 AM–6 PM) or sponsor 80G tax-exempt meals online.`}
+              primaryCta={{ label: "About & Campus Directions →", href: "/campus" }}
+              secondaryCta={{ label: "Sponsor Daily Meals (₹101+) →", href: "/donate" }}
+            />
+            <SevaComparisonTable variant="sponsorship" id="bangalore-seva-table" />
+            <TaxSavingsCalculator defaultAmount={2500} />
           </div>
 
           {/* Action CTA Box */}

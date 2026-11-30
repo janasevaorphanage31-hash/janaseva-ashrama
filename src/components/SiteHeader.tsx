@@ -18,6 +18,12 @@ const primaryNavLinks = [
 
 const moreMenuLinks = [
   {
+    href: "/campus",
+    label: "About & Ashrama Campus",
+    desc: "Licensed Turahalli boys home (25 boys), daily routine, visiting hours & map",
+    icon: "pin",
+  },
+  {
     href: "/supporter-form",
     label: "Official Supporter Form",
     desc: "Digital Makkala Ashraya Kendra sponsor form for food, clothes & education",
@@ -66,6 +72,7 @@ const mobileMenuLinks = [
   { href: "/#official-tiers", label: "Official 5 Support Tiers (₹1,500 - ₹9,600)", icon: "document", highlight: true },
   { href: "/#celebrate", label: "🎂 Birthday Celebrations (Trending)", icon: "star", highlight: true },
   { href: "/#today", label: "Annadana Meals & Giving Basket", icon: "heart", highlight: true },
+  { href: "/campus", label: "About & Visit Ashrama Campus", icon: "pin" },
   { href: "/#boys-gallery", label: "Campus Life & Boys Gallery", icon: "sparkle" },
   { href: "/#volunteer", label: "Volunteer & Mentorship (2.5h/wk)", icon: "users" },
   { href: "/#transparency", label: "80G Transparency & Trust", icon: "shield" },

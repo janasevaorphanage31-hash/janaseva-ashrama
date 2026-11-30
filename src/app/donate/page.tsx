@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MetaAdsDonateComponent } from "@/components/MetaAdsDonateComponent";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -150,6 +153,19 @@ export default function DonatePage() {
       >
         <MetaAdsDonateComponent />
       </Suspense>
+
+      <div className="mx-auto max-w-5xl mt-10 space-y-8 pb-8">
+        <AioAnswerCapsule
+          id="donate-quick-answer"
+          eyebrow="Donor Decision & Tax Deduction Summary"
+          question="How much does it cost to feed 25 children at Janaseva Ashrama and do donations get 80G tax benefit?"
+          answer={`A hot satvik meal starts at ₹101, morning breakfast for all 25 boys costs ₹1,500, festive 25-boy lunch with sweet payasam is ₹2,500, and complete 24-hour 4-meal Annadana is ₹4,500. All online and Axis Bank transfers (${SITE.bankDetails.upiId}) qualify for 50% deduction under Form 10AC Section 80G.`}
+          primaryCta={{ label: "Book Birthday Video (₹700+) →", href: "/celebrate-birthday" }}
+          secondaryCta={{ label: "Download Form 10AC & JJ Act PDFs →", href: "/transparency" }}
+        />
+        <SevaComparisonTable variant="sponsorship" />
+        <TaxSavingsCalculator defaultAmount={2500} />
+      </div>
     </div>
   );
 }

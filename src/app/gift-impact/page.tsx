@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PageHero, Section, Container } from "@/components/ui";
 import { GiftImpactWizard } from "@/components/GiftImpactWizard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -38,15 +40,24 @@ export const metadata: Metadata = {
 export default function GiftImpactPage() {
   return (
     <>
+      <SubpageJsonLd
+        path="/gift-impact"
+        title="Gift an Impact · Dedicate Contributions as Gifts · Janaseva Ashrama"
+        description="Gift wholesome meals, education kits, or healthcare support to children in the name of a loved one with personalized digital impact cards."
+        breadcrumbLabel="Gift Impact"
+      />
       <Breadcrumbs items={[{ label: "Gift Impact" }]} />
       <PageHero
         eyebrow="Gift an Impact"
         title="Make the gift first. Choose the impact next."
         lead="Add the recipient and occasion before checkout. Your digital impact card becomes available only after the associated contribution is verified."
       />
-      <Section tone="cream">
-        <Container className="max-w-2xl">
-          <GiftImpactWizard />
+      <Section tone="cream" className="py-10">
+        <Container className="max-w-5xl space-y-8">
+          <div className="mx-auto max-w-2xl">
+            <GiftImpactWizard />
+          </div>
+          <SevaComparisonTable variant="birthday" id="gift-options" />
         </Container>
       </Section>
     </>

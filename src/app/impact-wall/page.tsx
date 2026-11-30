@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Section, Container } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { getImpactWall } from "@/lib/content";
 import { formatINR, SITE } from "@/lib/site";
 
@@ -41,6 +42,12 @@ export default async function ImpactWallPage() {
 
   return (
     <>
+      <SubpageJsonLd
+        path="/impact-wall"
+        title="Live Impact Wall · Verified Community Impact · Janaseva Ashrama"
+        description="A transparent, collective view of verified contributions at Janaseva Ashrama without competitive leaderboards or private donor data."
+        breadcrumbLabel="Impact Wall"
+      />
       <Breadcrumbs items={[{ label: "Impact Wall" }]} />
       <PageHero
         eyebrow="Live Impact Wall"
