@@ -39,8 +39,42 @@ export const metadata: Metadata = {
 
 export default async function TodayPage() {
   const updates = await getTodayUpdates();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE.url}/today#webpage`,
+        url: `${SITE.url}/today`,
+        name: "Today at Janaseva · Daily Needs & Live Updates · Janaseva Ashrama",
+        description:
+          "Real-time daily updates, immediate shelter needs, and today's urgent grocery and care requirements for 25 boys at Janaseva Ashrama Bangalore.",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: updates.slice(0, 12).map((u, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: u.title,
+            description: u.body,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Today at Janaseva", item: `${SITE.url}/today` },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs items={[{ label: "Today at Janaseva" }]} />
       <Track event="need_view" />
       <PageHero eyebrow="Needs" title="Today at Janaseva" lead="Daily updates, real moments and what the home needs right now." />

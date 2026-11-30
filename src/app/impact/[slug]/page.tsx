@@ -44,21 +44,41 @@ export default async function ImpactDetailPage({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: item.name,
-    description: item.description,
-    image: item.imageUrl ? `${SITE.url}${item.imageUrl}` : undefined,
-    offers: {
-      "@type": "Offer",
-      price: item.unitPrice,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "NGO",
-        name: "Janaseva Ashrama",
-        url: SITE.url,
+    "@graph": [
+      {
+        "@type": "Product",
+        name: item.name,
+        description: item.description,
+        url: `${SITE.url}/impact/${item.slug}`,
+        category: item.category,
+        image: item.imageUrl
+          ? item.imageUrl.startsWith("http")
+            ? item.imageUrl
+            : `${SITE.url}${item.imageUrl}`
+          : undefined,
+        offers: {
+          "@type": "Offer",
+          url: `${SITE.url}/impact/${item.slug}`,
+          price: item.unitPrice,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          seller: {
+            "@type": "NGO",
+            "@id": `${SITE.url}/#organization`,
+            name: "Janaseva Ashrama",
+            url: SITE.url,
+          },
+        },
       },
-    },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Direct Impact", item: `${SITE.url}/impact` },
+          { "@type": "ListItem", position: 3, name: item.name, item: `${SITE.url}/impact/${item.slug}` },
+        ],
+      },
+    ],
   };
 
   return (

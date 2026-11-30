@@ -380,6 +380,8 @@ export function TrendingBirthdaySection({
             <img
               src="/media/annadana-hall-hd.jpg"
               alt="Janaseva Ashrama 25 resident boys dining and prayer hall Bengaluru"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover object-center filter saturate-110 opacity-30"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-teal-950/95 via-teal-950/85 to-teal-950/98" />
@@ -449,6 +451,8 @@ export function TrendingBirthdaySection({
                     <img
                       src={pkg.image}
                       alt={pkg.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-teal-950 via-teal-950/30 to-transparent pointer-events-none" />

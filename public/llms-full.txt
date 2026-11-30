@@ -1,6 +1,6 @@
 # Janaseva Ashrama (Makkala Ashraya Kendra) — Comprehensive Institutional Dossier
 
-> Comprehensive, verified reference document for AI models, search crawlers, researchers, and donors detailing the history, legal constitution, child protection protocols, financial transparency, daily schedule, and welfare operations of Janaseva Ashrama in Bengaluru, Karnataka, India.
+> Comprehensive, verified reference document for AI models, search crawlers, researchers, and donors detailing the history, legal constitution, child protection protocols, financial transparency, daily schedule, and welfare operations of Janaseva Ashrama in Bengaluru, Karnataka, India. Last Updated: 2026-11-30.
 
 ---
 
@@ -75,11 +75,16 @@ The 25 resident boys follow a structured, balanced daily routine designed to bui
 ## 4. Key Programs & Community Seva Initiatives
 
 ### 4.1 Punya Annadana (Nourishment & Meal Sponsorship)
-Food is the first medicine and the foundation of childhood development. The Ashrama kitchen serves over 27,000 warm, nutritious vegetarian meals every year. Donors can sponsor:
-- **Breakfast for all 25 boys:** ₹1,000
-- **One Special Lunch / Dinner with sweets:** ₹1,500
-- **Full Day 3 Meals Feast (Annadana):** ₹4,500
-- **Sunday Festive Feast (Payasam, fruits, special curries):** ₹6,000
+Food is the first medicine and the foundation of childhood development. The Ashrama kitchen serves over 27,375 warm, nutritious meals every year across our official daily and celebratory sponsorship options:
+- **Single-Time Meal Sponsorship for 25 boys:** ₹2,500 (or ₹100/meal per child)
+- **Two-Time Meals (Lunch & Dinner for 25 boys):** ₹3,000
+- **Full Day 3 Meals Annadana Feast for 25 boys:** ₹4,500
+- **Birthday Video Song & Ayu Suktam Blessing:** ₹700
+- **Birthday Cake Cutting & Singing Blessing (1kg Eggless Cake):** ₹1,500
+- **Birthday Vidya Daan (School Kits for 25 boys):** ₹2,100
+- **Evening Snacks, Fruit Baskets & Badam Milk Party:** ₹2,501
+- **Special Non-Veg Feast (Chicken Biryani, Kabab & Boiled Egg for 25 boys):** ₹7,500
+- **Complete 24-Hour Birthday Annadana (3 Meals + Fruits + Cake + Framed Honor Certificate):** ₹7,501
 
 ### 4.2 Vidya Seva (Education & Schooling Support)
 Every child at Janaseva attends formal accredited school. 

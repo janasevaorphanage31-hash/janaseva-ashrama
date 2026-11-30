@@ -36,8 +36,43 @@ export const metadata: Metadata = {
 };
 
 export default function CrewPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/janaseva-crew#webpage`,
+        url: `${SITE.url}/janaseva-crew`,
+        name: "Janaseva Crew · Volunteer Your Skills · Janaseva Ashrama Bangalore",
+        description:
+          "Apply to volunteer in Bengaluru with Janaseva Ashrama for weekend tutoring, English coaching, IT literacy, sports, arts, and healthcare camps for 25 resident boys.",
+        potentialAction: {
+          "@type": "JoinAction",
+          name: "Join Janaseva Crew Volunteer Program",
+          target: `${SITE.url}/janaseva-crew`,
+          object: {
+            "@type": "NGO",
+            "@id": `${SITE.url}/#organization`,
+            name: SITE.name,
+          },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Janaseva Crew", item: `${SITE.url}/janaseva-crew` },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs items={[{ label: "Janaseva Crew" }]} />
       <PageHero
         eyebrow="Janaseva Crew"

@@ -6044,7 +6044,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                           type="text"
                           value={contentForm.bankDetails?.csrRegistration || ""}
                           onChange={(e) => handleUpdateBankDetails({ csrRegistration: e.target.value })}
-                          placeholder="CSR00078945"
+                          placeholder="CSR00078800"
                           className="w-full rounded-xl border border-teal-900/15 px-3 py-2 text-xs font-mono font-bold text-teal-950"
                         />
                       </div>

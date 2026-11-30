@@ -180,6 +180,16 @@ export default async function LocalityPage({ params }: PageProps) {
         ],
       },
       {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/orphanage-bangalore/${loc.slug}#webpage`,
+        url: `${SITE.url}/orphanage-bangalore/${loc.slug}`,
+        name: `Orphanage near ${loc.name}, Bangalore (${loc.distanceKm}) · Janaseva Ashrama`,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "h2", ".locality-answer-block"],
+        },
+      },
+      {
         "@type": "FAQPage",
         mainEntity: loc.faqs.map((f) => ({
           "@type": "Question",
@@ -236,7 +246,7 @@ export default async function LocalityPage({ params }: PageProps) {
               <h2 className="text-2xl font-serif font-bold text-stone-900 mb-3">
                 Serving the Community of {loc.name} ({loc.kannadaName})
               </h2>
-              <p className="text-stone-700 text-base leading-relaxed mb-4">
+              <p className="locality-answer-block text-stone-700 text-base leading-relaxed mb-4">
                 {loc.description}
               </p>
               <p className="text-stone-700 text-base leading-relaxed">

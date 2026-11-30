@@ -36,8 +36,62 @@ export const metadata: Metadata = {
 };
 
 export default function CorporatePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/corporate#webpage`,
+        url: `${SITE.url}/corporate`,
+        name: "Corporate & CSR Partnerships · Janaseva Ashrama Bangalore",
+        description:
+          "MCA Form CSR-1 approved (CSR00078800) child welfare grants, employee volunteering days, and payroll giving under Section 135 of the Companies Act, 2013.",
+        mainEntity: {
+          "@type": "NGO",
+          "@id": `${SITE.url}/#organization`,
+          name: SITE.name,
+          legalName: SITE.legalName,
+          url: SITE.url,
+          taxID: SITE.pan,
+          identifier: [SITE.csrNumber, SITE.urn, SITE.jjActNumber, SITE.pan],
+          hasCredential: [
+            {
+              "@type": "GovernmentPermit",
+              name: "MCA Form CSR-1 Registration",
+              identifier: SITE.csrNumber,
+              issuedBy: {
+                "@type": "GovernmentOrganization",
+                name: "Ministry of Corporate Affairs, Government of India",
+              },
+            },
+            {
+              "@type": "GovernmentPermit",
+              name: "Section 80G Approval (Form 10AC)",
+              identifier: SITE.urn,
+              issuedBy: {
+                "@type": "GovernmentOrganization",
+                name: "Income Tax Department, Government of India",
+              },
+            },
+          ],
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Corporate & CSR", item: `${SITE.url}/corporate` },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs items={[{ label: "Corporate & CSR" }]} />
       <PageHero
         eyebrow="Corporate impact"

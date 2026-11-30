@@ -500,6 +500,8 @@ export function OfficialSupportTiersSection({
                   <img
                     src={card.image}
                     alt={card.label}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   {/* High-contrast gradient overlay */}

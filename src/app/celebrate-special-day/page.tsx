@@ -50,8 +50,39 @@ import { getSiteContentMap } from "@/lib/site-content";
 export default async function CelebrateSpecialDayPage() {
   const siteContent = await getSiteContentMap();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/celebrate-special-day#webpage`,
+        url: `${SITE.url}/celebrate-special-day`,
+        name: "Special Day Celebration in Ashrama - Birthday, Anniversary & Memorial Seva | Bangalore",
+        description:
+          "Celebrate birthdays, wedding anniversaries, or memorial days with 25 boys at Janaseva Ashrama in Bengaluru with Form 10AC 80G tax exemption.",
+      },
+      {
+        "@type": "Service",
+        name: "Special Day Annadana & Prayer Sponsorship",
+        provider: { "@id": `${SITE.url}/#organization`, "@type": "NGO", name: SITE.name },
+        areaServed: { "@type": "City", name: "Bengaluru" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Special Day Seva", item: `${SITE.url}/celebrate-special-day` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs items={[{ label: "Special Day Seva" }]} />
       <PageHero
         eyebrow="Special Day Seva"

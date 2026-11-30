@@ -169,7 +169,7 @@ export default function OrphanageBangaloreIndexPage() {
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-2">
               Browse by Bangalore Neighborhood
             </h2>
-            <p className="text-stone-600 text-sm max-w-2xl mb-8">
+            <p className="locality-summary text-stone-600 text-sm max-w-2xl mb-8">
               Find travel directions, BMTC bus routes, metro connectivity, and localized seva opportunities from your part of Bengaluru to Janaseva Ashrama.
             </p>
 

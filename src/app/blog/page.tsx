@@ -46,14 +46,18 @@ export default function BlogIndexPage() {
             url: `${SITE.url}/stories/sponsor-meals-orphanage-bangalore-guide`,
             image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
             datePublished: "2026-01-15T08:00:00+05:30",
-            dateModified: "2026-11-23T12:00:00+05:30",
+            dateModified: "2026-11-30T12:00:00+05:30",
             author: {
               "@type": "Person",
+              "@id": `${SITE.url}/about/sunita-bai#person`,
               name: "Sunita Bai",
               jobTitle: "Head Caregiver & Matron",
+              url: `${SITE.url}/about/sunita-bai`,
               worksFor: {
                 "@type": "Organization",
+                "@id": `${SITE.url}/#organization`,
                 name: SITE.name,
+                url: SITE.url,
               },
             },
           },
@@ -111,7 +115,13 @@ export default function BlogIndexPage() {
               A comprehensive guide for donors across Bengaluru covering Karnataka Directorate of Child Protection registration (JJ Act KA18CH0242), Form 10AC Section 80G tax exemptions, meal cost breakdowns, visiting hours, and in-person birthday celebration bookings.
             </p>
             <div className="flex items-center justify-between pt-4 border-t border-stone-100 text-xs text-stone-500">
-              <span>By Sunita Bai, Head Caregiver · 6 min read</span>
+              <span>
+                By{" "}
+                <Link href="/about/sunita-bai" className="font-semibold text-stone-700 hover:text-emerald-800 underline underline-offset-2">
+                  Sunita Bai, Head Caregiver
+                </Link>{" "}
+                · 6 min read
+              </span>
               <Link
                 href="/stories/sponsor-meals-orphanage-bangalore-guide"
                 className="font-bold text-emerald-800 hover:text-emerald-950 flex items-center gap-1"

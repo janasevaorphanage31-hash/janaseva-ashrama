@@ -34,8 +34,7 @@ export function LogoMark({ size = 44, className }: { size?: number; className?: 
       onError={() => setImgError(true)}
       className={`shrink-0 rounded-full object-contain shadow-xs aspect-square ${className || ""}`}
       loading="eager"
-      // @ts-expect-error fetchpriority is standard in modern HTML
-      fetchpriority="high"
+      decoding="async"
     />
   );
 }

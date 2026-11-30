@@ -212,7 +212,7 @@ export default function StoriesPage() {
                     </h2>
 
                     {/* Quick Glance for Rapid Mobile Readers */}
-                    <div className="mt-3 rounded-xl bg-sand/70 p-3 text-xs font-semibold text-teal-900">
+                    <div className="story-glance mt-3 rounded-xl bg-sand/70 p-3 text-xs font-semibold text-teal-900">
                       <strong>Quick Glance:</strong> {ch.glance}
                     </div>
 

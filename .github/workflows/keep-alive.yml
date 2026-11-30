@@ -12,9 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Ping Origin
+      - name: Ping Origin (Lite Liveness Check - Zero DB Wakeups)
         run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://www.janasevaashrama.org/api/health)
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://www.janasevaashrama.org/api/health?lite=1")
           echo "Health check HTTP status: $STATUS"
           if [ "$STATUS" -eq 200 ]; then
             echo "Service is healthy and active."

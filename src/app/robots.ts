@@ -39,6 +39,9 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     "Meta-ExternalAgent",
     "Bytespider",
     "cohere-ai",
+    "DuckAssistBot",
+    "YouBot",
+    "Diffbot",
   ];
 
   return {

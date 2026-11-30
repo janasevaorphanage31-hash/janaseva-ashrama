@@ -88,6 +88,33 @@ export default function DonatePage() {
         description: `Official charity bank account for NEFT/RTGS/IMPS contributions: ${SITE.bankDetails.bankName}, Account: ${SITE.bankDetails.accountNumber}, IFSC: ${SITE.bankDetails.ifscCode}, UPI ID: ${SITE.bankDetails.upiId}. Eligible for 80G tax rebate.`,
       },
       {
+        "@type": "HowTo",
+        name: "How to Donate Online to Janaseva Ashrama with Instant 80G Tax Receipt",
+        description:
+          "Make a secure contribution via UPI, Cards, NetBanking, or Axis Bank NEFT/RTGS and get an instant digital Section 80G Form 10AC tax exemption receipt.",
+        totalTime: "PT2M",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Choose Meal Seva or Child Support Amount",
+            text: "Select from quick impact amounts starting at ₹11, ₹101 (Hot Lunch), ₹500 (Weekly Child Nutrition), ₹2,500 (1-Time Meal for 25 Boys), or ₹4,500 (Full-Day Annadana).",
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Enter Donor & Optional PAN Details",
+            text: "Provide your name, mobile number, and optional PAN card number for 50% Section 80G Form 10AC tax deduction certification.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Pay via UPI, Card or Bank Transfer",
+            text: "Complete payment via RBI-authorized Razorpay gateway or Axis Bank transfer (A/c: 913020019616990, IFSC: UTIB0000102) and download your instant 80G receipt.",
+          },
+        ],
+      },
+      {
         "@type": "BreadcrumbList",
         itemListElement: [
           {

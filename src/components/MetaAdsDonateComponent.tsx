@@ -2167,6 +2167,8 @@ export function MetaAdsDonateComponent() {
                     <img
                       src={tier.image}
                       alt={tier.name}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Warm Radiant Scrim Overlay for 100% Crisp Legibility */}

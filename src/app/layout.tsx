@@ -167,7 +167,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name: "Bengaluru, Karnataka, India",
         },
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-11-23T12:00:00+05:30",
+        dateModified: "2026-11-30T12:00:00+05:30",
         sameAs: [
           SITE.mapsUrl,
           SITE.instagramUrl,
@@ -390,7 +390,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         name: SITE.name,
         alternateName: ["Janaseva Orphanage", "Janaseva Ashrama Bangalore"],
         image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
-        dateModified: "2026-11-23T12:00:00+05:30",
+        dateModified: "2026-11-30T12:00:00+05:30",
         publisher: { "@id": `${SITE.url}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
@@ -407,12 +407,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         url: SITE.url,
         name: "Janaseva Ashrama: Orphanage & Children's Home in Bangalore | 80G Tax Exemption",
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-11-23T12:00:00+05:30",
+        dateModified: "2026-11-30T12:00:00+05:30",
         description:
           "Official website of Janaseva Ashrama, a registered children's home & orphanage in Bengaluru, Karnataka nurturing 25 resident boys with meals, shelter, education, and 80G tax exemption.",
         speakable: {
           "@type": "SpeakableSpecification",
-          cssSelector: ["h1", ".speakable-summary", "#about-mission", "#hero-story"],
+          cssSelector: ["h1", ".speakable-summary", "#hero-story"],
         },
         primaryImageOfPage: {
           "@type": "ImageObject",
@@ -438,6 +438,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         duration: "PT35S",
         contentUrl: `${SITE.url}/media/video-chant-prayer.mp4`,
         embedUrl: `${SITE.url}/#video`,
+        transcript:
+          "25 resident boys at Janaseva Ashrama in Turahalli, Bengaluru chanting sacred universal gratitude prayers together before enjoying wholesome hot Annadana meals.",
         publisher: { "@id": `${SITE.url}/#organization` },
       },
       {

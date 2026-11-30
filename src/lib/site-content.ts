@@ -411,10 +411,10 @@ export const DEFAULT_BANK_DETAILS: BankDetailsItem = {
   branch: "Banashankari",
   accountHolder: "Janaseva Samruddi Education & Rural Development Society (R)",
   accountType: "Current Account",
-  upiVpa: "janaseva.ashrama@axisbank",
+  upiVpa: "MAB.037349050110044@axisbank",
   jjActRegNo: "KA18CH0242",
   form10acUrn: "AABTJ7431MF20231",
-  csrRegistration: "CSR00078945",
+  csrRegistration: "CSR00078800",
   darpanId: "KA/2021/0284729",
 };
 
@@ -726,7 +726,19 @@ export async function getSiteContentMap(): Promise<SiteContentMap> {
           ]
         : DEFAULT_SHAGUN_TIERS,
       ngoActivities: parsed.ngoActivities || DEFAULT_SITE_CONTENT.ngoActivities,
-      bankDetails: { ...DEFAULT_SITE_CONTENT.bankDetails, ...(parsed.bankDetails || {}) },
+      bankDetails: {
+        ...DEFAULT_SITE_CONTENT.bankDetails,
+        ...(parsed.bankDetails || {}),
+        // Correct known legacy placeholder if stored in DB settings
+        csrRegistration:
+          parsed.bankDetails?.csrRegistration === "CSR00078945" || !parsed.bankDetails?.csrRegistration
+            ? "CSR00078800"
+            : parsed.bankDetails.csrRegistration,
+        upiVpa:
+          parsed.bankDetails?.upiVpa === "janaseva.ashrama@axisbank" || !parsed.bankDetails?.upiVpa
+            ? "MAB.037349050110044@axisbank"
+            : parsed.bankDetails.upiVpa,
+      },
     };
 
     cachedSiteContent = { data: content, expiresAt: now + 60_000 };

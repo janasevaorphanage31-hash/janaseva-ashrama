@@ -212,7 +212,11 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
   const [customAmt, setCustomAmt] = useState<string>("");
   const hasSyncedCartOnceRef = useRef(false);
 
-  const posterSrc = content?.heroPosterUrl || "/media/poster-desktop.jpg";
+  const rawPoster = content?.heroPosterUrl;
+  const posterSrc =
+    !rawPoster || rawPoster === "/media/poster-desktop.jpg"
+      ? "/media/poster-desktop.webp"
+      : rawPoster;
   const videoSrc = content?.heroVideoUrl || "/media/video-chant-prayer.mp4";
 
   const [prevVideoSrc, setPrevVideoSrc] = useState(videoSrc);
@@ -434,6 +438,8 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
                     <img
                       src={tier.image}
                       alt={tier.label}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* High-contrast gradient overlay so text is 100% legible */}

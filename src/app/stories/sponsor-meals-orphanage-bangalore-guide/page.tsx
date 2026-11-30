@@ -83,13 +83,16 @@ export default function SponsorMealsGuidePage() {
           "Authoritative guide for Bangalore donors on sponsoring hot meals, checking government licensing under the Juvenile Justice Act, claiming Section 80G tax benefits, and celebrating birthdays with children.",
         image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
         datePublished: "2026-01-15T08:00:00+05:30",
-        dateModified: "2026-11-23T12:00:00+05:30",
+        dateModified: "2026-11-30T12:00:00+05:30",
         author: {
           "@type": "Person",
+          "@id": `${SITE.url}/about/sunita-bai#person`,
           name: "Sunita Bai",
           jobTitle: "Head Caregiver & Matron",
+          url: `${SITE.url}/about/sunita-bai`,
           worksFor: {
             "@type": "Organization",
+            "@id": `${SITE.url}/#organization`,
             name: SITE.name,
             url: SITE.url,
           },
@@ -145,6 +148,36 @@ export default function SponsorMealsGuidePage() {
             text: faq.a,
           },
         })),
+      },
+      {
+        "@type": "HowTo",
+        name: "How to Sponsor Annadana Meals at Janaseva Ashrama Bangalore & Claim 80G Tax Exemption",
+        description:
+          "Step-by-step guide to sponsoring meals for 25 resident boys in Bengaluru with instant Form 10AC 80G tax receipts.",
+        totalTime: "PT3M",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Choose Meal Sponsorship or Celebration Package",
+            text: "Select daily Annadana meals (₹100/meal, ₹2,500 one-time for 25 boys, or ₹4,500 full-day) or birthday packages on the Donate or Celebrate Birthday portal.",
+            url: `${SITE.url}/donate`,
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Enter Donor & Optional 80G PAN Details",
+            text: "Provide your name, mobile number for WhatsApp blessings/updates, email address, and PAN card number for 50% Section 80G tax deduction.",
+            url: `${SITE.url}/checkout`,
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Complete Secure Payment & Receive Instant Receipt",
+            text: "Pay securely via UPI (GPay, PhonePe, Paytm), Cards, or Net Banking via Razorpay or Axis Bank NEFT/RTGS, and download your Form 10AC 80G receipt immediately.",
+            url: `${SITE.url}/transparency`,
+          },
+        ],
       },
     ],
   };
@@ -366,7 +399,7 @@ export default function SponsorMealsGuidePage() {
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6">
                 6. Frequently Asked Questions
               </h2>
-              <div className="space-y-4">
+              <div className="ai-answer-block space-y-4">
                 {ARTICLE_FAQS.map((faq, idx) => (
                   <div key={idx} className="p-4 rounded-xl bg-stone-50 border border-stone-200">
                     <h3 className="font-bold text-stone-900 text-sm md:text-base mb-2">{faq.q}</h3>
@@ -382,9 +415,17 @@ export default function SponsorMealsGuidePage() {
                 SB
               </div>
               <div>
-                <h4 className="font-bold text-stone-900 text-sm">Authored by Sunita Bai</h4>
+                <h4 className="font-bold text-stone-900 text-sm">
+                  Authored by{" "}
+                  <Link href="/about/sunita-bai" className="text-emerald-800 hover:underline">
+                    Sunita Bai
+                  </Link>
+                </h4>
                 <p className="text-xs text-stone-500">
-                  Head Caregiver & Matron, Janaseva Ashrama · Over 10 years of dedicated residential child care in Bengaluru.
+                  Head Caregiver &amp; Matron, Janaseva Ashrama · Over 10 years of dedicated residential child care in Bengaluru.{" "}
+                  <Link href="/about/sunita-bai" className="font-semibold text-emerald-700 hover:underline">
+                    Read profile &rarr;
+                  </Link>
                 </p>
               </div>
             </div>

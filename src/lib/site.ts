@@ -272,8 +272,8 @@ export const EMOTIONAL_QUOTES = [
 export const CINEMATIC = {
   videoDesktop: "/media/video-chant-prayer.mp4",
   videoMobile: "/media/video-chant-prayer.mp4",
-  posterDesktop: "/media/poster-desktop.jpg",
-  posterMobile: "/media/poster.jpg",
+  posterDesktop: "/media/poster-desktop.webp",
+  posterMobile: "/media/poster-mobile.webp",
 };
 
 export const CHAPTERS = [

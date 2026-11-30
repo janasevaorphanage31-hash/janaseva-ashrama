@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Donor Impact & Recurring Giving Dashboard · Janaseva Ashrama",
   description:
     "View your active monthly recurring donations, payment debit history, 80G tax exemption receipts, and manage your Auto-Pay mandates securely.",
+  robots: { index: false, follow: false },
   alternates: {
     canonical: `${SITE.url}/my-impact`,
   },

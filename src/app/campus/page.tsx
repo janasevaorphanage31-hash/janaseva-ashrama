@@ -37,8 +37,46 @@ export const metadata: Metadata = {
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export default function CampusPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/campus#webpage`,
+        url: `${SITE.url}/campus`,
+        name: "Ashrama Campus & Future Facility Plan | Janaseva Ashrama Bangalore",
+        description:
+          "Explore Janaseva Ashrama's Turahalli residential children's home in South Bengaluru and the proposed phased expansion plan for permanent classrooms, library, and healthcare spaces.",
+        mainEntity: {
+          "@type": "Place",
+          name: `${SITE.name} Campus (Turahalli, Bengaluru)`,
+          hasMap: SITE.mapsUrl,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura",
+            addressLocality: SITE.city,
+            addressRegion: SITE.state,
+            postalCode: SITE.pincode,
+            addressCountry: "IN",
+          },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Campus & Facilities", item: `${SITE.url}/campus` },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs items={[{ label: "Campus & Facilities" }]} />
       <PageHero
         eyebrow="Proposed future project"

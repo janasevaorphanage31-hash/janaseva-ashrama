@@ -26,10 +26,12 @@ import { DEFAULT_SITE_CONTENT } from "./site-content";
 
 let seeding: Promise<void> | null = null;
 let isSeeded = false;
+let seedCooldownUntil = 0;
 
 /** Idempotent first-run seed so the site has structure before the admin adds real content. */
 export function ensureSeed(): Promise<void> {
   if (isSeeded) return Promise.resolve();
+  if (Date.now() < seedCooldownUntil) return Promise.resolve();
   if (!seeding) {
     seeding = (async () => {
       try {
@@ -40,64 +42,71 @@ export function ensureSeed(): Promise<void> {
             .values(DEFAULT_ITEMS.map((item) => ({ ...item, active: true, financeApproval: "approved" })))
             .onConflictDoNothing();
         }
-      } catch (e) {
-        console.error("ensureSeed impactItems check failed:", e);
-      }
-      if (process.env.ALLOW_DEMO_SEED === "true") {
-        const [{ t }] = await db.select({ t: count() }).from(todayUpdates);
-        if (t === 0) {
-          await db
-            .insert(todayUpdates)
-            .values(TODAY_SEED.map((u) => ({ ...u, isSample: false })));
+
+        if (process.env.ALLOW_DEMO_SEED === "true") {
+          const [{ t }] = await db.select({ t: count() }).from(todayUpdates);
+          if (t === 0) {
+            await db
+              .insert(todayUpdates)
+              .values(TODAY_SEED.map((u) => ({ ...u, isSample: false })));
+          }
+          const [{ c }] = await db.select({ c: count() }).from(campaigns);
+          if (c === 0) {
+            await db
+              .insert(campaigns)
+              .values({ ...CAMPAIGN_SEED, status: "approved", isSample: false })
+              .onConflictDoNothing();
+          }
         }
-        const [{ c }] = await db.select({ c: count() }).from(campaigns);
-        if (c === 0) {
+        const [{ d }] = await db.select({ d: count() }).from(documents);
+        if (d === 0) await db.insert(documents).values(DOCS_SEED);
+        const [{ m }] = await db.select({ m: count() }).from(impactMetrics);
+        if (m === 0) await db.insert(impactMetrics).values(METRIC_SEED).onConflictDoNothing();
+        const [{ cnt }] = await db
+          .select({ cnt: count() })
+          .from(contentEntries)
+          .where(eq(contentEntries.slug, "global-site-content"));
+        if (cnt === 0) {
           await db
-            .insert(campaigns)
-            .values({ ...CAMPAIGN_SEED, status: "approved", isSample: false })
+            .insert(contentEntries)
+            .values({
+              type: "settings",
+              slug: "global-site-content",
+              title: "Global Website Settings and Copy",
+              body: JSON.stringify(DEFAULT_SITE_CONTENT),
+              status: "published",
+            })
             .onConflictDoNothing();
         }
+        isSeeded = true;
+      } catch (e) {
+        console.error("ensureSeed skipped (cooldown 60s):", e);
+        seedCooldownUntil = Date.now() + 60_000;
+      } finally {
+        seeding = null;
       }
-      const [{ d }] = await db.select({ d: count() }).from(documents);
-      if (d === 0) await db.insert(documents).values(DOCS_SEED);
-      const [{ m }] = await db.select({ m: count() }).from(impactMetrics);
-      if (m === 0) await db.insert(impactMetrics).values(METRIC_SEED).onConflictDoNothing();
-      const [{ cnt }] = await db
-        .select({ cnt: count() })
-        .from(contentEntries)
-        .where(eq(contentEntries.slug, "global-site-content"));
-      if (cnt === 0) {
-        await db
-          .insert(contentEntries)
-          .values({
-            type: "settings",
-            slug: "global-site-content",
-            title: "Global Website Settings and Copy",
-            body: JSON.stringify(DEFAULT_SITE_CONTENT),
-            status: "published",
-          })
-          .onConflictDoNothing();
-      }
-      isSeeded = true;
-    })().catch((e) => {
-      seeding = null;
-      throw e;
-    });
+    })();
   }
   return seeding;
 }
 
 let cachedImpactItems: { data: ImpactItem[]; expiresAt: number } | null = null;
+let dbOutageUntil = 0;
 
 export function invalidateImpactItemsCache(): void {
   cachedImpactItems = null;
 }
 
 async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
+  if (Date.now() < dbOutageUntil) return fallback;
   try {
     if (!isSeeded) await ensureSeed();
     return await fn();
-  } catch (e) {
+  } catch (e: any) {
+    const msg = String(e?.message || e || "");
+    if (msg.includes("quota") || msg.includes("timeout") || msg.includes("ECONNREFUSED")) {
+      dbOutageUntil = Date.now() + 60_000;
+    }
     console.error("content query failed", e);
     return fallback;
   }
@@ -231,7 +240,14 @@ export const getTodayUpdates = () =>
   );
 
 export const getDocuments = () =>
-  safe(() => db.select().from(documents).where(eq(documents.status, "published")).orderBy(asc(documents.sortOrder)), []);
+  safe(
+    async () => {
+      const rows = await db.select().from(documents).where(eq(documents.status, "published")).orderBy(asc(documents.sortOrder));
+      if (rows.length > 0) return rows;
+      return DOCS_SEED.map((d, i) => ({ id: i + 1, ...d }));
+    },
+    DOCS_SEED.map((d, i) => ({ id: i + 1, ...d })),
+  );
 
 export const getMetrics = () =>
   safe(() => db.select().from(impactMetrics).where(eq(impactMetrics.published, true)).orderBy(asc(impactMetrics.sortOrder)), []);

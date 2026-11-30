@@ -37,5 +37,43 @@ export const metadata: Metadata = {
 };
 
 export default function SupporterFormPage() {
-  return <SupporterFormClient />;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/supporter-form#webpage`,
+        url: `${SITE.url}/supporter-form`,
+        name: "Official Supporter Form | Sponsor Food, Clothes & Education",
+        description:
+          "Official Supporter Form of Janaseva Ashrama (Makkala Ashraya Kendra) to sponsor food, clothes, and education for 25 resident boys with Form 10AC 80G tax exemption.",
+        potentialAction: {
+          "@type": "DonateAction",
+          target: `${SITE.url}/supporter-form`,
+          recipient: {
+            "@type": "NGO",
+            "@id": `${SITE.url}/#organization`,
+            name: SITE.name,
+          },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Official Supporter Form", item: `${SITE.url}/supporter-form` },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SupporterFormClient />
+    </>
+  );
 }

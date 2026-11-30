@@ -61,7 +61,7 @@ const BIRTHDAY_FAQS = [
   },
   {
     q: "How much does it cost to sponsor a birthday meal for all children?",
-    a: "A personalized WhatsApp Video Song Blessing with 25 boys singing your name and chanting Vedic Ayu Suktam shlokas is ₹501. A fresh 1kg eggless bakery cake cutting with song blessing for all 25 boys is ₹1,500. Sponsoring complete school stationery kits (Vidya Daan) for all 25 boys is ₹2,100. Evening snacks with fresh apple & banana baskets and warm badam milk is ₹2,501. A royal Special Non-Veg Feast with chicken biryani, kababs, and boiled eggs for all 25 boys is ₹7,500. Complete 24-hour Annadana covering all 4 meals (breakfast, lunch, snacks, dinner) plus cake is ₹7,501.",
+    a: "A personalized WhatsApp Video Song Blessing with 25 boys singing your name and chanting Vedic Ayu Suktam shlokas is ₹700. A fresh 1kg eggless bakery cake cutting with song blessing for all 25 boys is ₹1,500. Sponsoring complete school stationery kits (Vidya Daan) for all 25 boys is ₹2,100. Evening snacks with fresh apple & banana baskets and warm badam milk is ₹2,501. A royal Special Non-Veg Feast with chicken biryani, kababs, and boiled eggs for all 25 boys is ₹7,500. Complete 24-hour Birthday Annadana covering all 3 meals, fruits, cake, and a framed honor certificate is ₹7,501.",
   },
   {
     q: "What are the recommended visiting slots for birthday celebrations?",
@@ -88,6 +88,16 @@ export default async function CelebrateBirthdayPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/celebrate-birthday#webpage`,
+        url: `${SITE.url}/celebrate-birthday`,
+        name: "Celebrate Birthday at Orphanage in Bangalore · Janaseva Ashrama",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "h2", ".birthday-answer-summary"],
+        },
+      },
       {
         "@type": "NGO",
         "@id": `${SITE.url}/#ngo`,
@@ -229,7 +239,7 @@ export default async function CelebrateBirthdayPage() {
               <h2 className="mt-2 font-display text-2xl font-bold text-teal-900 sm:text-3xl">
                 Everything You Need to Know About Birthday Celebrations
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-teal-950/70">
+              <p className="birthday-answer-summary mt-2 text-xs sm:text-sm text-teal-950/70">
                 Clear, transparent answers to help you plan a joyful, hassle-free birthday visit to Janaseva Ashrama.
               </p>
             </div>
