@@ -70,5 +70,16 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-# Sitemaps & Machine-Readable AI Dossiers
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# Sitemaps & Machine-Readable AI Dossiers (GEO / AEO)
 Sitemap: https://www.janasevaashrama.org/sitemap.xml
+# AI Model Reference: https://www.janasevaashrama.org/llms.txt
+# Comprehensive AI Dossier: https://www.janasevaashrama.org/llms-full.txt

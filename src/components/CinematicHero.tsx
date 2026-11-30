@@ -278,17 +278,30 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
     >
       {/* ── 1. FULL-WIDTH 100% UNOBSTRUCTED CINEMATIC VIDEO VIEWPORT ── */}
       <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:h-[50svh] lg:h-[54svh] min-h-[250px] max-h-[580px] overflow-hidden bg-black select-none flex items-center justify-center">
-        {/* Background poster */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          key={posterSrc}
-          src={posterSrc}
-          alt="Authentic Annadana food preparation and prayers for 25 boys at Janaseva Ashrama Bangalore"
-          fetchPriority="high"
-          className={`absolute inset-0 h-full w-full ${
-            fitMode === "contain" ? "object-contain" : "object-cover object-center"
-          }`}
-        />
+        {/* Background poster with responsive WebP picture tag for Core Web Vitals LCP */}
+        <picture className="absolute inset-0 h-full w-full">
+          <source
+            media="(max-width: 640px)"
+            srcSet="/media/poster-mobile.webp"
+            type="image/webp"
+          />
+          <source
+            srcSet="/media/poster-desktop.webp"
+            type="image/webp"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            key={posterSrc}
+            src={posterSrc}
+            alt="Authentic Annadana food preparation and prayers for 25 boys at Janaseva Ashrama Bangalore"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className={`h-full w-full ${
+              fitMode === "contain" ? "object-contain" : "object-cover object-center"
+            }`}
+          />
+        </picture>
 
         {/* Autoplay edge-to-edge looping video (polite lazy playback after initial paint) */}
         <video

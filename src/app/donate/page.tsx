@@ -87,6 +87,23 @@ export default function DonatePage() {
         },
         description: `Official charity bank account for NEFT/RTGS/IMPS contributions: ${SITE.bankDetails.bankName}, Account: ${SITE.bankDetails.accountNumber}, IFSC: ${SITE.bankDetails.ifscCode}, UPI ID: ${SITE.bankDetails.upiId}. Eligible for 80G tax rebate.`,
       },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Donate Online",
+            item: `${SITE.url}/donate`,
+          },
+        ],
+      },
     ],
   };
 

@@ -464,6 +464,24 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* Classical Google thumbnail snippet image tag */}
         <link rel="image_src" href={`${SITE.url}/media/janaseva-ashrama-original.jpg`} />
 
+        {/* Core Web Vitals LCP Hero Image Preload (Responsive WebP) */}
+        <link
+          rel="preload"
+          as="image"
+          href="/media/poster-mobile.webp"
+          type="image/webp"
+          media="(max-width: 640px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/media/poster-desktop.webp"
+          type="image/webp"
+          media="(min-width: 641px)"
+          fetchPriority="high"
+        />
+
         {/* Geographic Meta Tags (GEO Local Optimization for Bengaluru) */}
         <meta name="geo.region" content="IN-KA" />
         <meta name="geo.placename" content="Bengaluru, Karnataka, India" />

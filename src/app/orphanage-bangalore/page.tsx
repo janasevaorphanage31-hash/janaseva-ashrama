@@ -48,13 +48,89 @@ export const metadata: Metadata = {
 export default function OrphanageBangaloreIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: BANGALORE_LOCALITIES.map((loc, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      name: `Orphanage near ${loc.name}, Bangalore`,
-      url: `${SITE.url}/orphanage-bangalore/${loc.slug}`,
-    })),
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE.url}/orphanage-bangalore#webpage`,
+        url: `${SITE.url}/orphanage-bangalore`,
+        name: "Orphanage & Children's Home in Bangalore Localities | Janaseva Ashrama",
+        description:
+          "Verified government-registered orphanage and children's home in Bangalore (JJ Act KA18CH0242). Nurturing 25 resident boys with meals, schooling, shelter & 80G tax exemption across 28 Bangalore neighborhoods.",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "h2", ".locality-summary"],
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: BANGALORE_LOCALITIES.map((loc, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: `Orphanage near ${loc.name}, Bangalore (${loc.distanceKm})`,
+            url: `${SITE.url}/orphanage-bangalore/${loc.slug}`,
+            description: loc.description,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Orphanages in Bangalore Localities",
+            item: `${SITE.url}/orphanage-bangalore`,
+          },
+        ],
+      },
+      {
+        "@type": ["NGO", "ChildCare", "LocalBusiness"],
+        "@id": `${SITE.url}/#organization`,
+        name: SITE.name,
+        legalName: SITE.legalName,
+        url: SITE.url,
+        telephone: SITE.phoneIntl,
+        email: SITE.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura",
+          addressLocality: SITE.city,
+          addressRegion: SITE.state,
+          postalCode: SITE.pincode,
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: SITE.geo.latitude,
+          longitude: SITE.geo.longitude,
+        },
+        hasCredential: [
+          {
+            "@type": "GovernmentPermit",
+            name: "Child Care Institution Registration under JJ Act 2015",
+            identifier: SITE.jjActNumber,
+            issuedBy: {
+              "@type": "GovernmentOrganization",
+              name: "Directorate of Child Protection, Government of Karnataka",
+            },
+          },
+          {
+            "@type": "GovernmentPermit",
+            name: "Section 80G Tax Exemption (Form 10AC)",
+            identifier: SITE.urn,
+            issuedBy: {
+              "@type": "GovernmentOrganization",
+              name: "Income Tax Department, Government of India",
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (

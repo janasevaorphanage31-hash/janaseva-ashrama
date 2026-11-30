@@ -84,8 +84,57 @@ const CHAPTERS = [
 ];
 
 export default function StoriesPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE.url}/stories#webpage`,
+        url: `${SITE.url}/stories`,
+        name: "Documentary Stories & Journal · Janaseva Ashrama",
+        description:
+          "Grounded documentary storytelling from daily life at Janaseva Ashrama in Bengaluru. Discover how nutrition, education, and loving care shape each day.",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "h2", ".story-glance"],
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: CHAPTERS.map((ch, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: ch.title,
+            description: ch.glance,
+            image: `${SITE.url}${ch.image}`,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Stories & Journal",
+            item: `${SITE.url}/stories`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs items={[{ label: "Stories & Journal" }]} />
       <PageHero
         eyebrow="Documentary Journal"

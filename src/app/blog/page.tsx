@@ -22,8 +22,69 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${SITE.url}/blog#blog`,
+        name: "Janaseva Ashrama Blog & Donor Guides",
+        description:
+          "Authoritative articles, donor guides, and community impact reports on child care, 80G tax benefits, Annadana meal sponsorship, and charity transparency in Bengaluru.",
+        url: `${SITE.url}/blog`,
+        publisher: {
+          "@type": "NGO",
+          name: SITE.name,
+          legalName: SITE.legalName,
+          url: SITE.url,
+          logo: `${SITE.url}/logo/janaseva-logo.png`,
+        },
+        blogPost: [
+          {
+            "@type": "BlogPosting",
+            headline: "How to Sponsor Meals (Annadana) & Donate to Orphanages in Bangalore (80G Tax Exemption Guide)",
+            url: `${SITE.url}/stories/sponsor-meals-orphanage-bangalore-guide`,
+            image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+            datePublished: "2026-01-15T08:00:00+05:30",
+            dateModified: "2026-11-23T12:00:00+05:30",
+            author: {
+              "@type": "Person",
+              name: "Sunita Bai",
+              jobTitle: "Head Caregiver & Matron",
+              worksFor: {
+                "@type": "Organization",
+                name: SITE.name,
+              },
+            },
+          },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog & Donor Guides",
+            item: `${SITE.url}/blog`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs items={[{ label: "Blog & Guides" }]} />
       <PageHero
         eyebrow="Donor Resources & Knowledge Base"
