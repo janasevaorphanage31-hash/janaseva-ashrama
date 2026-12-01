@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { formatINR } from "@/lib/site";
 import { SiteContentManager } from "./SiteContentManager";
+import { compressAndUploadMedia, formatBytes } from "@/lib/media-compress";
 
 type Tab =
   | "siteContent"
@@ -242,18 +243,17 @@ function FileUploadField({
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
-    onMessage(`Uploading ${file.name}…`);
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("category", category);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (res.ok && data.url) {
-        onChange(data.url);
-        onMessage(`Uploaded successfully: ${data.originalName} (${data.url})`);
+      const result = await compressAndUploadMedia(file, category, { onStatus: onMessage });
+      if (result.ok && result.url) {
+        onChange(result.url);
+        const comp = result.compression;
+        const saved = comp?.wasCompressed
+          ? ` (${formatBytes(comp.originalBytes)} → ${formatBytes(comp.compressedBytes)})`
+          : "";
+        onMessage(`Uploaded successfully: ${result.originalName} (${result.url})${saved}`);
       } else {
-        onMessage(data.error || "File upload failed.");
+        onMessage(result.error || "File upload failed.");
       }
     } catch {
       onMessage("Network error during file upload.");
@@ -367,7 +367,7 @@ function CreatePanel({
           packageTitle: wishPkgTitle,
           packageCost: Number(wishPkgCost) || 3500,
           videoUrl: wishVideoUrl || "/media/ashrama_video.mp4",
-          thumbnailUrl: wishThumbUrl || "/media/meals.jpg",
+          thumbnailUrl: wishThumbUrl || "/media/real-warm-milk-mugs.jpg",
           quote: wishQuote,
         };
         const saveRes = await fetch("/api/admin/site-content", {
@@ -408,7 +408,7 @@ function CreatePanel({
         category,
         unitPrice: Number(price),
         unitLabel,
-        imageUrl: imageUrl || "/media/poster.jpg",
+        imageUrl: imageUrl || "/media/hero-star-hearts.jpg",
         gallery: gallery || null,
         schemes: schemes || null,
         todayNeed,
@@ -421,7 +421,7 @@ function CreatePanel({
         title,
         body,
         category,
-        imageUrl: imageUrl || "/media/learning.jpg",
+        imageUrl: imageUrl || "/media/real-study-hall-teacher.jpg",
         status: "published",
       };
     } else if (tab === "metrics") {
@@ -615,7 +615,7 @@ function CreatePanel({
                   category="celebrations"
                   accept="image/*"
                   onMessage={onMessage}
-                  placeholder="/media/meals.jpg or upload .jpg/.png"
+                  placeholder="/media/real-warm-milk-mugs.jpg or upload .jpg/.png"
                 />
               </div>
 
@@ -704,7 +704,7 @@ function CreatePanel({
                   category="images"
                   accept="image/*"
                   onMessage={onMessage}
-                  placeholder="/media/food.jpg or upload .jpg/.png"
+                  placeholder="/media/real-warm-milk-mugs.jpg or upload .jpg/.png"
                 />
               </div>
 
@@ -715,7 +715,7 @@ function CreatePanel({
                 <input
                   value={gallery}
                   onChange={(e) => setGallery(e.target.value)}
-                  placeholder="/media/meals.jpg, /media/chapter2_breakfast.mp4"
+                  placeholder="/media/real-warm-milk-mugs.jpg, /media/chapter2_breakfast.mp4"
                   className="w-full rounded-xl border p-2 text-xs font-mono text-teal-900"
                 />
               </div>
@@ -794,7 +794,7 @@ function CreatePanel({
                   category="images"
                   accept="image/*"
                   onMessage={onMessage}
-                  placeholder="/media/learning.jpg or upload .jpg/.png"
+                  placeholder="/media/real-study-hall-teacher.jpg or upload .jpg/.png"
                 />
               </div>
             </div>
@@ -899,7 +899,7 @@ function CreatePanel({
                   category="general"
                   accept="image/*,video/*"
                   onMessage={onMessage}
-                  placeholder="/media/learning.jpg or upload file"
+                  placeholder="/media/real-study-hall-teacher.jpg or upload file"
                 />
               </div>
               <div>
@@ -1010,7 +1010,7 @@ function RowCard({
           <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-teal-900">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={row.imageUrl || "/media/poster.jpg"}
+              src={row.imageUrl || "/media/hero-star-hearts.jpg"}
               alt={row.name || "Impact Item"}
               className="h-full w-full object-cover"
             />
@@ -1352,7 +1352,7 @@ function EditModal({
                 category="images"
                 accept="image/*"
                 onMessage={onMessage}
-                placeholder="/media/food.jpg or upload .jpg/.png"
+                placeholder="/media/real-warm-milk-mugs.jpg or upload .jpg/.png"
               />
             </div>
             <div>
@@ -1362,7 +1362,7 @@ function EditModal({
               <input
                 value={gallery}
                 onChange={(e) => setGallery(e.target.value)}
-                placeholder="/media/food.jpg, /media/chapter2_breakfast.mp4"
+                placeholder="/media/real-warm-milk-mugs.jpg, /media/chapter2_breakfast.mp4"
                 className="w-full rounded-xl border p-2 text-xs font-mono"
               />
             </div>

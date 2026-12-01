@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         alt: "Make a Day Matter at Janaseva Ashrama",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Make a Day Matter · Janaseva Ashrama Bangalore",
     description: "Occasion giving and meal dedications with 80G tax benefit.",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
 };
 

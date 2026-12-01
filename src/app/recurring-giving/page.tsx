@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         alt: "Janaseva Ashrama Monthly Giving",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Monthly Regular Giving · Janaseva Ashrama Bangalore",
     description: "Support 25 resident boys with automatic monthly giving.",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
 };
 

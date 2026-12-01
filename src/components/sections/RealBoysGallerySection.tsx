@@ -13,6 +13,19 @@ import {
   type GalleryCategory,
 } from "@/data/ashrama-curated-gallery";
 
+const GALLERY_VIDEO_POSTERS: Record<string, string> = {
+  "/media/video-chant-prayer.mp4": "/media/real-prayer-rows-wide.jpg",
+  "/media/video-birthday-celebration.mp4": "/media/real-birthday-cake-moment.jpg",
+  "/media/video-birthday-wishes.mp4": "/media/real-birthday-family-visit.jpg",
+  "/media/chapter3_vidya.mp4": "/media/real-study-hall-teacher.jpg",
+  "/media/video-art-showcase.mp4": "/media/real-art-smiles.jpg",
+  "/media/video-school-kits.mp4": "/media/real-school-kits-bags.jpg",
+  "/media/ashrama_video.mp4": "/media/hero-star-hearts.jpg",
+  "/media/chapter2_breakfast.mp4": "/media/real-warm-milk-mugs.jpg",
+  "/media/chapter4_play.mp4": "/media/real-clapping-games-joy.jpg",
+  "/media/chapter5_night.mp4": "/media/real-warm-blankets-winter.jpg",
+};
+
 export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } = {}) {
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>("All Moments");
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
@@ -26,7 +39,7 @@ export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } 
       id: `db-media-${m.id}`,
       semanticName: m.key || `media-${m.id}`,
       type: m.kind === "video" ? ("video" as const) : ("image" as const),
-      url: m.publicUrl || m.originalUrl || "/media/learning.jpg",
+      url: m.publicUrl || m.originalUrl || "/media/real-study-hall-teacher.jpg",
       title: m.caption || m.altText || "Ashrama Life Moment",
       kannada: "ಆಶ್ರಮದ ಜೀವನದ ಕ್ಷಣ",
       description: m.altText || m.caption || "Authentic moment captured at Janaseva Ashrama, Bangalore.",
@@ -216,7 +229,8 @@ export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } 
                   <div className="relative h-full w-full">
                     <video
                       src={item.url}
-                      preload="metadata"
+                      poster={GALLERY_VIDEO_POSTERS[item.url] || "/media/hero-star-hearts.jpg"}
+                      preload="none"
                       muted
                       playsInline
                       className="h-full w-full object-cover group-hover:scale-105 transition duration-300"
@@ -281,7 +295,7 @@ export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } 
               onClick={() => setShowAll(true)}
               className="focus-ring inline-flex items-center gap-2 rounded-2xl bg-teal-900 px-6 py-3 text-xs font-bold text-white hover:bg-teal-950 transition shadow-sm active:scale-95 cursor-pointer"
             >
-              <span>📷 View All 39 Ashrama Moments (+{filteredItems.length - 8} More)</span>
+              <span>📷 View All {filteredItems.length} Ashrama Moments (+{filteredItems.length - 8} More)</span>
               <span>↓</span>
             </button>
           </div>

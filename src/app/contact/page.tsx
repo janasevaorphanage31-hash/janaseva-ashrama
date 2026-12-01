@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         alt: "Contact Janaseva Ashrama Bangalore",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Janaseva Ashrama Bangalore",
     description: "Call or message us on WhatsApp to schedule visits or dedicate meals.",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
 };
 

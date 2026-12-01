@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         alt: "Janaseva Ashrama Orphanage Bangalore",

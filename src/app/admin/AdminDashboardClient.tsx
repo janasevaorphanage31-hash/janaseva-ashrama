@@ -15,6 +15,8 @@ import {
 import { ValidationErrorModal } from "@/components/ValidationErrorModal";
 import { CURATED_GALLERY } from "@/data/ashrama-curated-gallery";
 import type { TodayMealStatusItem } from "@/lib/site-content";
+import { compressAndUploadMedia, formatBytes } from "@/lib/media-compress";
+import { SmartMediaUploader } from "@/components/admin/SmartMediaUploader";
 
 const AdminTabSkeleton = () => (
   <div className="rounded-3xl bg-white p-8 text-center text-sm font-semibold text-teal-950/60 shadow-xs ring-1 ring-teal-900/10">
@@ -34,12 +36,8 @@ const AdminMarketingHub = dynamic(
   () => import("@/components/admin/AdminMarketingHub").then((m) => m.AdminMarketingHub),
   { ssr: false, loading: AdminTabSkeleton }
 );
-const WhatsAppDashboard = dynamic(
-  () => import("@/components/admin/whatsapp/WhatsAppDashboard").then((m) => m.WhatsAppDashboard),
-  { ssr: false, loading: AdminTabSkeleton }
-);
 
-type Tab = "analytics" | "crm" | "whatsapp" | "subscriptions" | "marketing" | "celebrations" | "content" | "media" | "catalogs" | "documents" | "community" | "team";
+type Tab = "analytics" | "crm" | "subscriptions" | "marketing" | "celebrations" | "content" | "media" | "catalogs" | "documents" | "community" | "team";
 
 interface AdminDashboardProps {
   initialSession: {
@@ -69,23 +67,26 @@ const CATEGORIES = [
 ];
 
 const ASHRAMA_PRESET_PHOTOS = [
+  { label: "❤️ 25 Brothers Star Hearts (Hero)", url: "/media/hero-star-hearts.jpg" },
+  { label: "📚 Evening Study & Teacher Mentorship", url: "/media/real-study-hall-teacher.jpg" },
+  { label: "🥛 Warm Milk Mugs & Smiles", url: "/media/real-warm-milk-mugs.jpg" },
+  { label: "🎂 Real Birthday Cake Celebration", url: "/media/real-birthday-cake-moment.jpg" },
+  { label: "🥳 Birthday Party Hats & Cards", url: "/media/real-birthday-hats-wishes.jpg" },
+  { label: "🙏 Morning Prayer Rows", url: "/media/real-prayer-rows-wide.jpg" },
+  { label: "🎨 Art & Portraits Showcase", url: "/media/real-art-showcase-1.jpg" },
+  { label: "🎒 New School Bags & Kits", url: "/media/real-school-kits-bags.jpg" },
+  { label: "🧡 Saffron Uniform Group Thumbs-Up", url: "/media/real-boys-family-saffron.jpg" },
+  { label: "🎲 Indoor Ludo & Games", url: "/media/real-ludo-indoor-games.jpg" },
+  { label: "🍱 Steel Tiffin & Water Bottles", url: "/media/real-tiffin-bottles-kit.jpg" },
+  { label: "🛏️ Warm Winter Blankets", url: "/media/real-warm-blankets-winter.jpg" },
   { label: "🍗 Non-Veg Biryani Feast (₹7,500)", url: "/media/non-veg-biryani-feast.jpg" },
-  { label: "🍲 Annadana Hall", url: "/media/annadana-hall-hd.jpg" },
-  { label: "🎂 Birthday Cake Celebration", url: "/media/birthday-cake-celebration.jpg" },
-  { label: "🙏 Morning Satsang Altar", url: "/media/boys-group-altar.jpg" },
-  { label: "🎨 Art & Drawings Class", url: "/media/art-drawings.jpg" },
-  { label: "🎯 Carrom & Play", url: "/media/carrom-play.jpg" },
-  { label: "🛏️ Evening Satsang Dorm", url: "/media/evening-satsang.jpg" },
-  { label: "🧮 Abacus & Mathematics", url: "/media/abacus-math-class.jpg" },
-  { label: "👕 School Uniform Assembly", url: "/media/boys-group-red-assembly.jpg" },
-  { label: "🧘 Yoga & Healthcare", url: "/media/yoga-day.jpg" },
-  { label: "🍎 Fresh Fruits & Milk", url: "/media/fruits.jpg" },
-  { label: "🎂 Birthday Celebration", url: "/media/birthday-cake-celebration.jpg" },
-  { label: "💻 Mentorship & Lab", url: "/media/mentorship-story-circle.jpg" },
-  { label: "🇮🇳 Flag Assembly", url: "/media/flag-assembly.jpg" },
-  { label: "🏡 Ashrama Campus", url: "/media/janaseva-ashrama-original.jpg" },
-  { label: "🥛 Hot Morning Milk", url: "/media/food.jpg" },
-  { label: "📜 Certificates & Honors", url: "/media/excellence-certificates.jpg" },
+  { label: "🍲 Annadana Hall", url: "/media/real-warm-milk-mugs.jpg" },
+  { label: "🎂 Birthday Cake Celebration", url: "/media/real-birthday-cake-moment.jpg" },
+  { label: "🙏 Morning Satsang Altar", url: "/media/real-prayer-rows-wide.jpg" },
+  { label: "🧘 Yoga & Healthcare", url: "/media/real-prayer-rows-wide.jpg" },
+  { label: "🍎 Fresh Fruits & Milk", url: "/media/real-milk-bananas-snack.jpg" },
+  { label: "🏡 Ashrama Campus", url: "/media/hero-star-hearts.jpg" },
+  { label: "📜 Certificates & Honors", url: "/media/real-notebooks-books-gift.jpg" },
 ];
 
 const ROLES_INFO: { role: string; label: string; desc: string }[] = [
@@ -121,7 +122,6 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
     const validTabs: Tab[] = [
       "analytics",
       "crm",
-      "whatsapp",
       "subscriptions",
       "marketing",
       "celebrations",
@@ -134,6 +134,8 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
     ];
     if (tabParam && validTabs.includes(tabParam)) {
       setActiveTab(tabParam);
+    } else if (params.get("tab") === "whatsapp") {
+      setActiveTab("analytics");
     }
   }, []);
 
@@ -150,7 +152,6 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
   // Unified Workspace Mapping (Customer & Website-First Architecture)
   const primaryModule = useMemo(() => {
     if (activeTab === "crm" || activeTab === "subscriptions" || activeTab === "documents") return "donations";
-    if (activeTab === "whatsapp") return "whatsapp";
     if (activeTab === "team") return "team";
     if (
       activeTab === "content" ||
@@ -165,14 +166,13 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
     return "overview";
   }, [activeTab]);
 
-  function handleModuleSwitch(module: "overview" | "donations" | "whatsapp" | "team" | "ashrama") {
+  function handleModuleSwitch(module: "overview" | "donations" | "team" | "ashrama") {
     if (module === "overview") handleTabChange("analytics");
     else if (module === "donations") {
       if (activeTab !== "crm" && activeTab !== "subscriptions" && activeTab !== "documents") {
         handleTabChange("crm");
       }
-    } else if (module === "whatsapp") handleTabChange("whatsapp");
-    else if (module === "team") handleTabChange("team");
+    } else if (module === "team") handleTabChange("team");
     else if (module === "ashrama") {
       if (
         activeTab !== "content" &&
@@ -394,24 +394,23 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
   const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
   const [uploadCategory, setUploadCategory] = useState("images");
 
-  // Handle direct file upload to /api/admin/upload
+  // Handle direct file upload to /api/admin/upload with automatic photo & video compression
   async function handleFileUpload(file: File, category = "images"): Promise<string | null> {
     setUploading(true);
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("category", category);
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: fd,
+      const result = await compressAndUploadMedia(file, category, {
+        onStatus: (msg) => setNotification(msg),
       });
-      const data = await res.json();
-      if (res.ok && data.url) {
-        setNotification(`Uploaded successfully: ${data.originalName} (${data.url})`);
-        setUploadedUrl(data.url);
-        return data.url;
+      if (result.ok && result.url) {
+        const comp = result.compression;
+        const savedNote = comp?.wasCompressed
+          ? ` (compressed ${formatBytes(comp.originalBytes)} → ${formatBytes(comp.compressedBytes)}, saved ${comp.savedPercent}%)`
+          : "";
+        setNotification(`Uploaded successfully: ${result.originalName}${savedNote}`);
+        setUploadedUrl(result.url);
+        return result.url;
       } else {
-        setNotification(data.error || "File upload failed.");
+        setNotification(result.error || "File upload failed.");
         return null;
       }
     } catch {
@@ -711,7 +710,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
       subtitle: "Authentic Life at Janaseva",
       duration: "0:45",
       videoSrc: "/media/ashrama_video.mp4",
-      posterSrc: "/media/poster.jpg",
+      posterSrc: "/media/hero-star-hearts.jpg",
       associatedSlug: "meal",
       associatedItemName: "Child Welfare Support",
       associatedPrice: 100,
@@ -1187,7 +1186,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
       packageTitle: "Special Birthday Lunch with Payasam",
       packageCost: 3500,
       videoUrl: "/media/video-chant-prayer.mp4",
-      thumbnailUrl: "/media/birthday-cake-celebration.jpg",
+      thumbnailUrl: "/media/real-birthday-cake-moment.jpg",
       quote: "Happy Birthday! Thank you for sponsoring our wholesome feast! All 25 of us chanted your name with gratitude!",
     };
     setContentForm({
@@ -1218,7 +1217,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
       title: "Community Seva Drive",
       subtitle: "Serving with unconditional love",
       cadence: "Weekly Seva Drive",
-      image: "/media/annadana-hall-hd.jpg",
+      image: "/media/real-warm-milk-mugs.jpg",
       metricBadge: "Active Seva",
       emotionalTag: "🍲 Nourishing destitute lives",
       shortDesc: "Caregivers and children serve wholesome food to vulnerable families in Bengaluru.",
@@ -1420,7 +1419,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
   async function createCatalogItem(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const finalImage = (fd.get("imageUrl") as string) || newCatalogImageUrl || "/media/annadana-hall-hd.jpg";
+    const finalImage = (fd.get("imageUrl") as string) || newCatalogImageUrl || "/media/real-warm-milk-mugs.jpg";
     const payload = {
       name: fd.get("name"),
       description: fd.get("description"),
@@ -2054,7 +2053,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
           {[
             { id: "overview", label: "📊 Overview" },
             { id: "donations", label: "💳 Donations & 80G" },
-            { id: "whatsapp", label: "💬 WhatsApp Hub" },
             { id: "ashrama", label: "⚙️ Ashrama Ops" },
             ...(initialSession.user.role === "SUPER_ADMIN"
               ? [{ id: "team", label: "👥 Team & Staff" }]
@@ -2227,7 +2225,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   : "bg-teal-50/80 text-teal-900 hover:bg-teal-100 border border-teal-900/10"
               }`}
             >
-              <span>📝 Website Text</span>
+              <span>🎨 Website Customize</span>
             </button>
           </div>
         )}
@@ -3749,7 +3747,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                     </label>
                     <input
                       name="coverImage"
-                      defaultValue="/media/annadana-hall-hd.jpg"
+                      defaultValue="/media/real-warm-milk-mugs.jpg"
                       className="w-full rounded-xl border p-2 text-xs font-mono"
                     />
                   </div>
@@ -4617,51 +4615,52 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
         </div>
       )}
 
-      {/* ==================== 3. WEBSITE CONTENT & TEXT CMS TAB ==================== */}
+      {/* ==================== 3. WEBSITE CUSTOMIZE & TODAY MEALS TAB ==================== */}
       {activeTab === "content" && (
         <div className="space-y-6 pb-20 sm:pb-0">
-          {/* Subtab Navigator */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-2xl ring-1 ring-teal-900/10 shadow-2xs">
-            <div className="flex overflow-x-auto no-scrollbar scrollbar-none gap-1.5 py-1 -mx-1 px-1 sm:mx-0 sm:px-0 sm:flex-wrap">
-              {[
-                { id: "hero", label: "🌟 Hero & Video" },
-                { id: "shagun", label: "🪙 Divine Shagun & Daily Seva" },
-                { id: "celebrations", label: "🎂 Celebrations & Video" },
-                { id: "wishes", label: "📱 Delivered WhatsApp Wishes" },
-                { id: "meals", label: "🍲 Today Live Meals Tracker" },
-                { id: "tiers", label: "🏷️ 5 Official Support Tiers" },
-                { id: "chapters", label: "🎬 Documentary Chapters" },
-                { id: "community", label: "🤝 Activities & Volunteers" },
-                { id: "trust", label: "🛡️ Bank Details & Official Reg" },
-                { id: "quotes", label: "💬 Caregiver Voices & Quotes" },
-                { id: "faqs", label: "❓ FAQs Manager" },
-                { id: "about_contact", label: "🏛️ Mission & Contact Info" },
-                { id: "metrics", label: "📊 Key Impact Numbers & Metrics" },
-              ].map((st) => (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() => setContentSubtab(st.id as any)}
-                  className={`shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer active:scale-95 ${
-                    contentSubtab === st.id
-                      ? "bg-teal-950 text-white shadow-xs"
-                      : "bg-cream/40 text-teal-950/70 hover:bg-cream border border-teal-900/10"
-                  }`}
-                >
-                  {st.label}
-                </button>
-              ))}
-            </div>
+          {/* Subtab Navigator — shown only in Website Customize (hidden in standalone Today Meals view) */}
+          {contentSubtab !== "meals" && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 rounded-2xl ring-1 ring-teal-900/10 shadow-2xs">
+              <div className="flex overflow-x-auto no-scrollbar scrollbar-none gap-1.5 py-1 -mx-1 px-1 sm:mx-0 sm:px-0 sm:flex-wrap">
+                {[
+                  { id: "hero", label: "🌟 Hero & Video" },
+                  { id: "shagun", label: "🪙 Divine Shagun & Daily Seva" },
+                  { id: "celebrations", label: "🎂 Celebrations & Video" },
+                  { id: "wishes", label: "🎬 Blessing Videos Showcase" },
+                  { id: "tiers", label: "🏷️ 5 Official Support Tiers" },
+                  { id: "chapters", label: "🎞️ Documentary Chapters" },
+                  { id: "community", label: "🤝 Activities & Volunteers" },
+                  { id: "trust", label: "🛡️ Bank Details & Official Reg" },
+                  { id: "quotes", label: "💬 Caregiver Voices & Quotes" },
+                  { id: "faqs", label: "❓ FAQs Manager" },
+                  { id: "about_contact", label: "🏛️ Mission & Contact Info" },
+                  { id: "metrics", label: "📊 Key Impact Numbers & Metrics" },
+                ].map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => setContentSubtab(st.id as any)}
+                    className={`shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer active:scale-95 ${
+                      contentSubtab === st.id
+                        ? "bg-teal-950 text-white shadow-xs"
+                        : "bg-cream/40 text-teal-950/70 hover:bg-cream border border-teal-900/10"
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                ))}
+              </div>
 
-            <button
-              type="button"
-              disabled={contentSaving || !contentForm}
-              onClick={() => void handleSaveContent()}
-              className="inline-flex shrink-0 rounded-xl bg-saffron px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-saffron-dark transition disabled:opacity-50 cursor-pointer active:scale-95"
-            >
-              {contentSaving ? "Saving..." : "💾 Save Changes"}
-            </button>
-          </div>
+              <button
+                type="button"
+                disabled={contentSaving || !contentForm}
+                onClick={() => void handleSaveContent()}
+                className="inline-flex shrink-0 rounded-xl bg-saffron px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-saffron-dark transition disabled:opacity-50 cursor-pointer active:scale-95"
+              >
+                {contentSaving ? "Saving..." : "💾 Save Changes"}
+              </button>
+            </div>
+          )}
 
           {contentLoading || !contentForm ? (
             <p className="text-sm font-semibold text-teal-900/70">Loading website content...</p>
@@ -5424,7 +5423,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                               <input
                                 type="text"
                                 value={tier.imageUrl || ""}
-                                placeholder="/media/annadana-hall-hd.jpg or https://..."
+                                placeholder="/media/real-warm-milk-mugs.jpg or https://..."
                                 onChange={(e) => handleUpdateTier(tierIdx, { imageUrl: e.target.value })}
                                 className="w-full rounded-xl border border-teal-900/15 bg-white px-2.5 py-1.5 text-xs text-teal-950 font-mono"
                               />
@@ -6544,16 +6543,18 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                 </div>
               )}
 
-              {/* SAVE BUTTON AT BOTTOM */}
-              <div className="flex justify-end pt-2">
-                <button
-                  type="submit"
-                  disabled={contentSaving}
-                  className="rounded-xl bg-saffron px-6 py-3 font-bold text-white shadow-sm hover:bg-saffron-dark transition text-sm disabled:opacity-50 cursor-pointer"
-                >
-                  {contentSaving ? "Saving Live Changes..." : "Save All Site Content"}
-                </button>
-              </div>
+              {/* SAVE BUTTON AT BOTTOM (only shown in standalone Today Meals view; Website Customize uses top Save Changes button) */}
+              {contentSubtab === "meals" && (
+                <div className="flex justify-end pt-2">
+                  <button
+                    type="submit"
+                    disabled={contentSaving}
+                    className="rounded-xl bg-saffron px-6 py-3 font-bold text-white shadow-sm hover:bg-saffron-dark transition text-sm disabled:opacity-50 cursor-pointer"
+                  >
+                    {contentSaving ? "Saving Today Meals..." : "💾 Save Today Meals"}
+                  </button>
+                </div>
+              )}
             </form>
           )}
 
@@ -6607,32 +6608,24 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 items-center">
+                <div className="grid gap-4 sm:grid-cols-2 items-start">
                   <div>
-                    <label className="block text-xs font-bold text-teal-200 mb-1.5">
-                      Choose File from Your Device (Images, Videos &bull; up to 50MB):
-                    </label>
-                    <input
-                      type="file"
-                      disabled={uploading}
+                    <SmartMediaUploader
+                      label="Drag & Drop or Select Photos / Videos (Auto-Compressed):"
+                      category={uploadCategory as "images" | "videos" | "documents" | "celebrations"}
                       accept={
                         uploadCategory === "videos"
                           ? "video/mp4,video/webm,video/quicktime"
                           : uploadCategory === "documents"
                           ? ".pdf,.doc,.docx,.xls,.xlsx,.csv"
-                          : "image/*"
+                          : "image/*,video/mp4,video/webm"
                       }
-                      onChange={async (e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          await handleFileUpload(file, uploadCategory);
-                        }
+                      allowMultiple
+                      onStatus={(msg) => setNotification(msg)}
+                      onUploaded={(url) => {
+                        setUploadedUrl(url);
                       }}
-                      className="block w-full text-xs text-teal-100 file:mr-3 file:rounded-xl file:border-0 file:bg-saffron file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-saffron-dark file:cursor-pointer"
                     />
-                    <p className="mt-1 text-[11px] text-teal-100/60">
-                      {uploading ? "Uploading file..." : "Supported: JPG, PNG, WEBP, MP4, WEBM, PDF, DOC, CSV"}
-                    </p>
                   </div>
 
                   {uploadedUrl && (
@@ -6838,7 +6831,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                         value={contentForm?.heroPosterUrl || ""}
                         onChange={(e) => setContentForm({ ...contentForm, heroPosterUrl: e.target.value })}
                         className="w-full rounded-xl border border-teal-900/15 px-3 py-2 text-xs font-mono text-teal-950 bg-white"
-                        placeholder="/media/poster-desktop.jpg"
+                        placeholder="/media/poster-desktop.webp"
                       />
                       <select
                         value={contentForm?.heroPosterUrl || ""}
@@ -7146,7 +7139,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                           <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-teal-900/10">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                              src={u.imageUrl || "/media/poster.jpg"}
+                              src={u.imageUrl || "/media/hero-star-hearts.jpg"}
                               alt={u.title}
                               className="h-full w-full object-cover"
                             />
@@ -7766,10 +7759,10 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                     <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-teal-950 border border-teal-900/15">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={newCatalogImageUrl || "/media/annadana-hall-hd.jpg"}
+                        src={newCatalogImageUrl || "/media/real-warm-milk-mugs.jpg"}
                         alt="Preview"
                         className="h-full w-full object-cover"
-                        onError={(e) => { e.currentTarget.src = "/media/annadana-hall-hd.jpg"; }}
+                        onError={(e) => { e.currentTarget.src = "/media/real-warm-milk-mugs.jpg"; }}
                       />
                     </div>
                     <div className="space-y-2 flex-1 min-w-0">
@@ -7809,14 +7802,14 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                       name="imageUrl"
                       value={newCatalogImageUrl}
                       onChange={(e) => setNewCatalogImageUrl(e.target.value)}
-                      placeholder="/media/annadana-hall-hd.jpg or https://..."
+                      placeholder="/media/real-warm-milk-mugs.jpg or https://..."
                       className="w-full rounded-xl border p-2 text-xs font-mono"
                     />
                   </div>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-teal-900/70 mb-1">Gallery Media URLs (comma-separated):</label>
-                  <input name="gallery" placeholder="/media/meals.jpg, /media/fruits.jpg" className="w-full rounded-xl border p-2 text-xs font-mono" />
+                  <input name="gallery" placeholder="/media/real-warm-milk-mugs.jpg, /media/real-milk-bananas-snack.jpg" className="w-full rounded-xl border p-2 text-xs font-mono" />
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-teal-900/70 mb-1">Accounting / Allocation Meaning:</label>
@@ -7855,11 +7848,11 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                     <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-teal-900 border border-teal-900/15">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={item.imageUrl || "/media/annadana-hall-hd.jpg"}
+                        src={item.imageUrl || "/media/real-warm-milk-mugs.jpg"}
                         alt={item.name}
                         className="h-full w-full object-cover"
                         onError={(e) => {
-                          e.currentTarget.src = "/media/annadana-hall-hd.jpg";
+                          e.currentTarget.src = "/media/real-warm-milk-mugs.jpg";
                         }}
                       />
                     </div>
@@ -7993,11 +7986,11 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                         <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-teal-950 border border-teal-900/15">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={editingCatalog.imageUrl || "/media/annadana-hall-hd.jpg"}
+                            src={editingCatalog.imageUrl || "/media/real-warm-milk-mugs.jpg"}
                             alt={editingCatalog.name}
                             className="h-full w-full object-cover"
                             onError={(e) => {
-                              e.currentTarget.src = "/media/annadana-hall-hd.jpg";
+                              e.currentTarget.src = "/media/real-warm-milk-mugs.jpg";
                             }}
                           />
                         </div>
@@ -8038,14 +8031,14 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                           name="imageUrl"
                           value={editingCatalog.imageUrl || ""}
                           onChange={(e) => setEditingCatalog({ ...editingCatalog, imageUrl: e.target.value })}
-                          placeholder="/media/annadana-hall-hd.jpg or https://..."
+                          placeholder="/media/real-warm-milk-mugs.jpg or https://..."
                           className="w-full rounded-xl border p-2 text-xs font-mono"
                         />
                       </div>
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-teal-900/70 mb-1">Gallery Media URLs:</label>
-                      <input name="gallery" defaultValue={editingCatalog.gallery || ""} placeholder="/media/meals.jpg, /media/fruits.jpg" className="w-full rounded-xl border p-2 text-xs font-mono" />
+                      <input name="gallery" defaultValue={editingCatalog.gallery || ""} placeholder="/media/real-warm-milk-mugs.jpg, /media/real-milk-bananas-snack.jpg" className="w-full rounded-xl border p-2 text-xs font-mono" />
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-teal-900/70 mb-1">Display Sort Order:</label>
@@ -8379,7 +8372,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   </div>
                   <input
                     type="text"
-                    value={contentForm?.volunteerPhotoUrl || "/media/volunteers.jpg"}
+                    value={contentForm?.volunteerPhotoUrl || "/media/real-boys-family-saffron.jpg"}
                     onChange={(e) => setContentForm({ ...contentForm, volunteerPhotoUrl: e.target.value })}
                     className="w-full rounded-xl border border-teal-900/15 p-1.5 text-xs font-mono bg-white"
                   />
@@ -8458,7 +8451,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   </div>
                   <input
                     type="text"
-                    value={contentForm?.creatorPhotoUrl || "/media/community.jpg"}
+                    value={contentForm?.creatorPhotoUrl || "/media/hero-star-hearts.jpg"}
                     onChange={(e) => setContentForm({ ...contentForm, creatorPhotoUrl: e.target.value })}
                     className="w-full rounded-xl border border-teal-900/15 p-1.5 text-xs font-mono bg-white"
                   />
@@ -8806,11 +8799,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
         </div>
       )}
 
-      {/* ==================== 9. WHATSAPP CRM & BROADCAST SUITE ==================== */}
-      {activeTab === "whatsapp" && (
-        <WhatsAppDashboard initialSession={initialSession} />
-      )}
-
       {/* ==================== ADD EMPLOYEE MODAL ==================== */}
       {newMemberModalOpen && (
         <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center sm:items-center p-0 sm:p-4 bg-teal-950/70 backdrop-blur-xs animate-fadeIn">
@@ -9087,7 +9075,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   <input
                     value={dailyPhotoPreview}
                     onChange={(e) => setDailyPhotoPreview(e.target.value)}
-                    placeholder="Image URL (e.g. /media/food.jpg or paste link)"
+                    placeholder="Image URL (e.g. /media/real-warm-milk-mugs.jpg or paste link)"
                     className="mt-2 w-full rounded-xl border p-2.5 text-xs font-mono text-teal-900"
                   />
                 )}
@@ -9469,7 +9457,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   <input
                     name="posterUrl"
                     defaultValue={editingDbMedia.posterUrl || ""}
-                    placeholder="/media/poster.jpg"
+                    placeholder="/media/hero-star-hearts.jpg"
                     className="w-full rounded-xl border p-2 text-xs font-mono text-teal-950"
                   />
                 </div>
@@ -10005,19 +9993,6 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
           >
             <span className="text-lg">💳</span>
             <span className="text-[10px] tracking-tight">Donations</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleModuleSwitch("whatsapp")}
-            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition min-w-[54px] min-h-[44px] cursor-pointer ${
-              primaryModule === "whatsapp"
-                ? "text-teal-950 font-black bg-teal-900/10 ring-1 ring-teal-900/15"
-                : "text-teal-950/60 hover:text-teal-950 font-medium"
-            }`}
-          >
-            <span className="text-lg">💬</span>
-            <span className="text-[10px] tracking-tight">WhatsApp</span>
           </button>
 
           <button

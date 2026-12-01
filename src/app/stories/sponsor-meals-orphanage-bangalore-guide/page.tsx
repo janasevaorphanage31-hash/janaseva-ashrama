@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         alt: "Annadana Meal Feast at Janaseva Ashrama Bangalore",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "How to Sponsor Meals & Donate to Orphanages in Bangalore (2026 Guide)",
     description: "Verified costs, legal checks, visiting tips, and 80G tax exemption for Bangalore donors.",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
 };
 
@@ -80,7 +80,7 @@ export default function SponsorMealsGuidePage() {
         headline: "How to Sponsor Meals (Annadana) & Donate to Orphanages in Bangalore: A Complete 2026 Guide",
         description:
           "Authoritative guide for Bangalore donors on sponsoring hot meals, checking government licensing under the Juvenile Justice Act, claiming Section 80G tax benefits, and celebrating birthdays with children.",
-        image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        image: `${SITE.url}/media/hero-star-hearts.jpg`,
         datePublished: "2026-01-15T08:00:00+05:30",
         dateModified: "2026-11-30T12:00:00+05:30",
         author: {

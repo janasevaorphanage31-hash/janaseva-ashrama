@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         alt: "Janaseva Ashrama Privacy Policy",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy Policy · Janaseva Ashrama Bangalore",
     description: "Donor privacy and data protection policies.",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
 };
 

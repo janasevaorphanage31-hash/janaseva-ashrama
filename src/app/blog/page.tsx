@@ -44,7 +44,7 @@ export default function BlogIndexPage() {
             "@type": "BlogPosting",
             headline: "How to Sponsor Meals (Annadana) & Donate to Orphanages in Bangalore (80G Tax Exemption Guide)",
             url: `${SITE.url}/stories/sponsor-meals-orphanage-bangalore-guide`,
-            image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+            image: `${SITE.url}/media/hero-star-hearts.jpg`,
             datePublished: "2026-01-15T08:00:00+05:30",
             dateModified: "2026-11-30T12:00:00+05:30",
             author: {

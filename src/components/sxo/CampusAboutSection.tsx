@@ -1,9 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container, Section } from "@/components/ui";
 import { SITE } from "@/lib/site";
 import { AioAnswerCapsule } from "./AioAnswerCapsule";
 import { SevaComparisonTable } from "./SevaComparisonTable";
 import { TaxSavingsCalculator } from "./TaxSavingsCalculator";
+
+const CAMPUS_SNAPSHOTS = [
+  {
+    src: "/media/real-matron-mentorship.jpg",
+    alt: "Caregiver sitting eye-level mentoring resident boys at Janaseva Ashrama",
+    caption: "Eye-Level Mentorship & Daily Homework Care",
+  },
+  {
+    src: "/media/real-study-hall-wave.jpg",
+    alt: "All 25 boys studying and smiling inside the Turahalli study hall",
+    caption: "25 Boys Active Study Hall in Turahalli",
+  },
+  {
+    src: "/media/real-warm-milk-mugs.jpg",
+    alt: "Resident boys holding warm evening milk mugs together",
+    caption: "Wholesome Daily Meals & Morning Cow Milk",
+  },
+];
 
 const DAILY_ROUTINE = [
   { time: "6:00 AM", activity: "Wake-up, Yoga & Dawn Sanskrit Prayers (Shlokas)" },
@@ -122,6 +141,28 @@ export function CampusAboutSection() {
               ))}
             </ol>
           </div>
+        </div>
+
+        {/* Real Active Campus Photographs */}
+        <div className="grid gap-4 sm:grid-cols-3">
+          {CAMPUS_SNAPSHOTS.map((photo) => (
+            <div
+              key={photo.src}
+              className="overflow-hidden rounded-3xl bg-white ring-1 ring-teal-900/10 shadow-xs"
+            >
+              <div className="relative aspect-[16/10] w-full bg-teal-950/10">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  loading="lazy"
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                />
+              </div>
+              <p className="px-4 py-3 text-xs font-bold text-teal-950">{photo.caption}</p>
+            </div>
+          ))}
         </div>
 
         <SevaComparisonTable variant="sponsorship" />

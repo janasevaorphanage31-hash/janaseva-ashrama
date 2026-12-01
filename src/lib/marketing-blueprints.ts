@@ -347,17 +347,17 @@ export function generateCampaignBlueprint(
         recommendedSiteImages: [
           {
             title: "Birthday Cake Celebration",
-            path: "/media/birthday-cake-celebration.jpg",
+            path: "/media/real-birthday-cake-moment.jpg",
             rationale: "Shows real smiling boys clapping around a celebratory cake with festive cheer.",
           },
           {
             title: "Festive Annadana Feast",
-            path: "/media/annadana-hall-hd.jpg",
+            path: "/media/real-warm-milk-mugs.jpg",
             rationale: "Demonstrates hot fresh Annadana meal served with dignity in the dining hall.",
           },
           {
             title: "Donor with Flowers & Boys",
-            path: "/media/birthday-donor-roses.jpg",
+            path: "/media/real-birthday-cake-moment.jpg",
             rationale: "Builds deep donor trust by depicting visiting family receiving blessings in person.",
           },
         ],
@@ -519,17 +519,17 @@ export function generateCampaignBlueprint(
         recommendedSiteImages: [
           {
             title: "Morning Meal Gratitude & Prayer",
-            path: "/media/boys-meal-gratitude.jpg",
+            path: "/media/real-prayer-closeup.jpg",
             rationale: "Shows boys folding hands in gratitude before their wholesome meal.",
           },
           {
             title: "Annadana Hall Dining Setup",
-            path: "/media/annadana-hall-hd.jpg",
+            path: "/media/real-warm-milk-mugs.jpg",
             rationale: "Clean, hygienic, sunlit community dining hall demonstrating utmost care.",
           },
           {
             title: "Annadana Leaves with Food",
-            path: "/media/annadana-leaves-prayer.jpg",
+            path: "/media/real-prayer-rows-wide.jpg",
             rationale: "Traditional South Indian satvik meal on plantain leaf highlighting pure Indian food tradition.",
           },
         ],
@@ -691,17 +691,17 @@ export function generateCampaignBlueprint(
         recommendedSiteImages: [
           {
             title: "Boys Morning Assembly & Altar",
-            path: "/media/boys-group-altar.jpg",
+            path: "/media/real-prayer-rows-wide.jpg",
             rationale: "Showcases discipline, traditional values, and structured ashrama upbringing.",
           },
           {
             title: "Abacus & Mathematics Class",
-            path: "/media/abacus-math-class.jpg",
+            path: "/media/real-study-focus-boys.jpg",
             rationale: "High proof of serious academic progress and tangible educational outcomes.",
           },
           {
             title: "Art & Schooling Kits",
-            path: "/media/art-schooling.jpg",
+            path: "/media/real-art-drawing-group.jpg",
             rationale: "Shows direct utilization of donor funds into textbooks, uniforms, and stationery.",
           },
         ],
@@ -854,17 +854,17 @@ export function generateCampaignBlueprint(
       recommendedSiteImages: [
         {
           title: "Abacus Mathematics Class",
-          path: "/media/abacus-math-class.jpg",
+          path: "/media/real-study-focus-boys.jpg",
           rationale: "Demonstrates active learning, concentration, and structured skill-building.",
         },
         {
           title: "Art & Schooling Kits",
-          path: "/media/art-schooling.jpg",
+          path: "/media/real-art-drawing-group.jpg",
           rationale: "Shows real books, notebooks, and colorful learning materials.",
         },
         {
           title: "Boys Group Assembly",
-          path: "/media/boys-assembly-maroon.jpg",
+          path: "/media/real-boys-family-black.jpg",
           rationale: "Shows neat, disciplined children in school uniforms ready for classes.",
         },
       ],

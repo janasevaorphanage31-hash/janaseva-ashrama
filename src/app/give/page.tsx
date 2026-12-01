@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/annadana-hall-hd.jpg`,
+        url: `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         width: 1200,
         height: 675,
         alt: "Janaseva Ashrama Resident Children Bangalore",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Support 25 Resident Boys | Janaseva Ashrama Bangalore",
     description:
       "₹500 feeds a child for a week. 100% Tax Exemption under Section 80G Form 10AC.",
-    images: [`${SITE.url}/media/annadana-hall-hd.jpg`],
+    images: [`${SITE.url}/media/real-warm-milk-mugs.jpg`],
   },
 };
 

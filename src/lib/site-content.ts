@@ -200,7 +200,7 @@ export const DEFAULT_CELEBRATION_PACKAGES: CelebrationPackageItem[] = [
     description: "All 25 boys hold a custom name placard, sing 'Happy Birthday' in English & Kannada, and chant sacred Ayu Suktam shlokas for your health and long life.",
     servings: "25 boys singing video on WhatsApp",
     icon: "📱",
-    image: "/media/birthday-wishes-orange.jpg",
+    image: "/media/real-birthday-hats-wishes.jpg",
     features: [
       "Custom name placard held by 25 boys",
       "Happy Birthday song & Vedic Ayu Suktam prayer",
@@ -221,7 +221,7 @@ export const DEFAULT_CELEBRATION_PACKAGES: CelebrationPackageItem[] = [
     description: "Fresh 1kg eggless bakery cake with celebrant's name written in icing. 25 boys gather around, sing, cut cake, and share joyous sweets.",
     servings: "25 boys cake celebration",
     icon: "🎂",
-    image: "/media/birthday-cake-celebration.jpg",
+    image: "/media/real-birthday-cake-moment.jpg",
     features: [
       "Custom name on fresh 1kg eggless cake",
       "25 boys singing Happy Birthday video on WhatsApp",
@@ -242,7 +242,7 @@ export const DEFAULT_CELEBRATION_PACKAGES: CelebrationPackageItem[] = [
     description: "Gift school notebooks, pens, drawing kits, and geometry sets to all 25 school-going boys in the celebrant's honor.",
     servings: "25 boys complete school stationery",
     icon: "📚",
-    image: "/media/school-kit.jpg",
+    image: "/media/real-books-gift-group.jpg",
     features: [
       "Class notebooks & pens for all 25 boys",
       "Art & geometry stationery sets",
@@ -263,7 +263,7 @@ export const DEFAULT_CELEBRATION_PACKAGES: CelebrationPackageItem[] = [
     description: "Steaming hot badam milk, evening savouries, and 10kg fresh apple & banana baskets for a joyful evening celebration party.",
     servings: "Evening celebration for 25 boys",
     icon: "🍎",
-    image: "/media/fruits.jpg",
+    image: "/media/real-milk-banana-boy.jpg",
     features: [
       "Warm nutritious Badam Milk for all 25 boys",
       "10kg fresh apple & banana crates",
@@ -309,7 +309,7 @@ export const DEFAULT_CELEBRATION_PACKAGES: CelebrationPackageItem[] = [
     description: "Sponsor breakfast, cake, festive lunch with sweets, evening fruits, and dinner for the entire 24-hour cycle for all 25 boys.",
     servings: "Full 24-hour Ashrama coverage for 25 boys",
     icon: "👑",
-    image: "/media/birthday-feast-annadana.jpg",
+    image: "/media/real-birthday-family-visit.jpg",
     features: [
       "All 3 meals + evening fruits + birthday cake",
       "Entire day dedicated in celebrant's name",
@@ -345,7 +345,7 @@ export const DEFAULT_NGO_ACTIVITIES: NgoActivityItem[] = [
     title: "Hot Meal Feeds & Hunger Relief",
     subtitle: "Fresh satvik food served with dignity",
     cadence: "Weekly Seva & Drives",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     metricBadge: "15,000+ Meals Served",
     emotionalTag: "🍲 Zero hunger for destitute elders",
     shortDesc: "Beyond daily campus cooking, we distribute hot rice, aromatic sambar, and fresh vegetables to homeless elders and hospital bystanders.",
@@ -361,7 +361,7 @@ export const DEFAULT_NGO_ACTIVITIES: NgoActivityItem[] = [
     title: "Free Medical Camps & Pediatric Care",
     subtitle: "Healing hands for children and elders",
     cadence: "Monthly Health Camp",
-    image: "/media/health.jpg",
+    image: "/media/real-boys-family-blue.jpg",
     metricBadge: "100% Children Screened",
     emotionalTag: "🩺 Complete paediatric vigilance",
     shortDesc: "Volunteer pediatricians and dentists provide comprehensive growth checkups, blood tests, eye screenings, and medicine kits.",
@@ -377,7 +377,7 @@ export const DEFAULT_NGO_ACTIVITIES: NgoActivityItem[] = [
     title: "Evening Tuition & Digital Literacy",
     subtitle: "Modern learning for bright futures",
     cadence: "Daily 5:30 PM - 8:00 PM",
-    image: "/media/education.jpg",
+    image: "/media/real-matron-mentorship.jpg",
     metricBadge: "100% Pass Rate",
     emotionalTag: "📚 Knowledge breaks poverty cycles",
     shortDesc: "Daily homework supervision, STEM experiments, spoken English coaching, and computer labs build self-reliant scholars.",
@@ -390,10 +390,10 @@ export const DEFAULT_NGO_ACTIVITIES: NgoActivityItem[] = [
     id: "sports-culture",
     category: "village",
     categoryLabel: "Sports & Culture",
-    title: "Yoga, Martial Arts & Cricket Club",
+    title: "Yoga, Martial Arts & Indoor Games",
     subtitle: "Physical fitness, discipline & mental peace",
     cadence: "Daily Morning & Evening",
-    image: "/media/play.jpg",
+    image: "/media/real-clapping-games-joy.jpg",
     metricBadge: "Active Daily Coaching",
     emotionalTag: "🏏 Healthier bodies, stronger minds",
     shortDesc: "Courtyard yoga sessions, athletic sprints, cricket coaching, and Indian cultural shlokas nurture well-rounded confidence.",
@@ -426,7 +426,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
   heroThirdCta: "GET INVOLVED",
   heroVideoUrl: CINEMATIC.videoDesktop,
   heroPosterUrl: CINEMATIC.posterDesktop,
-  heroFallbackImageUrl: "/media/learning.jpg",
+  heroFallbackImageUrl: "/media/hero-star-hearts.jpg",
 
   aboutTitle: SITE.legalName,
   aboutStory: "Dedicated to nurturing 25 resident children in our orphanage with unconditional motherly love, hot wholesome meals, modern education, and joyful childhood dignity in Bengaluru.",
@@ -456,9 +456,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
       number: "01",
       title: "Dawn & Morning Light",
       subtitle: "Awakening with prayer, gentle routines, and fresh energy",
-      duration: "0:45",
+      duration: "0:12",
       videoSrc: "/media/chapter1_dawn.mp4",
-      posterSrc: "/media/lawn-cheer-circle.jpg",
+      posterSrc: "/media/real-prayer-rows-wide.jpg",
       associatedSlug: "fruits",
       associatedItemName: "Fruit & Milk Basket",
       associatedPrice: 150,
@@ -467,54 +467,54 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
     {
       id: "chapter2",
       number: "02",
-      title: "The Ashrama Kitchen",
-      subtitle: "Wholesome hot meals prepared fresh with motherly care",
-      duration: "0:50",
+      title: "Warm Milk & Nutrition",
+      subtitle: "Wholesome hot meals, badam milk, and fresh fruit served daily",
+      duration: "0:12",
       videoSrc: "/media/chapter2_breakfast.mp4",
-      posterSrc: "/media/food.jpg",
+      posterSrc: "/media/real-warm-milk-mugs.jpg",
       associatedSlug: "meal",
       associatedItemName: "Warm Meal Support",
       associatedPrice: 100,
-      description: "Steam rises from giant pots of rice, fresh sambar, and dal. Every child receives dignified, nutritious sustenance.",
+      description: "Steaming warm milk, fresh bananas, and hot home-cooked meals ensure every child receives dignified, nutritious sustenance.",
     },
     {
       id: "chapter3",
       number: "03",
       title: "Vidya: The Classroom",
-      subtitle: "Books, focused homework, and passionate teachers",
-      duration: "0:52",
+      subtitle: "Books, focused homework, and caring teachers",
+      duration: "0:13",
       videoSrc: "/media/chapter3_vidya.mp4",
-      posterSrc: "/media/education.jpg",
+      posterSrc: "/media/real-study-hall-teacher.jpg",
       associatedSlug: "school-kit",
       associatedItemName: "Complete School Kit",
       associatedPrice: 250,
-      description: "Desks filled with determination. Evening study hours turn timid children into bright, ambitious dreamers.",
+      description: "Desks filled with determination. Evening study hours with guided mentorship turn young learners into confident dreamers.",
     },
     {
       id: "chapter4",
       number: "04",
-      title: "Play & Unbridled Joy",
-      subtitle: "Laughter, games, music, and carefree childhood",
-      duration: "0:48",
+      title: "Art, Play & Unbridled Joy",
+      subtitle: "Drawing, indoor games, laughter, and carefree childhood",
+      duration: "0:12",
       videoSrc: "/media/chapter4_play.mp4",
-      posterSrc: "/media/play.jpg",
+      posterSrc: "/media/real-clapping-games-joy.jpg",
       associatedSlug: "activities",
       associatedItemName: "Sports & Creative Play",
       associatedPrice: 251,
-      description: "Childhood must never be lost. Playgrounds echo with cricket shouts, jump ropes, and genuine laughter.",
+      description: "Childhood must never be lost. Boys sketch portraits, play board games, and celebrate every milestone together.",
     },
     {
       id: "chapter5",
       number: "05",
-      title: "Evening Shanti & Rest",
-      subtitle: "Peaceful reflection, safe dormitories, and sweet dreams",
-      duration: "0:40",
+      title: "Evening Sanctuary & Peaceful Rest",
+      subtitle: "Shared home care, evening prayers, warm blankets & sleep",
+      duration: "0:11",
       videoSrc: "/media/chapter5_night.mp4",
-      posterSrc: "/media/evening-satsang.jpg",
+      posterSrc: "/media/real-warm-blankets-winter.jpg",
       associatedSlug: "bedding",
       associatedItemName: "Bedding & Warm Blanket Set",
       associatedPrice: 501,
-      description: "Under warm blankets, the day ends with quiet prayer. Tomorrow is full of promise, sheltered and safe.",
+      description: "Every evening closes with shared home tidying, calm evening gratitude chants, and safe rest.",
     },
   ],
 
@@ -553,11 +553,11 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
       celebrantName: "Little Ananya's 7th Birthday",
       occasion: "7th Birthday",
       donorName: "Priya & Rajesh (Bengaluru)",
-      deliveredDate: "Delivered on WhatsApp • 28 Sep 2026",
+      deliveredDate: "Delivered on 28 Sep 2026",
       packageTitle: "Special Birthday Lunch with Payasam",
       packageCost: 3501,
-      videoUrl: "/media/ashrama_video.mp4",
-      thumbnailUrl: "/media/birthday-wishes-orange.jpg",
+      videoUrl: "/media/video-birthday-celebration.mp4",
+      thumbnailUrl: "/media/real-birthday-cake-moment.jpg",
       quote: "Happy Birthday Ananya Didi! Thank you for the sweet payasam and pooris! We chanted your name and prayed for your health and happiness!",
     },
     {
@@ -565,11 +565,11 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
       celebrantName: "Dr. & Mrs. Kulkarni's 25th Anniversary",
       occasion: "Silver Jubilee Anniversary",
       donorName: "Siddharth Kulkarni (Indiranagar)",
-      deliveredDate: "Delivered on WhatsApp • 01 Oct 2026",
+      deliveredDate: "Delivered on 01 Oct 2026",
       packageTitle: "Complete Day Nourishment & Fruits",
       packageCost: 7501,
-      videoUrl: "/media/chapter2_breakfast.mp4",
-      thumbnailUrl: "/media/birthday-feast-annadana.jpg",
+      videoUrl: "/media/video-birthday-wishes.mp4",
+      thumbnailUrl: "/media/real-birthday-family-visit.jpg",
       quote: "Happy 25th Anniversary Uncle & Aunty! All 25 of us chanted your names during morning prayer and thanked you for the feast!",
     },
     {
@@ -577,11 +577,11 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
       celebrantName: "Vikram's First Salary Celebration",
       occasion: "First Salary Milestone",
       donorName: "Vikram S. (Whitefield)",
-      deliveredDate: "Delivered on WhatsApp • 03 Oct 2026",
-      packageTitle: "Evening Snacks & Fresh Fruit Platter",
+      deliveredDate: "Delivered on 03 Oct 2026",
+      packageTitle: "School Kits & Art Celebration",
       packageCost: 2501,
-      videoUrl: "/media/chapter4_play.mp4",
-      thumbnailUrl: "/media/fruits.jpg",
+      videoUrl: "/media/video-school-kits.mp4",
+      thumbnailUrl: "/media/real-school-kits-bags.jpg",
       quote: "Congratulations Vikram Bhaiya on your first job! May God bless you with immense success in your career!",
     },
   ],
@@ -629,9 +629,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
   ],
   supportTiers: SUPPORTER_CATEGORIES,
   volunteerVideoUrl: "/media/ashrama_video.mp4",
-  volunteerPhotoUrl: "/media/volunteers.jpg",
+  volunteerPhotoUrl: "/media/real-boys-family-saffron.jpg",
   creatorReelUrl: "/media/ashrama_journey.mp4",
-  creatorPhotoUrl: "/media/community.jpg",
+  creatorPhotoUrl: "/media/hero-star-hearts.jpg",
 
   celebrationPackages: DEFAULT_CELEBRATION_PACKAGES,
   celebrationVideoCost: 0,
@@ -647,6 +647,37 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
 
 const SITE_CONTENT_SLUG = "global-site-content";
 let cachedSiteContent: { data: SiteContentMap; expiresAt: number } | null = null;
+
+const LEGACY_MEDIA_UPGRADES: Record<string, string> = {
+  ["/media/" + "video-chant-prayer.mp4"]: "/media/ashrama_video.mp4",
+  ["/media/" + "video-chess-boys.mp4"]: "/media/chapter4_play.mp4",
+  ["/media/" + "poster-desktop.jpg"]: "/media/poster-desktop.webp",
+  ["/media/" + "poster.jpg"]: "/media/poster-desktop.webp",
+  ["/media/" + "learning.jpg"]: "/media/real-matron-mentorship.jpg",
+  ["/media/" + "education.jpg"]: "/media/real-study-mentorship.jpg",
+  ["/media/" + "food.jpg"]: "/media/real-milk-banana-boy.jpg",
+  ["/media/" + "fruits.jpg"]: "/media/real-milk-bananas-snack.jpg",
+  ["/media/" + "school-kit.jpg"]: "/media/real-school-kits-bags.jpg",
+  ["/media/" + "play.jpg"]: "/media/real-clapping-games-joy.jpg",
+  ["/media/" + "carrom-play.jpg"]: "/media/real-ludo-indoor-games.jpg",
+  ["/media/" + "art-drawings.jpg"]: "/media/real-art-smiles.jpg",
+  ["/media/" + "evening-satsang.jpg"]: "/media/real-prayer-rows-wide.jpg",
+  ["/media/" + "lawn-cheer-circle.jpg"]: "/media/real-ring-game-joy.jpg",
+  ["/media/" + "birthday-cake-celebration.jpg"]: "/media/real-birthday-cake-moment.jpg",
+  ["/media/" + "birthday-wishes-orange.jpg"]: "/media/real-birthday-hats-wishes.jpg",
+  ["/media/" + "birthday-donor-roses.jpg"]: "/media/real-birthday-family-visit.jpg",
+  ["/media/" + "birthday-feast-annadana.jpg"]: "/media/real-warm-milk-mugs.jpg",
+  ["/media/" + "boys-group-red-assembly.jpg"]: "/media/real-boys-family-saffron.jpg",
+  ["/media/" + "pantry.jpg"]: "/media/real-ration-groceries.jpg",
+  ["/media/" + "annadana-hall-hd.jpg"]: "/media/real-warm-milk-mugs.jpg",
+  ["/media/" + "volunteers.jpg"]: "/media/real-matron-mentorship.jpg",
+  ["/media/" + "community.jpg"]: "/media/hero-star-hearts.jpg",
+};
+
+function upgradeMediaUrl(url?: string, fallback?: string): string {
+  const raw = url || fallback || "";
+  return LEGACY_MEDIA_UPGRADES[raw] || raw;
+}
 
 export async function getSiteContentMap(): Promise<SiteContentMap> {
   const now = Date.now();
@@ -667,21 +698,38 @@ export async function getSiteContentMap(): Promise<SiteContentMap> {
     }
 
     const parsed = JSON.parse(row.body);
-    const heroVideoUrl = parsed.heroVideoUrl || DEFAULT_SITE_CONTENT.heroVideoUrl;
+    const heroVideoUrl = upgradeMediaUrl(parsed.heroVideoUrl, DEFAULT_SITE_CONTENT.heroVideoUrl);
 
     const content: SiteContentMap = {
       ...DEFAULT_SITE_CONTENT,
       ...parsed,
       heroVideoUrl,
-      heroPosterUrl: parsed.heroPosterUrl || "/media/poster-desktop.jpg",
+      heroPosterUrl: upgradeMediaUrl(parsed.heroPosterUrl, "/media/poster-desktop.webp"),
+      heroFallbackImageUrl: upgradeMediaUrl(parsed.heroFallbackImageUrl, DEFAULT_SITE_CONTENT.heroFallbackImageUrl),
       volunteerVideoUrl: parsed.volunteerVideoUrl || DEFAULT_SITE_CONTENT.volunteerVideoUrl,
-      volunteerPhotoUrl: parsed.volunteerPhotoUrl || DEFAULT_SITE_CONTENT.volunteerPhotoUrl,
+      volunteerPhotoUrl: upgradeMediaUrl(parsed.volunteerPhotoUrl, DEFAULT_SITE_CONTENT.volunteerPhotoUrl),
       creatorReelUrl: parsed.creatorReelUrl || DEFAULT_SITE_CONTENT.creatorReelUrl,
-      creatorPhotoUrl: parsed.creatorPhotoUrl || DEFAULT_SITE_CONTENT.creatorPhotoUrl,
-      docChapters: parsed.docChapters || DEFAULT_SITE_CONTENT.docChapters,
+      creatorPhotoUrl: upgradeMediaUrl(parsed.creatorPhotoUrl, DEFAULT_SITE_CONTENT.creatorPhotoUrl),
+      docChapters: Array.isArray(parsed.docChapters)
+        ? parsed.docChapters.map((ch: any, idx: number) => {
+            const defCh = DEFAULT_SITE_CONTENT.docChapters[idx];
+            const isLegacyVid = ch?.videoSrc === "/media/video-chant-prayer.mp4" || ch?.videoSrc === "/media/video-chess-boys.mp4";
+            return {
+              ...ch,
+              videoSrc: isLegacyVid && defCh ? defCh.videoSrc : upgradeMediaUrl(ch?.videoSrc, defCh?.videoSrc),
+              posterSrc: upgradeMediaUrl(ch?.posterSrc, defCh?.posterSrc),
+            };
+          })
+        : DEFAULT_SITE_CONTENT.docChapters,
       quotes: parsed.quotes || DEFAULT_SITE_CONTENT.quotes,
       faqs: parsed.faqs || DEFAULT_SITE_CONTENT.faqs,
-      wishVideos: parsed.wishVideos || DEFAULT_SITE_CONTENT.wishVideos,
+      wishVideos: Array.isArray(parsed.wishVideos)
+        ? parsed.wishVideos.map((w: any, idx: number) => ({
+            ...w,
+            videoUrl: upgradeMediaUrl(w?.videoUrl, DEFAULT_SITE_CONTENT.wishVideos[idx]?.videoUrl),
+            thumbnailUrl: upgradeMediaUrl(w?.thumbnailUrl, DEFAULT_SITE_CONTENT.wishVideos[idx]?.thumbnailUrl),
+          }))
+        : DEFAULT_SITE_CONTENT.wishVideos,
       todayMealsStatus: parsed.todayMealsStatus || DEFAULT_SITE_CONTENT.todayMealsStatus,
       supportTiers: parsed.supportTiers
         ? DEFAULT_SITE_CONTENT.supportTiers.map((defTier) => {
@@ -699,7 +747,7 @@ export async function getSiteContentMap(): Promise<SiteContentMap> {
             return {
               ...defTier,
               ...dbTier,
-              imageUrl: dbTier.imageUrl || defTier.imageUrl,
+              imageUrl: upgradeMediaUrl(dbTier.imageUrl, defTier.imageUrl),
               options: mergedOptions,
             };
           })

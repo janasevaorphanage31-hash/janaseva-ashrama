@@ -163,8 +163,8 @@ export function CelebrateBirthdayClient({
       deliveredDate: "Delivered on WhatsApp • 28 Sep 2026",
       packageTitle: "Special Birthday Lunch with Payasam",
       packageCost: 3500,
-      videoUrl: "/media/video-chant-prayer.mp4",
-      thumbnailUrl: "/media/birthday-cake-celebration.jpg",
+      videoUrl: "/media/video-birthday-celebration.mp4",
+      thumbnailUrl: "/media/real-birthday-cake-moment.jpg",
       quote: "Happy Birthday Ananya Didi! Thank you for the sweet payasam and celebration! All 25 of us chanted your name and prayed for your happiness!",
     },
     {
@@ -172,11 +172,11 @@ export function CelebrateBirthdayClient({
       celebrantName: "Dr. & Mrs. Kulkarni's 25th Anniversary",
       occasion: "Silver Jubilee Anniversary",
       donorName: "Siddharth Kulkarni (Indiranagar)",
-      deliveredDate: "Delivered on WhatsApp • 01 Oct 2026",
+      deliveredDate: "Delivered • 01 Oct 2026",
       packageTitle: "Complete Day Nourishment & Fruits",
       packageCost: 7500,
-      videoUrl: "/media/video-chess-boys.mp4",
-      thumbnailUrl: "/media/birthday-donor-roses.jpg",
+      videoUrl: "/media/chapter2_breakfast.mp4",
+      thumbnailUrl: "/media/real-warm-milk-mugs.jpg",
       quote: "Happy 25th Anniversary Uncle & Aunty! All 25 children chanted your names during morning prayer and thanked you for the feast!",
     },
     {
@@ -184,11 +184,11 @@ export function CelebrateBirthdayClient({
       celebrantName: "Vikram's First Salary Celebration",
       occasion: "First Salary Milestone",
       donorName: "Vikram S. (Whitefield)",
-      deliveredDate: "Delivered on WhatsApp • 03 Oct 2026",
-      packageTitle: "Evening Snacks & Fresh Fruit Platter",
+      deliveredDate: "Delivered • 03 Oct 2026",
+      packageTitle: "School Kits & Art Celebration",
       packageCost: 2500,
-      videoUrl: "/media/video-chant-prayer.mp4",
-      thumbnailUrl: "/media/birthday-wishes-orange.jpg",
+      videoUrl: "/media/video-school-kits.mp4",
+      thumbnailUrl: "/media/real-birthday-hats-wishes.jpg",
       quote: "Congratulations Vikram Bhaiya on your first job! May God bless you with immense success in your career!",
     },
   ];
@@ -546,7 +546,7 @@ export function CelebrateBirthdayClient({
               poster={currentWish.thumbnailUrl}
               controls
               playsInline
-              preload="metadata"
+              preload="none"
               className="h-full w-full object-cover"
             />
           </div>

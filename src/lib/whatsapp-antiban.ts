@@ -49,7 +49,7 @@ export const CURATED_OUTREACH_MEDIA: Record<string, MediaAsset> = {
     type: "image",
     title: "🍲 Satvik Annadana Feast",
     description: "25 resident boys enjoying a freshly cooked hot lunch feast with sweet payasam.",
-    url: `${SITE.url}/media/annadana-hall-hd.jpg`,
+    url: `${SITE.url}/media/real-warm-milk-mugs.jpg`,
     filename: "janaseva-annadana-feast.jpg",
   },
   birthday_celebration: {
@@ -57,7 +57,7 @@ export const CURATED_OUTREACH_MEDIA: Record<string, MediaAsset> = {
     type: "image",
     title: "🎂 Birthday Celebration with 25 Boys",
     description: "Donors celebrating birthday cake cutting and feast with resident boys.",
-    url: `${SITE.url}/media/birthday-cake-celebration.jpg`,
+    url: `${SITE.url}/media/real-birthday-cake-moment.jpg`,
     filename: "janaseva-birthday-celebration.jpg",
   },
   prayer_assembly: {
@@ -65,7 +65,7 @@ export const CURATED_OUTREACH_MEDIA: Record<string, MediaAsset> = {
     type: "image",
     title: "🙏 Morning Prayer & Shloka Assembly",
     description: "Daily 6:30 AM prayer assembly chanting shlokas for donors and caregivers.",
-    url: `${SITE.url}/media/boys-group-altar.jpg`,
+    url: `${SITE.url}/media/real-prayer-rows-wide.jpg`,
     filename: "janaseva-prayer-assembly.jpg",
   },
   chant_video: {

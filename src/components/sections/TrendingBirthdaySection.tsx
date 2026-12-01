@@ -44,14 +44,14 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     description: "All 25 boys hold a custom name placard, sing 'Happy Birthday' in English & Kannada, and chant sacred Ayu Suktam shlokas for your health and long life.",
     servings: "25 boys singing video on WhatsApp",
     icon: "📱",
-    image: "/media/birthday-wishes-orange.jpg",
+    image: "/media/real-birthday-hats-wishes.jpg",
     features: [
       "Custom name placard held by 25 boys",
       "Happy Birthday song & Vedic Ayu Suktam prayer",
-      "Sent directly to your WhatsApp within 3 hours",
+      "Sent directly within 3 hours",
       "Official Form 10AC 80G tax receipt included",
     ],
-    menuTags: ["📱 WhatsApp Video", "🎶 Birthday Song", "📿 Vedic Chants", "📜 80G Tax Free"],
+    menuTags: ["📱 Video Blessing", "🎶 Birthday Song", "📿 Vedic Chants", "📜 80G Tax Free"],
   },
   {
     id: "pkg-cake",
@@ -64,10 +64,10 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     description: "Fresh 1kg eggless bakery cake with celebrant's name written in icing. 25 boys gather around, sing, cut cake, and share joyous sweets.",
     servings: "25 boys cake celebration",
     icon: "🎂",
-    image: "/media/birthday-cake-celebration.jpg",
+    image: "/media/real-birthday-cake-moment.jpg",
     features: [
       "Custom name on fresh 1kg eggless cake",
-      "25 boys singing Happy Birthday video on WhatsApp",
+      "25 boys singing Happy Birthday blessing video",
       "Sweet distribution & high-res photographs",
       "Form 10AC 80G tax exemption benefit",
     ],
@@ -83,7 +83,7 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     description: "Gift school notebooks, pens, drawing kits, and geometry sets to all 25 school-going boys in the celebrant's honor.",
     servings: "25 boys complete school stationery",
     icon: "📚",
-    image: "/media/school-kit.jpg",
+    image: "/media/real-books-gift-group.jpg",
     features: [
       "Class notebooks & pens for all 25 boys",
       "Art & geometry stationery sets",
@@ -102,7 +102,7 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     description: "Steaming hot badam milk, evening savouries, and 10kg fresh apple & banana baskets for a joyful evening celebration party.",
     servings: "Evening celebration for 25 boys",
     icon: "🍎",
-    image: "/media/fruits.jpg",
+    image: "/media/real-milk-banana-boy.jpg",
     features: [
       "Warm nutritious Badam Milk for all 25 boys",
       "10kg fresh apple & banana crates",
@@ -143,7 +143,7 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     description: "Sponsor breakfast, cake, festive lunch with sweets, evening fruits, and dinner for the entire 24-hour cycle for all 25 boys.",
     servings: "Full 24-hour Ashrama coverage for 25 boys",
     icon: "👑",
-    image: "/media/birthday-feast-annadana.jpg",
+    image: "/media/real-birthday-family-visit.jpg",
     features: [
       "All 3 meals + evening fruits + birthday cake",
       "Entire day dedicated in celebrant's name",
@@ -173,22 +173,22 @@ const CELEBRATION_SHOWCASES: CelebrationShowcase[] = [
     celebrantName: "Little Ananya's 7th Birthday",
     occasion: "7th Birthday Feast & Cake",
     donorName: "Priya & Rajesh (Bengaluru)",
-    deliveredDate: "Delivered on WhatsApp • 28 Sep",
+    deliveredDate: "Delivered • 28 Sep",
     packageCost: 3501,
-    videoUrl: "/media/video-chant-prayer.mp4",
-    thumbnailUrl: "/media/birthday-cake-celebration.jpg",
+    videoUrl: "/media/video-birthday-celebration.mp4",
+    thumbnailUrl: "/media/real-birthday-cake-moment.jpg",
     quote: "Happy Birthday Ananya Didi! Thank you for the sweet payasam! All 25 of us prayed for your health and joy!",
-    highlights: "Sweet payasam feast · Personal WhatsApp singing video",
+    highlights: "Sweet payasam feast · Personal celebration video",
   },
   {
     id: "showcase-2",
     celebrantName: "Dr. Kulkarni's 50th Birthday",
     occasion: "50th Golden Milestone",
     donorName: "Siddharth Kulkarni (Indiranagar)",
-    deliveredDate: "Delivered on WhatsApp • 01 Oct",
+    deliveredDate: "Delivered • 01 Oct",
     packageCost: 7501,
-    videoUrl: "/media/video-chess-boys.mp4",
-    thumbnailUrl: "/media/birthday-donor-roses.jpg",
+    videoUrl: "/media/video-chant-prayer.mp4",
+    thumbnailUrl: "/media/real-prayer-rows-wide.jpg",
     quote: "Happy Birthday Doctor Uncle! All 25 boys chanted your name in morning prayer and thanked you for the feast!",
     highlights: "Full day satvik meals · Shloka chanting blessing",
   },
@@ -197,10 +197,10 @@ const CELEBRATION_SHOWCASES: CelebrationShowcase[] = [
     celebrantName: "Rohan's 25th Birthday",
     occasion: "25th Birthday Celebration",
     donorName: "Rohan S. (Whitefield)",
-    deliveredDate: "Delivered on WhatsApp • 03 Oct",
+    deliveredDate: "Delivered • 03 Oct",
     packageCost: 2501,
-    videoUrl: "/media/video-chant-prayer.mp4",
-    thumbnailUrl: "/media/birthday-wishes-orange.jpg",
+    videoUrl: "/media/video-school-kits.mp4",
+    thumbnailUrl: "/media/real-birthday-hats-wishes.jpg",
     quote: "Happy 25th Birthday Rohan Bhaiya! Thank you for sharing your milestone with us! May God bless your career!",
     highlights: "Fresh fruit baskets · Cake cutting ceremony",
   },
@@ -209,10 +209,10 @@ const CELEBRATION_SHOWCASES: CelebrationShowcase[] = [
     celebrantName: "Baby Aarav's 1st Birthday",
     occasion: "1st Birthday Blessing",
     donorName: "Deepak & Swathi (Jayanagar)",
-    deliveredDate: "Delivered on WhatsApp • 08 Oct",
+    deliveredDate: "Delivered • 08 Oct",
     packageCost: 3501,
-    videoUrl: "/media/video-chess-boys.mp4",
-    thumbnailUrl: "/media/birthday-cake-celebration.jpg",
+    videoUrl: "/media/video-birthday-wishes.mp4",
+    thumbnailUrl: "/media/real-birthday-family-visit.jpg",
     quote: "Blessings and prayers for Baby Aarav! May he grow with robust health, wisdom, and boundless smiles!",
     highlights: "Warm sweet payasam · Heartfelt child prayers",
   },
@@ -255,16 +255,16 @@ export function TrendingBirthdaySection({
               p.image ||
               fallback?.image ||
               (p.price <= 700
-                ? "/media/birthday-wishes-orange.jpg"
+                ? "/media/real-birthday-hats-wishes.jpg"
                 : p.price === 1500
-                ? "/media/birthday-cake-celebration.jpg"
+                ? "/media/real-birthday-cake-moment.jpg"
                 : p.price === 3501 || p.price === 3500
-                ? "/media/annadana-hall-hd.jpg"
+                ? "/media/real-warm-milk-mugs.jpg"
                 : p.price === 2100
-                ? "/media/art-drawings.jpg"
+                ? "/media/real-art-showcase-1.jpg"
                 : p.price === 2501 || p.price === 2500
-                ? "/media/fruits.jpg"
-                : "/media/birthday-feast-annadana.jpg"),
+                ? "/media/real-milk-bananas-snack.jpg"
+                : "/media/real-warm-milk-mugs.jpg"),
             features: p.features || fallback?.features || [
               p.servings,
               "Personalized WhatsApp Video Blessing",
@@ -378,7 +378,7 @@ export function TrendingBirthdaySection({
           <div className="absolute inset-0 pointer-events-none z-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/media/annadana-hall-hd.jpg"
+              src="/media/real-warm-milk-mugs.jpg"
               alt="Janaseva Ashrama 25 resident boys dining and prayer hall Bengaluru"
               loading="lazy"
               decoding="async"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -21,10 +22,10 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
-        width: 1200,
-        height: 675,
-        alt: "Janaseva Ashrama Caregiving Leadership Bangalore",
+        url: `${SITE.url}/media/real-matron-mentorship.jpg`,
+        width: 1120,
+        height: 840,
+        alt: "Matron Mentoring Resident Boys at Janaseva Ashrama Bangalore",
       },
     ],
   },
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sunita Bai — Head Caregiver & Matron | Janaseva Ashrama",
     description: "Meet the residential caregiving leadership behind Janaseva Ashrama, Bengaluru.",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/real-matron-mentorship.jpg`],
   },
 };
 
@@ -141,6 +142,15 @@ export default function SunitaBaiProfilePage() {
             </div>
 
             <div className="mt-6 space-y-4 text-sm md:text-base text-stone-700 leading-relaxed">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+                <Image
+                  src="/media/real-matron-mentorship.jpg"
+                  alt="Caregiver and teacher guiding resident boys during evening study session at Janaseva Ashrama"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 800px"
+                />
+              </div>
               <p>
                 With more than a decade of full-time residential caregiving experience in Bengaluru, <strong>Sunita Bai</strong> oversees the daily rhythm of home life for all 25 resident boys (ages 7–18) at Janaseva Ashrama. From 5:30 AM morning wake-up prayers to hot kitchen meals, school bag checks, health monitoring, and evening study routines, her focus ensures every child grows up in a warm, structured family atmosphere rather than an impersonal institution.
               </p>

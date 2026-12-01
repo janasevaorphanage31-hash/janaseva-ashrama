@@ -188,7 +188,7 @@ export function TodaySection({
                 {/* Large Visual */}
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto min-h-[220px] sm:min-h-[280px] bg-teal-900 overflow-hidden">
                   <Image
-                    src={featured.imageUrl || "/media/poster.jpg"}
+                    src={featured.imageUrl || "/media/hero-star-hearts.jpg"}
                     alt={`${featured.category}: ${featured.title}`}
                     fill
                     className="object-cover"
@@ -274,7 +274,7 @@ export function TodaySection({
                             />
                           ) : (
                             <Image
-                              src="/media/learning.jpg"
+                              src="/media/real-study-hall-teacher.jpg"
                               alt={`${u.category}: ${u.title}`}
                               fill
                               className="object-cover"

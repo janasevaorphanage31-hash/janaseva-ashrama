@@ -83,8 +83,8 @@ export const metadata: Metadata = {
       "Caring for 25 resident children with daily nutritious meals, schooling, and shelter in Bengaluru. 100% direct allocation under JJ Act KA18CH0242 and 80G tax benefit.",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
-        secureUrl: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
+        secureUrl: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         type: "image/jpeg",
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
       "Support 25 resident boys at Janaseva Ashrama Bangalore. Sponsor hot meals, education kits, and birthday celebrations. 80G tax-exempt & JJ Act registered.",
     site: "@janasevaashrama",
     creator: "@janasevaashrama",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
   alternates: {
     canonical: SITE.url,
@@ -152,10 +152,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         url: SITE.url,
         logo: `${SITE.url}/logo/janaseva-logo.png`,
         image: [
-          `${SITE.url}/media/janaseva-ashrama-original.jpg`,
-          `${SITE.url}/media/boys-group-altar.jpg`,
-          `${SITE.url}/media/lawn-cheer-circle.jpg`,
-          `${SITE.url}/media/annadana-hall-hd.jpg`,
+          `${SITE.url}/media/hero-star-hearts.jpg`,
+          `${SITE.url}/media/real-prayer-rows-wide.jpg`,
+          `${SITE.url}/media/real-overhead-smiles-cluster.jpg`,
+          `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         ],
         email: SITE.email,
         telephone: SITE.phoneIntl,
@@ -285,10 +285,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
         eventStatus: "https://schema.org/EventScheduled",
         image: [
-          `${SITE.url}/media/birthday-cake-celebration.jpg`,
-          `${SITE.url}/media/birthday-feast-annadana.jpg`,
+          `${SITE.url}/media/real-birthday-cake-moment.jpg`,
+          `${SITE.url}/media/real-warm-milk-mugs.jpg`,
           `${SITE.url}/media/non-veg-biryani-feast.jpg`,
-          `${SITE.url}/media/annadana-hall-hd.jpg`,
+          `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         ],
         performer: {
           "@type": "PerformingGroup",
@@ -350,7 +350,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         "@type": ["Place", "ChildCare"],
         "@id": `${SITE.url}/#place`,
         name: `${SITE.name} Children's Home & Orphanage`,
-        image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        image: `${SITE.url}/media/hero-star-hearts.jpg`,
         hasMap: SITE.mapsUrl,
         address: {
           "@type": "PostalAddress",
@@ -389,7 +389,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         url: SITE.url,
         name: SITE.name,
         alternateName: ["Janaseva Orphanage", "Janaseva Ashrama Bangalore"],
-        image: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        image: `${SITE.url}/media/hero-star-hearts.jpg`,
         dateModified: "2026-11-30T12:00:00+05:30",
         publisher: { "@id": `${SITE.url}/#organization` },
         potentialAction: {
@@ -417,8 +417,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         primaryImageOfPage: {
           "@type": "ImageObject",
           "@id": `${SITE.url}/#primaryimage`,
-          url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
-          contentUrl: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+          url: `${SITE.url}/media/hero-star-hearts.jpg`,
+          contentUrl: `${SITE.url}/media/hero-star-hearts.jpg`,
           width: 1200,
           height: 675,
           caption: "Janaseva Ashrama Children's Home & Orphanage Campus in Turahalli, Bengaluru",
@@ -431,8 +431,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         description:
           "Authentic video of 25 resident boys reciting daily prayers before receiving hot, nutritious Annadana meals at Janaseva Ashrama in Turahalli, Bengaluru.",
         thumbnailUrl: [
-          `${SITE.url}/media/janaseva-ashrama-original.jpg`,
-          `${SITE.url}/media/annadana-hall-hd.jpg`,
+          `${SITE.url}/media/hero-star-hearts.jpg`,
+          `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         ],
         uploadDate: "2024-01-15T08:00:00+05:30",
         duration: "PT35S",
@@ -464,7 +464,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <meta name="facebook-domain-verification" content="n1isx3zr9txq42ao1jv60szinn07pk" />
 
         {/* Classical Google thumbnail snippet image tag */}
-        <link rel="image_src" href={`${SITE.url}/media/janaseva-ashrama-original.jpg`} />
+        <link rel="image_src" href={`${SITE.url}/media/hero-star-hearts.jpg`} />
 
         {/* Core Web Vitals LCP Hero Image Preload (Responsive WebP) */}
         <link

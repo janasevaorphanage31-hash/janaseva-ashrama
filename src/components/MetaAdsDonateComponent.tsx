@@ -45,7 +45,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "1 warm glass of pure cow milk for 1 young boy before morning prayers",
     badge: "Shagun",
     icon: "🥛",
-    image: "/media/food.jpg",
+    image: "/media/real-milk-banana-boy.jpg",
     category: "quick",
   },
   {
@@ -55,7 +55,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "Steaming hot idlis, sambar & fresh chutney from the ashrama kitchen",
     badge: "Shagun",
     icon: "🍲",
-    image: "/media/prayer-meals.jpg",
+    image: "/media/real-prayer-rows-wide.jpg",
     category: "quick",
   },
   {
@@ -65,7 +65,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "Hot wholesome satvik lunch with rice, sambar, rasam & fresh vegetables",
     badge: "Daily Punya",
     icon: "🍛",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     category: "quick",
   },
   {
@@ -75,7 +75,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "Full set of notebooks, geometry box, pencils & academic stationery",
     badge: "Vidya Dana",
     icon: "📚",
-    image: "/media/school-kit.jpg",
+    image: "/media/real-school-kits-bags.jpg",
     category: "quick",
   },
   {
@@ -85,7 +85,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "3 days nutritious satvik meals, fresh cow milk & pediatric doctor care",
     badge: "Arogya Seva",
     icon: "🩺",
-    image: "/media/boys-meal-gratitude.jpg",
+    image: "/media/real-prayer-closeup.jpg",
     category: "quick",
   },
   {
@@ -95,7 +95,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "All 3 daily meals for 1 resident boy for a full week + evening tuition",
     badge: "Feeds 1 Week",
     icon: "🍲",
-    image: "/media/learning.jpg",
+    image: "/media/real-study-hall-teacher.jpg",
     category: "quick",
   },
   {
@@ -105,7 +105,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "Hosts a special festive hot lunch feast with sweet payasam for all 25 boys",
     badge: "Most Chosen ★",
     icon: "🍛",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     featured: true,
     category: "quick",
   },
@@ -116,7 +116,7 @@ const QUICK_SEVA_TIERS: SevaOption[] = [
     impact: "Sponsors all 4 meals (breakfast, lunch, snacks & dinner) for all 25 boys",
     badge: "Complete 24-Hr Seva",
     icon: "✨",
-    image: "/media/boys-group-red-assembly.jpg",
+    image: "/media/real-boys-family-saffron.jpg",
     featured: true,
     category: "quick",
   },
@@ -142,7 +142,7 @@ const OFFICIAL_TIERS: SevaOption[] = [
     impact: "Nutritious morning idli, vada, sambar & warm cow milk for all 25 boys",
     badge: "Morning Annadana",
     icon: "🍲",
-    image: "/media/prayer-meals.jpg",
+    image: "/media/real-prayer-rows-wide.jpg",
     category: "official",
   },
   {
@@ -152,7 +152,7 @@ const OFFICIAL_TIERS: SevaOption[] = [
     impact: "Full month supply of Sona Masoori rice, toor dal, cooking oil & spices",
     badge: "Monthly Ration",
     icon: "🌾",
-    image: "/media/pantry.jpg",
+    image: "/media/real-ration-groceries.jpg",
     category: "official",
   },
   {
@@ -162,7 +162,7 @@ const OFFICIAL_TIERS: SevaOption[] = [
     impact: "3 pairs of durable everyday cotton uniforms & festive traditional outfits",
     badge: "Vastra Dana",
     icon: "👕",
-    image: "/media/lawn-cheer-circle.jpg",
+    image: "/media/real-clothes-uniforms-gift.jpg",
     category: "official",
   },
   {
@@ -172,7 +172,7 @@ const OFFICIAL_TIERS: SevaOption[] = [
     impact: "1 month schooling fees, textbook sets, and evening tuition for 8 boys",
     badge: "Vidya Seva",
     icon: "📚",
-    image: "/media/art-schooling.jpg",
+    image: "/media/real-books-gift-group.jpg",
     category: "official",
   },
   {
@@ -182,7 +182,7 @@ const OFFICIAL_TIERS: SevaOption[] = [
     impact: "Annual school admission, textbook bundle, school bag & shoes for 1 boy",
     badge: "Full Year Adoption",
     icon: "🎓",
-    image: "/media/abacus-math-class.jpg",
+    image: "/media/real-scholar-smile.jpg",
     featured: true,
     category: "official",
   },
@@ -204,7 +204,7 @@ const OFFICIAL_TIERS: SevaOption[] = [
     impact: "Comprehensive monthly grocery ration basket feeding 4 resident boys",
     badge: "Pantry Sponsor",
     icon: "🌾",
-    image: "/media/grains.jpg",
+    image: "/media/real-ration-groceries.jpg",
     category: "official",
   },
 ];
@@ -218,7 +218,7 @@ const BIRTHDAY_CELEBRATIONS: SevaOption[] = [
     impact: "Festive meal feast with sweet payasam served to all 25 resident boys",
     badge: "Celebration",
     icon: "🍛",
-    image: "/media/birthday-feast-annadana.jpg",
+    image: "/media/real-birthday-family-visit.jpg",
     category: "birthday",
   },
   {
@@ -228,7 +228,7 @@ const BIRTHDAY_CELEBRATIONS: SevaOption[] = [
     impact: "Celebration cake, evening sweets, and special feast with resident boys",
     badge: "Trending 🎂",
     icon: "🎂",
-    image: "/media/birthday-cake-celebration.jpg",
+    image: "/media/real-birthday-cake-moment.jpg",
     featured: true,
     category: "birthday",
   },
@@ -239,7 +239,7 @@ const BIRTHDAY_CELEBRATIONS: SevaOption[] = [
     impact: "All 4 meals + birthday song & personalized WhatsApp prayer blessing video",
     badge: "Special Video Blessing",
     icon: "✨",
-    image: "/media/birthday-wishes-orange.jpg",
+    image: "/media/real-birthday-hats-wishes.jpg",
     featured: true,
     category: "birthday",
   },
@@ -2228,7 +2228,7 @@ export function MetaAdsDonateComponent() {
           {/* Authentic Background Photo with Warm Vignette */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/media/boys-meal-gratitude.jpg"
+            src="/media/real-prayer-closeup.jpg"
             alt="Resident orphaned boys praying with gratitude at Janaseva Ashrama Bangalore"
             loading="lazy"
             decoding="async"
@@ -2296,7 +2296,7 @@ export function MetaAdsDonateComponent() {
           <div className="grid grid-cols-3 gap-2">
             <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-teal-950/10">
               <Image
-                src="/media/annadana-hall-hd.jpg"
+                src="/media/real-warm-milk-mugs.jpg"
                 alt="Annadana Hall at Janaseva Ashrama Bangalore"
                 fill
                 className="object-cover"
@@ -2309,7 +2309,7 @@ export function MetaAdsDonateComponent() {
 
             <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-teal-950/10">
               <Image
-                src="/media/learning.jpg"
+                src="/media/real-study-hall-teacher.jpg"
                 alt="Resident boys studying at Janaseva Ashrama"
                 fill
                 className="object-cover"
@@ -2322,7 +2322,7 @@ export function MetaAdsDonateComponent() {
 
             <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-teal-950/10">
               <Image
-                src="/media/boys-group-red-assembly.jpg"
+                src="/media/real-boys-family-saffron.jpg"
                 alt="Boys group assembly at Janaseva Ashrama"
                 fill
                 className="object-cover"

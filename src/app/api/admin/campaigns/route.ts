@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   const campaignType = clean(b?.campaignType, 60) || "annadana";
   const story = clean(b?.story, 10000) || title;
   const goalAmount = Math.max(100, Math.floor(Number(b?.goalAmount) || 10000));
-  const coverImage = clean(b?.coverImage, 5000000) || "/media/annadana-hall-hd.jpg";
+  const coverImage = clean(b?.coverImage, 5000000) || "/media/real-warm-milk-mugs.jpg";
   const organizerName = clean(b?.organizerName, 120) || session.user.displayName;
   const organizerEmail = clean(b?.organizerEmail, 120) || session.user.email;
   const organizerPhone = clean(b?.organizerPhone, 40) || null;

@@ -33,7 +33,7 @@ const HERO_SHAGUN_TIERS: HeroSchemeTier[] = [
     amt: 1800,
     label: "Clothes · 3 Boys",
     sub: "Festive & daily cotton sets",
-    image: "/media/boys-group-red-assembly.jpg",
+    image: "/media/real-clothes-uniforms-gift.jpg",
     impact: "Complete cotton clothing sets and festival wear for 3 resident boys",
     categoryId: "cloth_one_set",
     optionId: "3_children",
@@ -42,7 +42,7 @@ const HERO_SHAGUN_TIERS: HeroSchemeTier[] = [
     amt: 2500,
     label: "1 Meal · 25 Boys",
     sub: "Hot lunch with sweet payasam",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     impact: "Steaming hot lunch feast with rice, sambar, fresh curd & sweet payasam for all 25 boys",
     categoryId: "food_one_day",
     optionId: "one_time",
@@ -51,7 +51,7 @@ const HERO_SHAGUN_TIERS: HeroSchemeTier[] = [
     amt: 3000,
     label: "2 Meals · 25 Boys",
     sub: "Lunch & dinner for all 25 boys",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-tiffin-bottles-kit.jpg",
     impact: "2 full hot meals (lunch and dinner) for all 25 resident boys",
     categoryId: "food_one_day",
     optionId: "two_times",
@@ -61,7 +61,7 @@ const HERO_SHAGUN_TIERS: HeroSchemeTier[] = [
     label: "Full Day · 25 Boys",
     sub: "All 4 meals (Breakfast to Dinner)",
     badge: "Most Chosen ⭐",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/hero-star-hearts.jpg",
     impact: "Wholesome 4-meal Annadana (breakfast, lunch, evening snacks & dinner) for all 25 boys",
     categoryId: "food_one_day",
     optionId: "all_children",
@@ -71,7 +71,7 @@ const HERO_SHAGUN_TIERS: HeroSchemeTier[] = [
     label: "Month Ration · 4 Boys",
     sub: "Rice, dal, milk & vegetables",
     badge: "Monthly Care",
-    image: "/media/pantry.jpg",
+    image: "/media/real-ration-groceries.jpg",
     impact: "Essential 1-month kitchen groceries, toor dal, fresh vegetables & milk for 4 resident boys",
     categoryId: "food_one_month",
     optionId: "4_children",
@@ -150,7 +150,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
         amt: optCloth3?.amount || 1800,
         label: optCloth3?.label ? `Clothes · ${optCloth3.label.replace(" (1 Set Cloth)", "")}` : "Clothes · 3 Boys",
         sub: optCloth3?.subLabel || "Festive & daily cotton sets",
-        image: cloth?.imageUrl || "/media/boys-group-red-assembly.jpg",
+        image: cloth?.imageUrl || "/media/real-clothes-uniforms-gift.jpg",
         impact: cloth?.desc || "Complete cotton clothing sets and festival wear for resident boys",
         categoryId: "cloth_one_set",
         optionId: optCloth3?.id || "3_children",
@@ -159,7 +159,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
         amt: optFood1?.amount || 2500,
         label: optFood1?.label || "1 Meal · 25 Boys",
         sub: optFood1?.subLabel || "Hot lunch with sweet payasam",
-        image: foodDay?.imageUrl || "/media/annadana-hall-hd.jpg",
+        image: foodDay?.imageUrl || "/media/real-warm-milk-mugs.jpg",
         impact: "Steaming hot lunch feast with rice, sambar, fresh curd & sweet payasam for all 25 boys",
         categoryId: "food_one_day",
         optionId: optFood1?.id || "one_time",
@@ -168,7 +168,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
         amt: optFood2?.amount || 3000,
         label: optFood2?.label || "2 Meals · 25 Boys",
         sub: optFood2?.subLabel || "Lunch & dinner for all 25 boys",
-        image: "/media/annadana-hall-hd.jpg",
+        image: "/media/real-tiffin-bottles-kit.jpg",
         impact: "2 full hot meals (lunch and dinner) for all 25 resident boys",
         categoryId: "food_one_day",
         optionId: optFood2?.id || "two_times",
@@ -178,7 +178,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
         label: optFoodFull?.label ? optFoodFull.label.replace(" (All Children)", " · 25 Boys") : "Full Day · 25 Boys",
         sub: optFoodFull?.subLabel || "All 4 meals (Breakfast to Dinner)",
         badge: "Most Chosen ⭐",
-        image: foodDay?.imageUrl || "/media/annadana-hall-hd.jpg",
+        image: "/media/hero-star-hearts.jpg",
         impact: foodDay?.desc || "Wholesome 4-meal Annadana (breakfast, lunch, evening snacks & dinner) for all 25 boys",
         categoryId: "food_one_day",
         optionId: optFoodFull?.id || "all_children",
@@ -188,7 +188,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
         label: optRation4?.label ? `Month Ration · ${optRation4.label.replace(" (1 Month)", "")}` : "Month Ration · 4 Boys",
         sub: optRation4?.subLabel || "Rice, dal, milk & vegetables",
         badge: "Monthly Care",
-        image: foodMonth?.imageUrl || "/media/pantry.jpg",
+        image: foodMonth?.imageUrl || "/media/real-ration-groceries.jpg",
         impact: foodMonth?.desc || "Essential 1-month kitchen groceries, toor dal, fresh vegetables & milk for resident boys",
         categoryId: "food_one_month",
         optionId: optRation4?.id || "4_children",
@@ -214,10 +214,10 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
 
   const rawPoster = content?.heroPosterUrl;
   const posterSrc =
-    !rawPoster || rawPoster === "/media/poster-desktop.jpg"
+    !rawPoster || rawPoster === "/media/poster-desktop.webp"
       ? "/media/poster-desktop.webp"
       : rawPoster;
-  const videoSrc = content?.heroVideoUrl || "/media/video-chant-prayer.mp4";
+  const videoSrc = content?.heroVideoUrl || "/media/ashrama_video.mp4";
 
   const [prevVideoSrc, setPrevVideoSrc] = useState(videoSrc);
   if (prevVideoSrc !== videoSrc) {

@@ -270,8 +270,8 @@ export const EMOTIONAL_QUOTES = [
  * Poster is always shown first; if a video fails, the poster stays.
  */
 export const CINEMATIC = {
-  videoDesktop: "/media/video-chant-prayer.mp4",
-  videoMobile: "/media/video-chant-prayer.mp4",
+  videoDesktop: "/media/ashrama_video.mp4",
+  videoMobile: "/media/ashrama_video.mp4",
   posterDesktop: "/media/poster-desktop.webp",
   posterMobile: "/media/poster-mobile.webp",
 };

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import type { SiteContentMap } from "@/lib/site-content";
+import { compressAndUploadMedia, formatBytes } from "@/lib/media-compress";
 
 export function SiteContentManager({
   onMessage,
@@ -75,16 +76,11 @@ export function SiteContentManager({
     category: string = "images"
   ) {
     setUploadingField(targetField);
-    onMessage(`Uploading ${file.name}…`);
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("category", category);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (res.ok && data.url) {
+      const result = await compressAndUploadMedia(file, category, { onStatus: onMessage });
+      if (result.ok && result.url) {
+        const uploadedUrl = result.url;
         if (targetField.includes(".")) {
-          // Nested field like "docChapters.0.videoSrc"
           const parts = targetField.split(".");
           setContent((prev) => {
             if (!prev) return prev;
@@ -93,15 +89,19 @@ export function SiteContentManager({
             for (let i = 0; i < parts.length - 1; i++) {
               curr = curr[parts[i]];
             }
-            curr[parts[parts.length - 1]] = data.url;
+            curr[parts[parts.length - 1]] = uploadedUrl;
             return copy;
           });
         } else {
-          setContent((prev) => (prev ? { ...prev, [targetField]: data.url } : prev));
+          setContent((prev) => (prev ? { ...prev, [targetField]: uploadedUrl } : prev));
         }
-        onMessage(`✅ Uploaded: ${data.url}`);
+        const comp = result.compression;
+        const saved = comp?.wasCompressed
+          ? ` (${formatBytes(comp.originalBytes)} → ${formatBytes(comp.compressedBytes)})`
+          : "";
+        onMessage(`✅ Uploaded: ${uploadedUrl}${saved}`);
       } else {
-        onMessage(data.error || "Upload failed.");
+        onMessage(result.error || "Upload failed.");
       }
     } catch {
       onMessage("Network error during file upload.");
@@ -239,7 +239,7 @@ export function SiteContentManager({
                   type="text"
                   value={content.heroPosterUrl || ""}
                   onChange={(e) => setContent({ ...content, heroPosterUrl: e.target.value })}
-                  placeholder="/media/poster-desktop.jpg or https://..."
+                  placeholder="/media/poster-desktop.webp or https://..."
                   className="w-full rounded-xl border border-teal-900/20 p-2.5 text-xs font-mono text-teal-900"
                 />
                 <label className="shrink-0 cursor-pointer rounded-xl bg-teal-900 px-3 py-2 text-xs font-bold text-white hover:bg-teal-800 transition flex items-center shadow-xs">
@@ -378,7 +378,7 @@ export function SiteContentManager({
                       <input
                         type="text"
                         value={tier.imageUrl || ""}
-                        placeholder="/media/annadana-hall-hd.jpg or https://..."
+                        placeholder="/media/real-warm-milk-mugs.jpg or https://..."
                         onChange={(e) => {
                           const next = [...(content.supportTiers || [])];
                           next[idx] = { ...next[idx], imageUrl: e.target.value };

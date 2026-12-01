@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: `${SITE.url}/media/janaseva-ashrama-original.jpg`,
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1200,
         height: 675,
         alt: "Stories from Janaseva Ashrama Bangalore",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Stories & Journal · Janaseva Ashrama Bangalore",
     description: "Nourishment, education, and daily moments of 25 resident boys in Bangalore.",
-    images: [`${SITE.url}/media/janaseva-ashrama-original.jpg`],
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
 };
 
@@ -41,7 +41,7 @@ const CHAPTERS = [
     title: "The Morning Kitchen: Fueling 100 Days of Growth",
     category: "Nutrition & Care",
     readTime: "2 min read",
-    image: "/media/food.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     glance: "Fresh vegetables, lentils, and warm breakfast prepared daily by 7:30 AM.",
     fullStory:
       "Every morning begins before dawn in the Ashrama kitchen. Fresh vegetables procured from local vendors, steaming pots of sambar, and hot idlis or upma ensure that no child heads to school on an empty stomach. Wholesome nutrition is not just food-it is the foundation of energy, focus, and emotional security.",
@@ -52,7 +52,7 @@ const CHAPTERS = [
     title: "Quiet Corners: The Evening Study Hour",
     category: "Education & Mentorship",
     readTime: "3 min read",
-    image: "/media/education.jpg",
+    image: "/media/real-study-mentorship.jpg",
     glance: "Daily 6:00 PM study tables where homework is tackled with volunteer tutors.",
     fullStory:
       "When the school bell rings and evening descends, the Ashrama dining hall transforms into a quiet study sanctuary. Volunteer tutors and resident mentors guide students through science equations, English reading, and mathematics. Having their own notebooks, textbooks, and encouragement gives these learners the confidence to excel.",
@@ -63,7 +63,7 @@ const CHAPTERS = [
     title: "Laughter on the Field: Childhood Protected",
     category: "Recreation & Play",
     readTime: "2 min read",
-    image: "/media/play.jpg",
+    image: "/media/real-ludo-indoor-games.jpg",
     glance: "Afternoons filled with cricket, carrom, drawing, and joyful games.",
     fullStory:
       "Childhood is sacred. Beyond academics, Janaseva Ashrama fiercely protects a child's right to run, play, and imagine. Weekend sports matches, arts and crafts sessions, and music workshops allow children to express themselves, form lifelong friendships, and simply be children without the burden of adult worries.",
@@ -74,7 +74,7 @@ const CHAPTERS = [
     title: "Gentle Care: Health Checks & Preventive Care",
     category: "Health & Wellbeing",
     readTime: "2 min read",
-    image: "/media/health.jpg",
+    image: "/media/real-boys-family-blue.jpg",
     glance: "Periodic pediatric screenings, first-aid readiness, and dental hygiene.",
     fullStory:
       "Growing up healthy requires attentive care. Visiting doctors conduct routine health checks, track growth milestones, and ensure first-aid kits are fully stocked. When a child falls sick, resident caretakers provide warm broth, medicines, and the reassurance that they are cherished and safe.",

@@ -251,12 +251,12 @@ export function VolunteerForm({
 }
 
 const COVERS = [
-  { src: "/media/janaseva-ashrama-original.jpg", label: "Ashrama Campus" },
-  { src: "/media/community.jpg", label: "Community" },
-  { src: "/media/food.jpg", label: "Meals" },
-  { src: "/media/education.jpg", label: "Learning" },
-  { src: "/media/play.jpg", label: "Play" },
-  { src: "/media/volunteers.jpg", label: "Volunteers" },
+  { src: "/media/hero-star-hearts.jpg", label: "Ashrama Campus" },
+  { src: "/media/hero-star-hearts.jpg", label: "Community" },
+  { src: "/media/real-warm-milk-mugs.jpg", label: "Meals" },
+  { src: "/media/real-study-mentorship.jpg", label: "Learning" },
+  { src: "/media/real-ludo-indoor-games.jpg", label: "Play" },
+  { src: "/media/real-boys-family-saffron.jpg", label: "Volunteers" },
 ];
 
 export function CampaignForm({

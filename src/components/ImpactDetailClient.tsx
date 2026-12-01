@@ -102,7 +102,7 @@ export function ImpactDetailClient({
                     ) : (
                       <video
                         src={activeMedia.url}
-                        poster={activeMedia.poster || item.imageUrl || "/media/poster.jpg"}
+                        poster={activeMedia.poster || item.imageUrl || "/media/hero-star-hearts.jpg"}
                         controls
                         playsInline
                         className="h-full w-full object-cover"
@@ -454,7 +454,7 @@ export function ImpactDetailClient({
                   <div>
                     <div className="relative h-40 w-full overflow-hidden rounded-2xl bg-teal-950 mb-3">
                       <Image
-                        src={rel.imageUrl || "/media/annadana-hall-hd.jpg"}
+                        src={rel.imageUrl || "/media/real-warm-milk-mugs.jpg"}
                         alt={rel.name}
                         fill
                         className="object-cover"
@@ -496,7 +496,7 @@ export function ImpactDetailClient({
 /** Parses gallery string or creates curated Ashrama media gallery */
 function parseMediaGallery(item: ImpactItem): MediaItem[] {
   const result: MediaItem[] = [];
-  const primaryImg = item.imageUrl || "/media/poster.jpg";
+  const primaryImg = item.imageUrl || "/media/hero-star-hearts.jpg";
   result.push({ type: "image", url: primaryImg, caption: item.name });
 
   if (item.gallery) {
@@ -535,21 +535,21 @@ function parseMediaGallery(item: ImpactItem): MediaItem[] {
   if (result.length < 2) {
     const cat = (item.category || "").toLowerCase();
     if (cat.includes("annadana") || cat.includes("food") || cat.includes("meal")) {
-      result.push({ type: "image", url: "/media/meals.jpg", caption: "Freshly prepared in Ashrama kitchen" });
-      result.push({ type: "image", url: "/media/fruits.jpg", caption: "Orchard fruits & morning nutrition" });
-      result.push({ type: "video", url: "/media/chapter2_breakfast.mp4", poster: "/media/food.jpg", caption: "Breakfast documentary" });
+      result.push({ type: "image", url: "/media/real-warm-milk-mugs.jpg", caption: "Freshly prepared in Ashrama kitchen" });
+      result.push({ type: "image", url: "/media/real-milk-bananas-snack.jpg", caption: "Orchard fruits & morning nutrition" });
+      result.push({ type: "video", url: "/media/chapter2_breakfast.mp4", poster: "/media/real-warm-milk-mugs.jpg", caption: "Breakfast documentary" });
     } else if (cat.includes("vidya") || cat.includes("edu") || cat.includes("school")) {
-      result.push({ type: "image", url: "/media/learning.jpg", caption: "Evening study hour" });
-      result.push({ type: "image", url: "/media/books.jpg", caption: "Notebooks and mentoring" });
-      result.push({ type: "video", url: "/media/chapter3_vidya.mp4", poster: "/media/education.jpg", caption: "Education documentary" });
+      result.push({ type: "image", url: "/media/real-study-hall-teacher.jpg", caption: "Evening study hour" });
+      result.push({ type: "image", url: "/media/real-notebooks-books-gift.jpg", caption: "Notebooks and mentoring" });
+      result.push({ type: "video", url: "/media/chapter3_vidya.mp4", poster: "/media/real-study-mentorship.jpg", caption: "Education documentary" });
     } else if (cat.includes("sport") || cat.includes("activ") || cat.includes("play")) {
-      result.push({ type: "image", url: "/media/activities.jpg", caption: "Play & games" });
-      result.push({ type: "image", url: "/media/janaseva-ashrama-original.jpg", caption: "Ashrama grounds" });
-      result.push({ type: "video", url: "/media/chapter4_play.mp4", poster: "/media/play.jpg", caption: "Playtime documentary" });
+      result.push({ type: "image", url: "/media/real-ring-game-joy.jpg", caption: "Play & games" });
+      result.push({ type: "image", url: "/media/hero-star-hearts.jpg", caption: "Ashrama grounds" });
+      result.push({ type: "video", url: "/media/chapter4_play.mp4", poster: "/media/real-ludo-indoor-games.jpg", caption: "Playtime documentary" });
     } else {
-      result.push({ type: "image", url: "/media/learning.jpg", caption: "Daily care" });
-      result.push({ type: "image", url: "/media/janaseva-ashrama-original.jpg", caption: "Safe environment" });
-      result.push({ type: "video", url: "/media/ashrama_video.mp4", poster: "/media/poster.jpg", caption: "Campus overview" });
+      result.push({ type: "image", url: "/media/real-study-hall-teacher.jpg", caption: "Daily care" });
+      result.push({ type: "image", url: "/media/hero-star-hearts.jpg", caption: "Safe environment" });
+      result.push({ type: "video", url: "/media/ashrama_video.mp4", poster: "/media/hero-star-hearts.jpg", caption: "Campus overview" });
     }
   }
 

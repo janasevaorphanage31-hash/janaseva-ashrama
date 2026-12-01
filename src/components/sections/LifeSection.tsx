@@ -1,13 +1,13 @@
 import { Container, Head, Section } from "../ui";
 
 const LIFE = [
-  { t: "A Day Here", d: "Wake-up, school, play, dinner, stories - the rhythm of an ordinary, happy day.", img: "/media/play.jpg" },
-  { t: "Education", d: "Homework help, reading and learning support for every age.", img: "/media/education.jpg" },
-  { t: "Nutrition", d: "Meals prepared and shared as part of everyday life.", img: "/media/food.jpg" },
-  { t: "Healthcare", d: "Health and wellbeing support as part of everyday care.", img: "/media/health.jpg" },
-  { t: "Skills", d: "Learning and skill-building opportunities for the future.", img: "/media/learning.jpg" },
-  { t: "Activities", d: "Sports, music, art, gardening and festivals.", img: "/media/lawn-cheer-circle.jpg" },
-  { t: "Community", d: "Neighbours, volunteers and friends who make the home bigger.", img: "/media/community.jpg" },
+  { t: "A Day Here", d: "Wake-up, school, play, dinner, stories - the rhythm of an ordinary, happy day.", img: "/media/real-ring-game-joy.jpg" },
+  { t: "Education", d: "Homework help, reading and learning support for every age.", img: "/media/real-study-hall-teacher.jpg" },
+  { t: "Nutrition", d: "Meals prepared and shared as part of everyday life.", img: "/media/real-warm-milk-mugs.jpg" },
+  { t: "Healthcare", d: "Health and wellbeing support as part of everyday care.", img: "/media/real-boys-family-blue.jpg" },
+  { t: "Skills", d: "Learning and skill-building opportunities for the future.", img: "/media/real-art-showcase-1.jpg" },
+  { t: "Activities", d: "Sports, music, art, games and festivals.", img: "/media/real-ludo-indoor-games.jpg" },
+  { t: "Community", d: "Neighbours, volunteers and friends who make the home bigger.", img: "/media/hero-star-hearts.jpg" },
 ];
 
 export function LifeSection() {

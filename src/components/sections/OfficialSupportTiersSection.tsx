@@ -10,11 +10,11 @@ import { useCart } from "../CartProvider";
 import { track } from "@/lib/track";
 
 const TIER_IMAGES: Record<string, string> = {
-  food_one_day: "/media/annadana-hall-hd.jpg",
-  food_one_month: "/media/pantry.jpg",
-  cloth_one_set: "/media/boys-group-red-assembly.jpg",
-  education_one_month: "/media/learning.jpg",
-  education_one_year: "/media/abacus-math-class.jpg",
+  food_one_day: "/media/real-warm-milk-mugs.jpg",
+  food_one_month: "/media/real-ration-groceries.jpg",
+  cloth_one_set: "/media/real-clothes-uniforms-gift.jpg",
+  education_one_month: "/media/real-books-gift-group.jpg",
+  education_one_year: "/media/real-school-kits-bags.jpg",
 };
 
 const TIER_SLUG_MAP: Record<string, Record<string, string>> = {
@@ -113,7 +113,7 @@ export const SCHEME_PRICE_CARDS = [
     amount: 1800,
     label: "Clothes · 3 Boys",
     sub: "3 cotton outfit sets",
-    image: "/media/boys-group-red-assembly.jpg",
+    image: "/media/real-boys-family-saffron.jpg",
     catId: "cloth_one_set",
     optId: "3_children",
   },
@@ -121,7 +121,7 @@ export const SCHEME_PRICE_CARDS = [
     amount: 2000,
     label: "1 Mo Ration · 1 Boy",
     sub: "Rice, dal & groceries",
-    image: "/media/pantry.jpg",
+    image: "/media/real-tiffin-bottles-kit.jpg",
     catId: "food_one_month",
     optId: "1_child",
   },
@@ -129,7 +129,7 @@ export const SCHEME_PRICE_CARDS = [
     amount: 2500,
     label: "1 Meal · 25 Boys",
     sub: "Hot lunch with sweet payasam",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     catId: "food_one_day",
     optId: "one_time",
   },
@@ -137,7 +137,7 @@ export const SCHEME_PRICE_CARDS = [
     amount: 3000,
     label: "2 Meals · 25 Boys",
     sub: "Lunch & dinner feast",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     catId: "food_one_day",
     optId: "two_times",
   },
@@ -146,7 +146,7 @@ export const SCHEME_PRICE_CARDS = [
     label: "Full Day · 25 Boys",
     sub: "All 4 daily meals (B/L/S/D)",
     badge: "Most Chosen ⭐",
-    image: "/media/annadana-hall-hd.jpg",
+    image: "/media/real-warm-milk-mugs.jpg",
     catId: "food_one_day",
     optId: "all_children",
   },
@@ -155,7 +155,7 @@ export const SCHEME_PRICE_CARDS = [
     label: "1 Mo Ration · 4 Boys",
     sub: "Monthly pantry provisions",
     badge: "Popular Care",
-    image: "/media/pantry.jpg",
+    image: "/media/real-tiffin-bottles-kit.jpg",
     catId: "food_one_month",
     optId: "4_children",
   },
@@ -172,7 +172,7 @@ export const SCHEME_PRICE_CARDS = [
     amount: 9600,
     label: "Schooling · 12 Boys",
     sub: "Monthly education & kits",
-    image: "/media/learning.jpg",
+    image: "/media/real-study-hall-teacher.jpg",
     catId: "education_one_month",
     optId: "12_children",
   },
@@ -240,7 +240,7 @@ export function OfficialSupportTiersSection({
         amount: foodDayOpt2?.amount || 3000,
         label: foodDayOpt2?.label || "2 Meals · 25 Boys",
         sub: foodDayOpt2?.subLabel || "Lunch & dinner feast",
-        image: "/media/annadana-hall-hd.jpg",
+        image: "/media/real-warm-milk-mugs.jpg",
         catId: "food_one_day",
         optId: foodDayOpt2?.id || "two_times",
       },
@@ -594,7 +594,7 @@ export function OfficialSupportTiersSection({
             const currentOptionId = selectedOptions[cat.id] || cat.options[0].id;
             const currentOption = cat.options.find((o) => o.id === currentOptionId) || cat.options[0];
             const isFlagship = cat.id === "food_one_day";
-            const imgUrl = cat.imageUrl || TIER_IMAGES[cat.id] || "/media/annadana-hall-hd.jpg";
+            const imgUrl = cat.imageUrl || TIER_IMAGES[cat.id] || "/media/real-warm-milk-mugs.jpg";
             const currentSlug = TIER_SLUG_MAP[cat.id]?.[currentOptionId];
             const inCartQty = currentSlug ? qty[currentSlug] || 0 : 0;
             const currentPill = meta?.pillOptions.find((p) => p.id === currentOptionId);
