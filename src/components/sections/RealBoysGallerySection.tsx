@@ -256,13 +256,13 @@ export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } 
 
                 {/* Badges on media */}
                 <div className="absolute top-2 left-2 flex flex-wrap gap-1">
-                  <span className="rounded-md bg-teal-950/80 backdrop-blur-xs px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider">
+                  <span className="rounded-md bg-teal-950/85 px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider">
                     {item.type === "video" ? "▶ Video" : "📷 Photo"}
                   </span>
                 </div>
 
                 <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between">
-                  <span className="rounded-md bg-gold/95 backdrop-blur-xs px-2 py-0.5 text-[9px] font-bold text-teal-950 truncate max-w-[85%]">
+                  <span className="rounded-md bg-gold px-2 py-0.5 text-[9px] font-bold text-teal-950 truncate max-w-[85%]">
                     {item.category}
                   </span>
                 </div>

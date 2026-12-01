@@ -1,11 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { track } from "@/lib/track";
+
+const emptySubscribe = () => () => {};
 
 export function ShareButtons({ url, text, kind }: { url: string; text: string; kind: "receipt" | "campaign" }) {
   const [copied, setCopied] = useState(false);
-  const full = typeof window !== "undefined" && url.startsWith("/") ? window.location.origin + url : url;
+  const origin = useSyncExternalStore(
+    emptySubscribe,
+    () => (typeof window !== "undefined" ? window.location.origin : ""),
+    () => "",
+  );
+  const canShare = useSyncExternalStore(
+    emptySubscribe,
+    () => typeof navigator !== "undefined" && "share" in navigator,
+    () => false,
+  );
+  const full = url.startsWith("/") && origin ? `${origin}${url}` : url;
   const enc = encodeURIComponent;
   const targets = [
     { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${text} ${full}`)}`, cls: "bg-[#25D366] text-white" },
@@ -20,7 +32,7 @@ export function ShareButtons({ url, text, kind }: { url: string; text: string; k
   };
   return (
     <div className="flex flex-wrap gap-2 no-print">
-      {typeof navigator !== "undefined" && "share" in navigator && (
+      {canShare && (
         <button onClick={native} className="focus-ring rounded-xl bg-teal-800 px-4 py-2.5 text-sm font-bold text-white">Share…</button>
       )}
       {targets.map((t) => (

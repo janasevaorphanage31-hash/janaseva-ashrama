@@ -61,7 +61,12 @@ export function SubpageJsonLd({
             description,
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}/#organization` },
-            dateModified: "2026-11-30",
+            inLanguage: "en-IN",
+            dateModified: "2026-12-01",
+            speakable: {
+              "@type": "SpeakableSpecification",
+              cssSelector: ["h1", ".speakable-summary"],
+            },
           },
           {
             "@type": "BreadcrumbList",

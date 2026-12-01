@@ -48,7 +48,7 @@ export function EmotionalQuotesSection({
           {marqueeQuotes.map((item, idx) => (
             <div
               key={`${item.author}-${idx}`}
-              className="w-[300px] sm:w-[360px] shrink-0 rounded-3xl bg-white/95 backdrop-blur-md p-6 shadow-sm ring-1 ring-teal-900/10 transition-all duration-300 hover:shadow-lg hover:ring-saffron/50 flex flex-col justify-between"
+              className="w-[300px] sm:w-[360px] shrink-0 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-teal-900/10 transition-all duration-300 hover:shadow-lg hover:ring-saffron/50 flex flex-col justify-between"
             >
               <div>
                 {/* Quotation Mark & Tag */}

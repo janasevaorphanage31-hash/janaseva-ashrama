@@ -26,7 +26,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       openGraph: {
         title: c.title,
         description: c.story.slice(0, 150),
-        images: c.coverImage ? [c.coverImage] : [],
+        images: c.coverImage ? [c.coverImage] : [`${SITE.url}/og-image.jpg`],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${c.title} · Janaseva Ashrama`,
+        description: c.story.slice(0, 150),
+        images: c.coverImage ? [c.coverImage] : [`${SITE.url}/og-image.jpg`],
       },
     };
   }
@@ -48,6 +54,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         canonical: `${SITE.url}/campaigns/${slug}`,
       },
       openGraph: {
+        title,
+        description,
+        images: inf.coverImageUrl ? [inf.coverImageUrl] : [`${SITE.url}/og-image.jpg`],
+      },
+      twitter: {
+        card: "summary_large_image",
         title,
         description,
         images: inf.coverImageUrl ? [inf.coverImageUrl] : [`${SITE.url}/og-image.jpg`],

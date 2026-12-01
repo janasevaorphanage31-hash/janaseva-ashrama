@@ -206,11 +206,12 @@ export function TodaySection({
                   <div>
                     <div className="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-teal-900/50 mb-1.5 sm:mb-2">
                       <span className="uppercase tracking-wider">Featured Daily Moment</span>
-                      <time dateTime={new Date(featured.publishedAt).toISOString()}>
+                      <time dateTime={new Date(featured.publishedAt).toISOString()} suppressHydrationWarning>
                         {new Date(featured.publishedAt).toLocaleDateString("en-IN", {
                           day: "numeric",
                           month: "short",
                           year: "numeric",
+                          timeZone: "Asia/Kolkata",
                         })}
                       </time>
                     </div>
@@ -290,11 +291,13 @@ export function TodaySection({
                         <div className="p-2.5 sm:p-4">
                           <time
                             dateTime={new Date(u.publishedAt).toISOString()}
+                            suppressHydrationWarning
                             className="block text-[9px] sm:text-[11px] font-semibold text-teal-900/50 mb-0.5 sm:mb-1"
                           >
                             {new Date(u.publishedAt).toLocaleDateString("en-IN", {
                               day: "numeric",
                               month: "short",
+                              timeZone: "Asia/Kolkata",
                             })}
                           </time>
                           <h4 className="font-display text-xs sm:text-base font-bold text-teal-900 leading-snug line-clamp-2">

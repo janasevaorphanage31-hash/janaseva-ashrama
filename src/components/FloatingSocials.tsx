@@ -50,11 +50,12 @@ export function FloatingSocials() {
     return null;
   }
 
-  // Dynamic clearance: If Urgent Donation Bar or Giving Basket is active on mobile, lift cleanly above it
-  const isUrgentBarActive = total > 0 || scrolledPastHero;
-  const positionClass = isUrgentBarActive
-    ? "bottom-[calc(9.95rem+env(safe-area-inset-bottom,0px))] md:bottom-24 lg:bottom-6 right-2.5 md:right-6"
-    : "bottom-[calc(5.15rem+env(safe-area-inset-bottom,0px))] md:bottom-6 right-2.5 md:right-6";
+  // On mobile (< md), UrgentDonationBar only renders when items are in Giving Basket (total > 0)
+  const hasMobileUrgentBar = total > 0;
+  const desktopOffset = total > 0 || scrolledPastHero ? "md:bottom-24 lg:bottom-6" : "md:bottom-6";
+  const positionClass = hasMobileUrgentBar
+    ? `bottom-[calc(9.25rem+env(safe-area-inset-bottom,0px))] ${desktopOffset} right-2.5 md:right-6`
+    : `bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] ${desktopOffset} right-2.5 md:right-6`;
 
   return (
     <>

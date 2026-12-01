@@ -26,6 +26,22 @@ export default async function Home() {
 
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/media/poster-mobile.webp?v=2"
+        type="image/webp"
+        media="(max-width: 767px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/media/poster-desktop.webp?v=2"
+        type="image/webp"
+        media="(min-width: 768px)"
+        fetchPriority="high"
+      />
       <Track event="visit" meta={{ page: "home" }} />
 
       {/* 1. Cinematic Opening (Awareness & Emotional Hook: 25 Boys Residential Orphanage) */}

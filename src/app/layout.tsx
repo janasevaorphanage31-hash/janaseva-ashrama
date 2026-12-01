@@ -167,7 +167,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name: "Bengaluru, Karnataka, India",
         },
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-11-30T12:00:00+05:30",
+        dateModified: "2026-12-01T18:00:00+05:30",
         sameAs: [
           SITE.mapsUrl,
           SITE.instagramUrl,
@@ -286,7 +286,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         eventStatus: "https://schema.org/EventScheduled",
         image: [
           `${SITE.url}/media/real-birthday-cake-moment.jpg`,
-          `${SITE.url}/media/real-warm-milk-mugs.jpg`,
+          `${SITE.url}/media/real-birthday-hats-wishes.jpg`,
           `${SITE.url}/media/non-veg-biryani-feast.jpg`,
           `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         ],
@@ -390,7 +390,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         name: SITE.name,
         alternateName: ["Janaseva Orphanage", "Janaseva Ashrama Bangalore"],
         image: `${SITE.url}/media/hero-star-hearts.jpg`,
-        dateModified: "2026-11-30T12:00:00+05:30",
+        dateModified: "2026-12-01T18:00:00+05:30",
         publisher: { "@id": `${SITE.url}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
@@ -407,7 +407,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         url: SITE.url,
         name: "Janaseva Ashrama: Orphanage & Children's Home in Bangalore | 80G Tax Exemption",
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-11-30T12:00:00+05:30",
+        dateModified: "2026-12-01T18:00:00+05:30",
+        inLanguage: "en-IN",
         description:
           "Official website of Janaseva Ashrama, a registered children's home & orphanage in Bengaluru, Karnataka nurturing 25 resident boys with meals, shelter, education, and 80G tax exemption.",
         speakable: {
@@ -431,12 +432,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         description:
           "Authentic video of 25 resident boys reciting daily prayers before receiving hot, nutritious Annadana meals at Janaseva Ashrama in Turahalli, Bengaluru.",
         thumbnailUrl: [
+          `${SITE.url}/media/poster-desktop.webp`,
           `${SITE.url}/media/hero-star-hearts.jpg`,
           `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         ],
         uploadDate: "2024-01-15T08:00:00+05:30",
         duration: "PT35S",
-        contentUrl: `${SITE.url}/media/video-chant-prayer.mp4`,
+        contentUrl: `${SITE.url}/media/ashrama_video.mp4`,
         embedUrl: `${SITE.url}/#video`,
         transcript:
           "25 resident boys at Janaseva Ashrama in Turahalli, Bengaluru chanting sacred universal gratitude prayers together before enjoying wholesome hot Annadana meals.",
@@ -465,24 +467,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
         {/* Classical Google thumbnail snippet image tag */}
         <link rel="image_src" href={`${SITE.url}/media/hero-star-hearts.jpg`} />
-
-        {/* Core Web Vitals LCP Hero Image Preload (Responsive WebP) */}
-        <link
-          rel="preload"
-          as="image"
-          href="/media/poster-mobile.webp"
-          type="image/webp"
-          media="(max-width: 640px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/media/poster-desktop.webp"
-          type="image/webp"
-          media="(min-width: 641px)"
-          fetchPriority="high"
-        />
 
         {/* Geographic Meta Tags (GEO Local Optimization for Bengaluru) */}
         <meta name="geo.region" content="IN-KA" />
@@ -531,8 +515,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
       </head>
       <body className="antialiased min-h-screen w-full max-w-full overflow-x-clip">
-        <div id="nl-hud-frame" style={{ display: "none" }} aria-hidden="true" />
-        <div id="nl-badge-frame" style={{ display: "none" }} aria-hidden="true" />
         <CartProvider catalog={catalog}>
           <PWARegister />
           <LiveVisitorTracker />

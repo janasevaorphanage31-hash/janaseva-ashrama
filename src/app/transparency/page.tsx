@@ -53,6 +53,11 @@ export default async function TransparencyPage() {
         name: "Transparency & Financial Governance · Janaseva Ashrama Bangalore",
         description:
           "Official statutory certificates, Form 10AC Section 80G tax approvals, Juvenile Justice Act registration, and financial governance documents for Janaseva Ashrama.",
+        inLanguage: "en-IN",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         publisher: {
           "@type": "NGO",
           name: SITE.name,
@@ -91,6 +96,13 @@ export default async function TransparencyPage() {
               name: "Ministry of Corporate Affairs, Government of India",
             },
           },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Transparency & Governance", item: `${SITE.url}/transparency` },
         ],
       },
     ],

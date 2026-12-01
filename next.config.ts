@@ -56,11 +56,11 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
           },
           {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, max-age=31536000, durable",
+            key: "CDN-Cache-Control",
+            value: "public, s-maxage=604800, stale-while-revalidate=86400",
           },
         ],
       },
@@ -69,11 +69,11 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400, stale-while-revalidate=86400",
           },
           {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, max-age=31536000, durable",
+            key: "CDN-Cache-Control",
+            value: "public, s-maxage=604800, stale-while-revalidate=86400",
           },
         ],
       },
@@ -82,11 +82,11 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
           },
           {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, max-age=31536000, durable",
+            key: "CDN-Cache-Control",
+            value: "public, s-maxage=604800, stale-while-revalidate=86400",
           },
         ],
       },
@@ -95,21 +95,17 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
           },
           {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, max-age=31536000, durable",
+            key: "CDN-Cache-Control",
+            value: "public, s-maxage=604800, stale-while-revalidate=86400",
           },
         ],
       },
       {
         source: "/",
         headers: [
-          {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, durable, s-maxage=3600, stale-while-revalidate=86400",
-          },
           {
             key: "CDN-Cache-Control",
             value: "public, s-maxage=3600, stale-while-revalidate=86400",
@@ -120,10 +116,6 @@ const nextConfig: NextConfig = {
         source: "/give",
         headers: [
           {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, durable, s-maxage=3600, stale-while-revalidate=86400",
-          },
-          {
             key: "CDN-Cache-Control",
             value: "public, s-maxage=3600, stale-while-revalidate=86400",
           },
@@ -132,10 +124,6 @@ const nextConfig: NextConfig = {
       {
         source: "/celebrate-birthday",
         headers: [
-          {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, durable, s-maxage=3600, stale-while-revalidate=86400",
-          },
           {
             key: "CDN-Cache-Control",
             value: "public, s-maxage=3600, stale-while-revalidate=86400",
@@ -146,10 +134,6 @@ const nextConfig: NextConfig = {
         source: "/campus",
         headers: [
           {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, durable, s-maxage=3600, stale-while-revalidate=86400",
-          },
-          {
             key: "CDN-Cache-Control",
             value: "public, s-maxage=3600, stale-while-revalidate=86400",
           },
@@ -158,10 +142,6 @@ const nextConfig: NextConfig = {
       {
         source: "/impact",
         headers: [
-          {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, durable, s-maxage=3600, stale-while-revalidate=86400",
-          },
           {
             key: "CDN-Cache-Control",
             value: "public, s-maxage=3600, stale-while-revalidate=86400",

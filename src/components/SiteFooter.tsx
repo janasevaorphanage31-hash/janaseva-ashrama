@@ -230,15 +230,15 @@ export function SiteFooter() {
               className="rounded-lg bg-white/5 hover:bg-white/10 p-2.5 text-white/80 hover:text-gold transition border border-white/5 flex flex-col justify-center"
               title={`Janaseva Ashrama Orphanage near ${loc.name}, Bangalore`}
             >
-              <span className="font-semibold text-white/95 truncate">{loc.name}</span>
-              <span className="text-[10px] text-white/55 truncate">{loc.distanceKm}</span>
+              <span className="font-semibold text-white/95 leading-snug">{loc.name}</span>
+              <span className="text-[10px] text-white/55 truncate mt-0.5">{loc.distanceKm}</span>
             </Link>
           ))}
         </div>
       </div>
 
       <div className="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/60">
-        <p>
+        <p suppressHydrationWarning>
           &copy; {new Date().getFullYear()} Janaseva Ashrama ({SITE.legalName}). All rights reserved.
         </p>
         <p className="text-[11px] text-white/50">

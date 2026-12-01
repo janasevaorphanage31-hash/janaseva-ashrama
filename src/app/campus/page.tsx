@@ -48,7 +48,12 @@ export default function CampusPage() {
         name: "About Janaseva Ashrama & Active Campus (Turahalli, Bengaluru)",
         description:
           "About Janaseva Ashrama's active Turahalli residential home caring for 25 boys in South Bengaluru, visiting hours, daily care schedule, statutory credentials, and future campus expansion roadmap.",
-        dateModified: "2026-11-30",
+        dateModified: "2026-12-01",
+        inLanguage: "en-IN",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         mainEntity: {
           "@type": "Place",
           name: `${SITE.name} Campus (Turahalli, Bengaluru)`,

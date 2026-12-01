@@ -40,11 +40,11 @@ export function ScrollToTopButton() {
 
   if (!visible) return null;
 
-  // Dynamic clearance: If Giving Basket is active, lift above it so UrgentDonationBar is never covered
+  // Keep clear of centered UrgentDonationBar on lg+ and stacked above LiveDonationToast on tablet md
   const bottomCls =
     total > 0
-      ? "bottom-[calc(9.75rem+env(safe-area-inset-bottom))] md:bottom-24"
-      : "bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-24";
+      ? "bottom-[calc(9.75rem+env(safe-area-inset-bottom))] md:bottom-[10.5rem] lg:bottom-6"
+      : "bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-[10.5rem] lg:bottom-6";
 
   return (
     <div

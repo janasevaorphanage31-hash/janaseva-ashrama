@@ -7,9 +7,9 @@ import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Support 25 Resident Boys | Janaseva Ashrama Bangalore | 80G Tax Exemption",
+  title: "Quick Annadana & Tier Seva · Support 25 Resident Boys | Janaseva Ashrama",
   description:
-    "Direct donation for 25 orphaned boys at Janaseva Ashrama, Bengaluru. ₹500 feeds a child for a week. 100% Tax Deductible under Section 80G Form 10AC. Instant UPI & WhatsApp receipt.",
+    "Sponsor instant breakfast (₹1,500), hot lunch (₹2,500), full-day Annadana (₹4,500), or micro-seva from ₹11 for 25 orphaned boys in Bengaluru with 80G Form 10AC exemption.",
   keywords: [
     "donate to orphanage bangalore",
     "janaseva ashrama donate",
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     canonical: `${SITE.url}/give`,
   },
   openGraph: {
-    title: "Support 25 Resident Boys | Janaseva Ashrama Bangalore",
+    title: "Quick Annadana & Tier Seva | Janaseva Ashrama Bangalore",
     description:
-      "₹500 feeds a child for a week. Wholesome hot satvik meals, school kits, and loving care for 25 orphaned boys in Bengaluru. 100% Tax Deductible under 80G.",
+      "Sponsor immediate daily meals, milk, school kits, and shelter for 25 resident boys in Bengaluru with instant Form 10AC Section 80G tax receipts.",
     url: `${SITE.url}/give`,
     siteName: SITE.name,
     locale: "en_IN",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Support 25 Resident Boys | Janaseva Ashrama Bangalore",
+    title: "Quick Annadana & Tier Seva | Janaseva Ashrama Bangalore",
     description:
-      "₹500 feeds a child for a week. 100% Tax Exemption under Section 80G Form 10AC.",
+      "Sponsor immediate meals from ₹11 to ₹4,500 for 25 resident boys in Bengaluru. Instant Form 10AC 80G tax receipt.",
     images: [`${SITE.url}/media/real-warm-milk-mugs.jpg`],
   },
 };
@@ -55,9 +55,14 @@ export default function GivePage() {
         "@type": "WebPage",
         "@id": `${SITE.url}/give#webpage`,
         url: `${SITE.url}/give`,
-        name: "Support 25 Resident Boys | Janaseva Ashrama Bangalore | 80G Tax Exemption",
+        name: "Quick Annadana & Tier Seva · Support 25 Resident Boys | Janaseva Ashrama",
         description:
-          "Direct donation portal for 25 orphaned boys at Janaseva Ashrama, Bengaluru. ₹500 feeds a child for a week. 100% Tax Deductible under Section 80G Form 10AC.",
+          "Quick Annadana meal and care sponsorship portal for 25 resident boys at Janaseva Ashrama, Bengaluru. 100% Tax Deductible under Section 80G Form 10AC.",
+        inLanguage: "en-IN",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         potentialAction: {
           "@type": "DonateAction",
           target: {

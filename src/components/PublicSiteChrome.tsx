@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -8,8 +9,12 @@ import { FloatingSocials } from "@/components/FloatingSocials";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { UrgentDonationBar } from "@/components/UrgentDonationBar";
 import { LiveDonationToast } from "@/components/LiveDonationToast";
-import { BottomDonationDrawer } from "@/components/BottomDonationDrawer";
 import { BottomNav } from "@/components/BottomNav";
+
+const BottomDonationDrawer = dynamic(
+  () => import("@/components/BottomDonationDrawer").then((m) => m.BottomDonationDrawer),
+  { ssr: false }
+);
 
 /**
  * PublicSiteChrome renders customer-facing website components (Header, Footer,

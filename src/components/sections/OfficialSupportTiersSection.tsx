@@ -164,7 +164,7 @@ export const SCHEME_PRICE_CARDS = [
     label: "Non-Veg Feast · 25 Boys",
     sub: "Biryani, Kababs & Boiled Eggs",
     badge: "Special Feast 🍗",
-    image: "/media/non-veg-biryani-feast.jpg",
+    image: "/media/non-veg-biryani-feast.jpg?v=2",
     catId: "food_one_day",
     optId: "non_veg_feast",
   },
@@ -267,7 +267,7 @@ export function OfficialSupportTiersSection({
         label: "Non-Veg Feast · 25 Boys",
         sub: foodDayOptNonVeg?.subLabel || "Biryani, Kababs & Boiled Eggs",
         badge: "Special Feast 🍗",
-        image: "/media/non-veg-biryani-feast.jpg",
+        image: "/media/non-veg-biryani-feast.jpg?v=2",
         catId: "food_one_day",
         optId: foodDayOptNonVeg?.id || "non_veg_feast",
       },
@@ -467,7 +467,7 @@ export function OfficialSupportTiersSection({
         </div>
 
         {/* ── SPONSOR 25 BOYS SCHEME PRICE SELECTOR WITH PHOTO BACKGROUNDS ── */}
-        <div className="mb-6 bg-white/80 backdrop-blur-xs p-3 sm:p-4 rounded-3xl border border-teal-900/10 shadow-xs">
+        <div className="mb-6 bg-white p-3 sm:p-4 rounded-3xl border border-teal-900/10 shadow-xs">
           <div className="flex items-center justify-between mb-2.5 px-1">
             <div className="flex items-center gap-1.5 text-xs font-black text-teal-950 uppercase tracking-wider">
               <span>🏛️</span>
@@ -603,7 +603,7 @@ export function OfficialSupportTiersSection({
               <div
                 key={cat.id}
                 id={`tier-card-${cat.id}`}
-                className={`group relative flex flex-col justify-between rounded-3xl bg-white/95 backdrop-blur-md p-4 sm:p-5 transition-all duration-300 border shadow-md hover:shadow-xl hover:-translate-y-0.5 ${
+                className={`group relative flex flex-col justify-between rounded-3xl bg-white p-4 sm:p-5 transition-all duration-300 border shadow-md hover:shadow-xl hover:-translate-y-0.5 ${
                   selectedExactAmount && currentOption.amount === selectedExactAmount
                     ? "border-2 border-amber-500 ring-4 ring-amber-400/50 bg-gradient-to-b from-white via-amber-50/30 to-orange-50/15 scale-[1.01]"
                     : isFlagship
@@ -631,7 +631,7 @@ export function OfficialSupportTiersSection({
                     <div className="absolute inset-0 bg-gradient-to-t from-teal-950/80 via-transparent to-transparent" />
 
                     <div className="absolute top-2 left-2 flex items-center gap-1">
-                      <span className="rounded-md bg-teal-950/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-black text-white uppercase tracking-wider">
+                      <span className="rounded-md bg-teal-950/90 px-2 py-0.5 text-[10px] font-black text-white uppercase tracking-wider">
                         Tier 0{cat.index}
                       </span>
                     </div>

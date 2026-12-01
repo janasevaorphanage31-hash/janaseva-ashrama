@@ -278,10 +278,10 @@ export function SevaComparisonTable({
         </Link>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-teal-900/10">
-        <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
+      <div className="md:overflow-x-auto md:rounded-2xl md:border md:border-teal-900/10">
+        <table className="w-full md:min-w-[680px] border-collapse text-left text-xs sm:text-sm">
           <caption className="sr-only">{data.caption}</caption>
-          <thead className="bg-teal-900 text-white">
+          <thead className="hidden md:table-header-group bg-teal-900 text-white">
             <tr>
               {data.cols.map((col) => (
                 <th key={col} scope="col" className="px-4 py-3 font-bold uppercase tracking-wider text-[11px]">
@@ -290,40 +290,54 @@ export function SevaComparisonTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-teal-900/10 bg-white">
+          <tbody className="block space-y-3 md:space-y-0 md:table-row-group md:divide-y md:divide-teal-900/10 bg-white">
             {data.rows.map((row, idx) => (
-              <tr key={row.program} className={idx % 2 === 1 ? "bg-cream/40" : "bg-white"}>
-                <th scope="row" className="px-4 py-3.5 font-bold text-teal-950 align-top">
+              <tr
+                key={row.program}
+                className={`block rounded-2xl border border-teal-900/10 p-3.5 shadow-2xs md:shadow-none md:rounded-none md:border-0 md:p-0 md:table-row ${
+                  idx % 2 === 1 ? "bg-cream/45 md:bg-cream/40" : "bg-white"
+                }`}
+              >
+                <th scope="row" className="block md:table-cell px-0 pb-1.5 md:px-4 md:py-3.5 font-display text-sm md:font-sans font-bold text-teal-950 align-top">
                   {row.program}
                 </th>
-                <td className="px-4 py-3.5 font-mono font-bold text-saffron-dark whitespace-nowrap align-top">
+                <td className="block md:table-cell px-0 py-1 md:px-4 md:py-3.5 font-mono font-bold text-saffron-dark md:whitespace-nowrap align-top">
+                  <span className="mr-1.5 font-sans text-[10px] font-bold uppercase tracking-wider text-teal-900/55 md:hidden">
+                    {data.cols[1]}:
+                  </span>
                   {row.cost}
                 </td>
-                <td className="px-4 py-3.5 text-teal-950/80 leading-relaxed align-top">
+                <td className="block md:table-cell px-0 py-1 md:px-4 md:py-3.5 text-teal-950/80 leading-relaxed align-top">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-900/55 md:hidden">
+                    {data.cols[2]}
+                  </span>
                   {row.coverage}
                 </td>
-                <td className="px-4 py-3.5 text-teal-950/75 leading-relaxed align-top">
+                <td className="block md:table-cell px-0 py-1 md:px-4 md:py-3.5 text-teal-950/75 leading-relaxed align-top">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-900/55 md:hidden">
+                    {data.cols[3]}
+                  </span>
                   {row.deliverable}
                 </td>
-                <td className="px-4 py-3.5 align-top whitespace-nowrap">
+                <td className="mt-2 pt-2 border-t border-teal-900/10 md:mt-0 md:pt-3.5 md:border-t-0 flex items-center justify-between gap-2 md:table-cell md:px-4 md:py-3.5 align-top md:whitespace-nowrap">
                   {row.actionHref.endsWith(".pdf") ? (
                     <a
                       href={row.actionHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-lg bg-teal-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-saffron-dark transition"
+                      className="inline-flex items-center rounded-lg bg-teal-900 px-3 py-2 md:py-1.5 text-xs font-bold text-white hover:bg-saffron-dark transition shrink-0"
                     >
                       {row.actionLabel}
                     </a>
                   ) : (
                     <Link
                       href={row.actionHref}
-                      className="inline-flex items-center rounded-lg bg-teal-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-saffron-dark transition"
+                      className="inline-flex items-center rounded-lg bg-teal-900 px-3 py-2 md:py-1.5 text-xs font-bold text-white hover:bg-saffron-dark transition shrink-0"
                     >
                       {row.actionLabel}
                     </Link>
                   )}
-                  <p className="mt-1 text-[10px] font-semibold text-emerald-800">{row.taxOrCompliance}</p>
+                  <p className="md:mt-1 text-[10px] font-semibold text-emerald-800">{row.taxOrCompliance}</p>
                 </td>
               </tr>
             ))}

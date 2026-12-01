@@ -26,7 +26,7 @@ const RECENT_DONATIONS: RecentDonation[] = [
 ];
 
 export function LiveDonationToast() {
-  const { openBottomDonate, isBottomDonateOpen } = useCart();
+  const { openBottomDonate, isBottomDonateOpen, total } = useCart();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -81,7 +81,9 @@ export function LiveDonationToast() {
 
   return (
     <div
-      className={`fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-3 right-auto z-30 max-w-[calc(100vw-5.5rem)] sm:max-w-xs md:bottom-24 md:left-6 no-print ${
+      className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-2.5 right-auto z-35 max-w-[calc(100vw-4.75rem)] sm:max-w-xs md:bottom-24 md:left-6 md:z-30 no-print ${
+        total > 0 ? "hidden md:block" : ""
+      } ${
         visible ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
@@ -89,7 +91,7 @@ export function LiveDonationToast() {
         role="status"
         aria-live="polite"
         onClick={handleClick}
-        className={`group flex items-center gap-2.5 rounded-2xl bg-white/95 px-3.5 py-2.5 text-xs text-teal-950 shadow-[0_8px_25px_rgba(5,47,44,0.18)] ring-1 ring-teal-900/10 border border-white backdrop-blur transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] cursor-pointer ${
+        className={`group flex items-center gap-2.5 rounded-2xl bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs text-teal-950 shadow-[0_8px_24px_rgba(5,47,44,0.16)] ring-1 ring-teal-900/10 border border-teal-900/5 transition-all duration-300 hover:shadow-xl md:hover:scale-[1.02] cursor-pointer ${
           visible ? "translate-y-0 opacity-100 scale-100" : "translate-y-2 opacity-0 scale-95"
         }`}
       >

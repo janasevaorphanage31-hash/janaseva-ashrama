@@ -53,5 +53,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     sitemap: [
       `${ashramaUrl}/sitemap.xml`,
     ],
+    host: ashramaUrl,
   };
 }

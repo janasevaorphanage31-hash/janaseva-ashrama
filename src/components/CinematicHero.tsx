@@ -126,6 +126,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
   const { openBottomDonate, setDedicatedAmount, hydrated, total } = useCart();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
+  const [videoEnabled, setVideoEnabled] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [fitMode, setFitMode] = useState<"cover" | "contain">("cover");
 
@@ -213,10 +214,13 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
   const hasSyncedCartOnceRef = useRef(false);
 
   const rawPoster = content?.heroPosterUrl;
-  const posterSrc =
-    !rawPoster || rawPoster === "/media/poster-desktop.webp"
-      ? "/media/poster-desktop.webp"
-      : rawPoster;
+  const isCustomPoster = Boolean(
+    rawPoster &&
+      rawPoster !== "/media/poster-desktop.webp" &&
+      rawPoster !== "/media/poster-mobile.webp"
+  );
+  const desktopPoster = isCustomPoster ? rawPoster! : "/media/poster-desktop.webp?v=2";
+  const mobilePoster = isCustomPoster ? rawPoster! : "/media/poster-mobile.webp?v=2";
   const videoSrc = content?.heroVideoUrl || "/media/ashrama_video.mp4";
 
   const [prevVideoSrc, setPrevVideoSrc] = useState(videoSrc);
@@ -242,20 +246,39 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
     }
   }, [hydrated, total, heroTiers]);
 
+  // Poster-first on mobile (<768px) and Data Saver connections to eliminate 1.98 MB eager video download;
+  // auto-enable smoothly on desktop after LCP poster paints.
   useEffect(() => {
-    // Polite video load: allow browser to prioritize LCP image and critical CSS first
-    const timer = setTimeout(() => {
+    if (typeof window === "undefined") return;
+    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (navConn?.saveData) return;
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    if (!isDesktop) return;
+    const timer = window.setTimeout(() => {
+      setVideoEnabled(true);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!videoEnabled) return;
+    const timer = window.setTimeout(() => {
       if (videoRef.current) {
         if (videoRef.current.readyState >= 2) {
           setVideoReady(true);
         }
         videoRef.current.play().catch(() => {});
       }
-    }, 250);
-    return () => clearTimeout(timer);
-  }, [videoSrc]);
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [videoSrc, videoEnabled]);
 
   const toggleSound = () => {
+    if (!videoEnabled) {
+      setVideoEnabled(true);
+      setIsMuted(false);
+      return;
+    }
     if (!videoRef.current) return;
     const nextMuted = !isMuted;
     videoRef.current.muted = nextMuted;
@@ -282,51 +305,43 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
     >
       {/* ── 1. FULL-WIDTH 100% UNOBSTRUCTED CINEMATIC VIDEO VIEWPORT ── */}
       <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:h-[50svh] lg:h-[54svh] min-h-[250px] max-h-[580px] overflow-hidden bg-black select-none flex items-center justify-center">
-        {/* Background poster with responsive WebP picture tag for Core Web Vitals LCP */}
-        <picture className="absolute inset-0 h-full w-full">
-          <source
-            media="(max-width: 640px)"
-            srcSet="/media/poster-mobile.webp"
-            type="image/webp"
-          />
-          <source
-            srcSet="/media/poster-desktop.webp"
-            type="image/webp"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            key={posterSrc}
-            src={posterSrc}
-            alt="Authentic Annadana food preparation and prayers for 25 boys at Janaseva Ashrama Bangalore"
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            className={`h-full w-full ${
-              fitMode === "contain" ? "object-contain" : "object-cover object-center"
-            }`}
-          />
-        </picture>
-
-        {/* Autoplay edge-to-edge looping video (polite lazy playback after initial paint) */}
-        <video
-          key={videoSrc}
-          ref={videoRef}
-          src={videoSrc}
-          autoPlay
-          muted={isMuted}
-          loop
-          playsInline
-          preload="none"
-          aria-hidden
-          onLoadedData={() => setVideoReady(true)}
-          onCanPlay={() => setVideoReady(true)}
-          onPlaying={() => setVideoReady(true)}
+        {/* Responsive srcset picks 72KB poster-mobile.webp on <768px without downloading desktop poster */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={mobilePoster}
+          srcSet={isCustomPoster ? undefined : `${mobilePoster} 800w, ${desktopPoster} 1280w`}
+          sizes={isCustomPoster ? undefined : "100vw"}
+          alt="Authentic Annadana food preparation and prayers for 25 boys at Janaseva Ashrama Bangalore"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
           className={`absolute inset-0 h-full w-full ${
             fitMode === "contain" ? "object-contain" : "object-cover object-center"
-          } transition-opacity duration-700 ${
-            videoReady ? "opacity-100" : "opacity-0"
           }`}
         />
+
+        {/* Ambient looping video (deferred until after LCP on desktop; tap-to-play on mobile) */}
+        {videoEnabled && (
+          <video
+            key={videoSrc}
+            ref={videoRef}
+            src={videoSrc}
+            autoPlay
+            muted={isMuted}
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+            onLoadedData={() => setVideoReady(true)}
+            onCanPlay={() => setVideoReady(true)}
+            onPlaying={() => setVideoReady(true)}
+            className={`absolute inset-0 h-full w-full ${
+              fitMode === "contain" ? "object-contain" : "object-cover object-center"
+            } transition-opacity duration-700 ${
+              videoReady ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        )}
 
         {/* Vignette Gradients */}
         <div className="absolute inset-x-0 top-0 h-20 sm:h-24 bg-gradient-to-b from-black/70 via-black/30 to-transparent pointer-events-none" />
@@ -344,13 +359,22 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
             <span className="hidden sm:inline uppercase tracking-wider truncate">Live Ashrama Feed · 25 Resident Boys</span>
           </div>
 
-          {/* Action Controls: Fit Mode & Sound Toggle */}
+          {/* Action Controls: Video Play (Mobile), Fit Mode & Sound Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {!videoEnabled && (
+              <button
+                type="button"
+                onClick={() => setVideoEnabled(true)}
+                className="focus-ring tap-scale md:hidden flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full border border-amber-300/60 bg-teal-950/85 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 shadow-lg transition cursor-pointer"
+              >
+                <span>▶ Live Video</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setFitMode((m) => (m === "cover" ? "contain" : "cover"))}
               title={fitMode === "cover" ? "Fit entire hall without cropping" : "Fill screen"}
-              className="focus-ring tap-scale flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border border-white/25 bg-black/65 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-white backdrop-blur hover:bg-black/85 shadow-lg transition cursor-pointer"
+              className="focus-ring tap-scale flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border border-white/25 bg-black/75 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-white shadow-lg transition cursor-pointer"
             >
               <span>{fitMode === "cover" ? "🔍 Fit View" : "⛶ Fill"}</span>
             </button>
@@ -359,7 +383,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
               type="button"
               onClick={toggleSound}
               aria-label={isMuted ? "Unmute video sound" : "Mute video sound"}
-              className="focus-ring tap-scale flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border border-white/25 bg-black/65 px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white backdrop-blur hover:bg-black/85 shadow-lg transition cursor-pointer"
+              className="focus-ring tap-scale flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border border-white/25 bg-black/75 px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white shadow-lg transition cursor-pointer"
             >
               {isMuted ? (
                 <svg className="h-4 w-4 fill-current text-white/80" viewBox="0 0 24 24" aria-hidden="true">
@@ -400,7 +424,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
 
       {/* ── 3. ECOMMERCE DONATION SALES DECK: SPONSOR 25 BOYS SCHEME AMOUNTS WITH PHOTO BACKGROUNDS ── */}
       <div className="w-full bg-gradient-to-b from-teal-900 via-teal-950 to-teal-950 py-4 sm:py-6 px-3 sm:px-6 lg:px-8 border-b border-white/10">
-        <div className="mx-auto max-w-4xl rounded-3xl bg-white/10 backdrop-blur-xl p-4 sm:p-5 border border-white/20 shadow-2xl">
+        <div className="mx-auto max-w-4xl rounded-3xl bg-teal-900/60 p-3.5 sm:p-5 border border-white/20 shadow-2xl">
           {/* Interactive Sponsor 25 Boys Scheme Cards with Photo Backgrounds */}
           <div>
             <div className="flex items-center justify-between mb-2.5">
@@ -455,7 +479,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
                     {/* Optional Top Badge */}
                     <div className="relative z-10 flex justify-end w-full">
                       {tier.badge && (
-                        <span className="rounded-full bg-amber-400 px-1.5 py-0.2 text-[8px] sm:text-[9px] font-black uppercase text-teal-950 shadow">
+                        <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[9px] font-black uppercase text-teal-950 shadow leading-none">
                           {tier.badge}
                         </span>
                       )}

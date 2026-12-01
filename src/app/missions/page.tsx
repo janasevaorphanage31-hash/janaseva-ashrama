@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Section, Container } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { getMissions } from "@/lib/content";
 import { formatINR, SITE } from "@/lib/site";
 
@@ -40,10 +42,24 @@ export default async function MissionsPage() {
   const missions = await getMissions();
   return (
     <>
+      <SubpageJsonLd
+        path="/missions"
+        title="Impact Missions · Community Challenges & Collective Goals · Janaseva Ashrama"
+        description="Support verified collective impact missions like meal sponsorship challenges and educational supply drives for 25 boys in Bangalore."
+        breadcrumbLabel="Impact Missions"
+      />
       <Breadcrumbs items={[{ label: "Impact Missions" }]} />
       <PageHero eyebrow="Impact Missions" title="Join a mission" lead="Support shared goals like meal and education challenges with verified progress." />
-      <Section tone="cream">
-        <Container>
+      <Section tone="cream" className="pb-6">
+        <Container className="space-y-6">
+          <AioAnswerCapsule
+            id="missions-quick-answer"
+            eyebrow="Collective Child Welfare Missions"
+            question="How do group giving missions support the 25 boys at Janaseva Ashrama?"
+            answer={`Community and employee groups pool contributions toward verified nutrition, school kit, and dormitory care targets for 25 resident boys at Janaseva Ashrama, Bengaluru. Every verified contribution generates an instant Section 80G Form 10AC tax receipt under ${SITE.legalName}.`}
+            primaryCta={{ label: "Start a Fundraiser →", href: "/campaigns/new" }}
+            secondaryCta={{ label: "Direct Donation →", href: "/donate" }}
+          />
           {missions.length === 0 ? (
             <p className="rounded-2xl bg-white p-6 text-teal-900/70">No active missions yet.</p>
           ) : (

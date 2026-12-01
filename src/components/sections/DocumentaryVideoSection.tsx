@@ -96,6 +96,7 @@ export function DocumentaryVideoSection({
 } = {}) {
   const activeChapters = chapters && chapters.length > 0 ? chapters : CHAPTERS;
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
+  const [videoActivated, setVideoActivated] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -104,25 +105,26 @@ export function DocumentaryVideoSection({
   const current = activeChapters[activeChapterIndex] || activeChapters[0];
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.load();
-      if (isPlaying) {
-        videoRef.current.play().catch(() => {});
-      }
+    if (!videoActivated || !videoRef.current) return;
+    videoRef.current.load();
+    if (isPlaying) {
+      videoRef.current.play().catch(() => {});
     }
-  }, [current.videoSrc, current.posterSrc, isPlaying]);
+  }, [current.videoSrc, videoActivated, isPlaying]);
 
   const handleSelectChapter = (index: number) => {
     setActiveChapterIndex(index);
+    setVideoActivated(true);
     setIsPlaying(true);
     track("video_chapter_switch", { chapter: activeChapters[index]?.id });
-    if (videoRef.current) {
-      videoRef.current.load();
-      videoRef.current.play().catch(() => {});
-    }
   };
 
   const handleTogglePlay = () => {
+    if (!videoActivated) {
+      setVideoActivated(true);
+      setIsPlaying(true);
+      return;
+    }
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
       videoRef.current.play().catch(() => {});
@@ -158,35 +160,57 @@ export function DocumentaryVideoSection({
           {/* Main Video Viewport (7 Cols) */}
           <div className="lg:col-span-7 w-full min-w-0">
             <div className="relative overflow-hidden rounded-3xl bg-teal-950 shadow-2xl ring-1 ring-white/15">
-              <video
-                ref={videoRef}
-                key={current.videoSrc}
-                src={current.videoSrc}
-                poster={current.posterSrc}
-                playsInline
-                muted={isMuted}
-                autoPlay
-                loop
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                className="aspect-[16/10] w-full object-cover"
-              >
-                <source src={current.videoSrc} type="video/mp4" />
-                Your browser does not support HTML5 video.
-              </video>
+              {videoActivated ? (
+                <video
+                  ref={videoRef}
+                  key={current.videoSrc}
+                  src={current.videoSrc}
+                  poster={current.posterSrc}
+                  playsInline
+                  muted={isMuted}
+                  autoPlay
+                  loop
+                  preload="metadata"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleTogglePlay}
+                  aria-label={`Play ${current.title} documentary video`}
+                  className="group relative block aspect-[16/10] w-full overflow-hidden cursor-pointer text-left"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={current.posterSrc}
+                    alt={current.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-103"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-xl ring-2 ring-white/50 group-hover:scale-105 transition">
+                      <span>▶</span>
+                      <span>Watch Chapter {current.number}</span>
+                    </span>
+                  </span>
+                </button>
+              )}
 
               {/* Floating Overlays */}
               <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-transparent to-teal-950/30 pointer-events-none" />
 
               {/* Top Bar on Video */}
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span className="rounded-md bg-teal-950/80 px-3 py-1 text-xs font-bold text-gold backdrop-blur-md">
+              <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2 pointer-events-none">
+                <span className="rounded-md bg-teal-950/90 px-3 py-1 text-xs font-bold text-gold truncate">
                   Chapter {current.number}: {current.title}
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsMuted((v) => !v)}
-                  className="focus-ring flex items-center gap-1.5 rounded-xl bg-teal-950/80 px-3 py-1 text-xs font-bold text-white backdrop-blur-md hover:bg-teal-900 transition"
+                  className="focus-ring pointer-events-auto flex items-center gap-1.5 rounded-xl bg-teal-950/90 px-3 py-1 text-xs font-bold text-white hover:bg-teal-900 transition shrink-0"
                   aria-label={isMuted ? "Unmute video" : "Mute video"}
                 >
                   <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">

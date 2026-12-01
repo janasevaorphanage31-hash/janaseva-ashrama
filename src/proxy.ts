@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// In-memory sliding rate-limiter for edge/middleware requests
+// In-memory sliding rate-limiter for proxy requests
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 
 function checkRateLimit(ip: string, limit: number, windowMs: number): boolean {
@@ -21,7 +21,7 @@ function checkRateLimit(ip: string, limit: number, windowMs: number): boolean {
   return entry.count <= limit;
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // ── 0. SANITIZE ACCIDENTAL TRAILING PUNCTUATION IN URLS ──
@@ -181,7 +181,7 @@ export function middleware(req: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Only invoke middleware for admin routes and API endpoints.
+     * Only invoke proxy for admin routes and API endpoints.
      * Public static/ISR pages are served directly from Edge CDN (0ms compute)
      * with security headers and redirects configured in next.config.ts.
      */

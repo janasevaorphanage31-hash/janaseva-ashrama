@@ -76,7 +76,9 @@ export function UrgentDonationBar() {
     return (
       <aside
         aria-label="Reopen urgent donation bar"
-        className="fixed z-50 no-print bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:bottom-5 right-3"
+        className={`fixed z-50 no-print bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:bottom-5 right-3 ${
+          total > 0 ? "block" : "hidden md:block"
+        }`}
       >
         <button
           type="button"
@@ -96,9 +98,11 @@ export function UrgentDonationBar() {
   return (
     <aside
       aria-label="Floating Urgent Donation Bar"
-      className="mobile-urgent-bar no-print transition-all duration-300 block animate-fadeIn"
+      className={`mobile-urgent-bar no-print transition-all duration-300 animate-fadeIn ${
+        total > 0 ? "block" : "hidden md:block"
+      }`}
     >
-      <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-teal-950/98 text-white p-2 sm:p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-1 ring-amber-400/40 backdrop-blur-xl border border-white/15">
+      <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-teal-950 text-white p-2 sm:p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-1 ring-amber-400/40 border border-white/15">
         {/* Ambient Glow */}
         <div className="pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full bg-saffron/20 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-amber-400/15 blur-2xl" />

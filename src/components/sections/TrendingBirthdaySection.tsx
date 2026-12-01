@@ -331,7 +331,7 @@ export function TrendingBirthdaySection({
 
         {/* ── 2. TRUST HIGHLIGHT BAR ── */}
         <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 text-xs font-bold text-teal-950">
-          <div className="flex items-center gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
+          <div className="flex items-center gap-2 rounded-2xl bg-white p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 text-base">
               📱
             </span>
@@ -341,7 +341,7 @@ export function TrendingBirthdaySection({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
+          <div className="flex items-center gap-2 rounded-2xl bg-white p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-600 text-base">
               🎂
             </span>
@@ -351,7 +351,7 @@ export function TrendingBirthdaySection({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
+          <div className="flex items-center gap-2 rounded-2xl bg-white p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 text-base">
               🛡️
             </span>
@@ -361,7 +361,7 @@ export function TrendingBirthdaySection({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
+          <div className="flex items-center gap-2 rounded-2xl bg-white p-2.5 sm:p-3 border border-amber-500/20 shadow-2xs">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-700 text-base">
               📍
             </span>
@@ -393,7 +393,7 @@ export function TrendingBirthdaySection({
           <div className="relative z-10">
             {/* Header Inside Background Card */}
             <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-10">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 border border-amber-300/40 px-3.5 sm:px-4.5 py-1.5 text-xs font-black uppercase tracking-wider text-amber-300 shadow-md backdrop-blur-md mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 border border-amber-300/40 px-3.5 sm:px-4.5 py-1.5 text-xs font-black uppercase tracking-wider text-amber-300 shadow-md mb-3">
                 <span>✨ 100% Direct Seva · 25 Boys in Turahalli, Bengaluru</span>
               </div>
 
