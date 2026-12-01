@@ -181,6 +181,7 @@ export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } 
               cat === "All Moments"
                 ? CURATED_GALLERY.length
                 : CURATED_GALLERY.filter((it) => it.category === cat).length;
+            if (cat !== "All Moments" && count === 0) return null;
             const isSelected = selectedCategory === cat;
 
             return (

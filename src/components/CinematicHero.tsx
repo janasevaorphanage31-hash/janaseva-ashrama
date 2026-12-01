@@ -333,23 +333,24 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
         <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-teal-950 via-teal-950/60 to-transparent pointer-events-none" />
 
         {/* Top Floating Controls */}
-        <div className="absolute inset-x-0 top-2.5 sm:top-4 z-20 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between pointer-events-auto">
+        <div className="absolute inset-x-0 top-2.5 sm:top-4 z-20 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 pointer-events-auto">
           {/* Live Kitchen Beacon */}
-          <div className="flex items-center gap-2 rounded-full bg-black/65 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-bold text-white backdrop-blur border border-white/20 shadow-lg">
-            <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 rounded-full bg-black/65 px-2.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-bold text-white backdrop-blur border border-white/20 shadow-lg">
+            <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-80"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-red-500"></span>
             </span>
-            <span className="uppercase tracking-wider">Live Ashrama Feed · 25 Resident Boys</span>
+            <span className="uppercase tracking-wider truncate sm:hidden">Live Feed · 25 Boys</span>
+            <span className="hidden sm:inline uppercase tracking-wider truncate">Live Ashrama Feed · 25 Resident Boys</span>
           </div>
 
           {/* Action Controls: Fit Mode & Sound Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setFitMode((m) => (m === "cover" ? "contain" : "cover"))}
               title={fitMode === "cover" ? "Fit entire hall without cropping" : "Fill screen"}
-              className="focus-ring tap-scale flex items-center gap-1.5 rounded-full border border-white/25 bg-black/65 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-white backdrop-blur hover:bg-black/85 shadow-lg transition cursor-pointer"
+              className="focus-ring tap-scale flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border border-white/25 bg-black/65 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-white backdrop-blur hover:bg-black/85 shadow-lg transition cursor-pointer"
             >
               <span>{fitMode === "cover" ? "🔍 Fit View" : "⛶ Fill"}</span>
             </button>
@@ -358,7 +359,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
               type="button"
               onClick={toggleSound}
               aria-label={isMuted ? "Unmute video sound" : "Mute video sound"}
-              className="focus-ring tap-scale flex items-center gap-1.5 rounded-full border border-white/25 bg-black/65 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white backdrop-blur hover:bg-black/85 shadow-lg transition cursor-pointer"
+              className="focus-ring tap-scale flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border border-white/25 bg-black/65 px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white backdrop-blur hover:bg-black/85 shadow-lg transition cursor-pointer"
             >
               {isMuted ? (
                 <svg className="h-4 w-4 fill-current text-white/80" viewBox="0 0 24 24" aria-hidden="true">

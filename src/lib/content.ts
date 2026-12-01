@@ -22,7 +22,7 @@ import {
   TODAY_SEED,
   type ImpactItem,
 } from "./seed-data";
-import { DEFAULT_SITE_CONTENT } from "./site-content";
+import { DEFAULT_SITE_CONTENT, upgradeMediaGalleryList, upgradeMediaUrl } from "./site-content";
 
 let seeding: Promise<void> | null = null;
 let isSeeded = false;
@@ -145,14 +145,14 @@ export const getImpactItems = async (): Promise<ImpactItem[]> => {
         sortOrder: i.sortOrder,
         category: i.category,
         unitLabel: i.unitLabel,
-        imageUrl: i.imageUrl,
+        imageUrl: upgradeMediaUrl(i.imageUrl, "/media/real-warm-milk-mugs.jpg"),
         featured: i.featured,
         todayNeed: i.todayNeed,
         futureFlag: i.futureFlag,
         accountingMeaning: i.accountingMeaning,
         operationalMeaning: i.operationalMeaning,
         financeApproval: i.financeApproval,
-        gallery: i.gallery,
+        gallery: upgradeMediaGalleryList(i.gallery, upgradeMediaUrl(i.imageUrl, "/media/real-warm-milk-mugs.jpg")),
         schemes: i.schemes,
       }));
     },
@@ -190,14 +190,14 @@ export const getImpactItem = (slug: string): Promise<ImpactItem | null> =>
         sortOrder: i.sortOrder,
         category: i.category,
         unitLabel: i.unitLabel,
-        imageUrl: i.imageUrl,
+        imageUrl: upgradeMediaUrl(i.imageUrl, "/media/real-warm-milk-mugs.jpg"),
         featured: i.featured,
         todayNeed: i.todayNeed,
         futureFlag: i.futureFlag,
         accountingMeaning: i.accountingMeaning,
         operationalMeaning: i.operationalMeaning,
         financeApproval: i.financeApproval,
-        gallery: i.gallery,
+        gallery: upgradeMediaGalleryList(i.gallery, upgradeMediaUrl(i.imageUrl, "/media/real-warm-milk-mugs.jpg")),
         schemes: i.schemes,
       };
     },
@@ -221,7 +221,7 @@ export const getTodayUpdates = () =>
         title: u.title,
         body: u.body,
         category: u.category,
-        imageUrl: u.imageUrl,
+        imageUrl: upgradeMediaUrl(u.imageUrl, "/media/real-warm-milk-mugs.jpg"),
         isSample: false,
         status: "published",
         publishedAt: new Date(),
@@ -232,7 +232,7 @@ export const getTodayUpdates = () =>
       title: u.title,
       body: u.body,
       category: u.category,
-      imageUrl: u.imageUrl,
+      imageUrl: upgradeMediaUrl(u.imageUrl, "/media/real-warm-milk-mugs.jpg"),
       isSample: false,
       status: "published",
       publishedAt: new Date(),
@@ -333,6 +333,7 @@ export const getApprovedCampaigns = () =>
       const t = totalsMap.get(c.id);
       return {
         ...c,
+        coverImage: upgradeMediaUrl(c.coverImage, "/media/hero-star-hearts.jpg"),
         raised: t?.raised || 0,
         supporters: t?.supporters || 0,
         units: unitsMap.get(c.id) || [],
@@ -344,7 +345,11 @@ export const getCampaign = (slug: string) =>
   safe(async () => {
     const [c] = await db.select().from(campaigns).where(and(eq(campaigns.slug, slug), eq(campaigns.status, "approved"), eq(campaigns.isSample, false), sql`(${campaigns.endDate} is null or ${campaigns.endDate} >= now())`)).limit(1);
     if (!c) return null;
-    return { ...c, ...(await campaignStats(c.id)) };
+    return {
+      ...c,
+      coverImage: upgradeMediaUrl(c.coverImage, "/media/hero-star-hearts.jpg"),
+      ...(await campaignStats(c.id)),
+    };
   }, null);
 
 export const getMissions = () =>
@@ -437,7 +442,12 @@ export const getApprovedMedia = () =>
         .where(eq(mediaAssets.status, "PUBLISHED"))
         .orderBy(desc(mediaAssets.createdAt))
         .limit(60);
-      return rows;
+      return rows.map((m) => ({
+        ...m,
+        originalUrl: upgradeMediaUrl(m.originalUrl),
+        publicUrl: upgradeMediaUrl(m.publicUrl),
+        posterUrl: upgradeMediaUrl(m.posterUrl, "/media/poster-desktop.webp"),
+      }));
     },
     [],
   );

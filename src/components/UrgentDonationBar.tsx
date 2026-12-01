@@ -98,7 +98,7 @@ export function UrgentDonationBar() {
       aria-label="Floating Urgent Donation Bar"
       className="mobile-urgent-bar no-print transition-all duration-300 block animate-fadeIn"
     >
-      <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-teal-950/98 text-white p-2.5 sm:p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-1 ring-amber-400/40 backdrop-blur-xl border border-white/15">
+      <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-teal-950/98 text-white p-2 sm:p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-1 ring-amber-400/40 backdrop-blur-xl border border-white/15">
         {/* Ambient Glow */}
         <div className="pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full bg-saffron/20 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-amber-400/15 blur-2xl" />
@@ -178,16 +178,16 @@ export function UrgentDonationBar() {
             </div>
 
             {/* Quick Presets & Pulsing Donate Button */}
-            <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2.5 w-full sm:w-auto shrink-0">
+            <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2.5 w-full sm:w-auto min-w-0">
               {/* Amount Presets with Official 5 Tiers */}
-              <div className="flex items-center gap-1 shrink-0 overflow-x-auto no-scrollbar">
+              <div className="flex items-center gap-1 min-w-0 flex-1 sm:flex-initial overflow-x-auto no-scrollbar py-0.5">
                 <button
                   type="button"
                   onClick={() => openBottomDonate(4500, "food_one_day")}
-                  className="focus-ring tap-scale rounded-xl px-2 sm:px-2.5 py-1.5 text-center transition cursor-pointer border bg-amber-500/20 text-amber-300 hover:bg-amber-500/35 border-amber-400/50 shadow-xs"
+                  className="focus-ring tap-scale shrink-0 rounded-xl px-2 sm:px-2.5 py-1.5 text-center transition cursor-pointer border bg-amber-500/20 text-amber-300 hover:bg-amber-500/35 border-amber-400/50 shadow-xs"
                   title="Official 5 Support Tiers"
                 >
-                  <span className="block text-[11px] sm:text-xs leading-none font-black">🏛️ 5 Tiers</span>
+                  <span className="block text-[11px] sm:text-xs leading-none font-black whitespace-nowrap">🏛️ 5 Tiers</span>
                   <span className="hidden sm:block text-[8px] opacity-90 leading-tight mt-0.5 text-amber-200">
                     Official
                   </span>
@@ -199,13 +199,13 @@ export function UrgentDonationBar() {
                       key={p.amount}
                       type="button"
                       onClick={() => handlePresetClick(p.amount)}
-                      className={`focus-ring tap-scale rounded-xl px-2 sm:px-2.5 py-1.5 text-center transition cursor-pointer border ${
+                      className={`focus-ring tap-scale shrink-0 rounded-xl px-2 sm:px-2.5 py-1.5 text-center transition cursor-pointer border ${
                         isSelected
                           ? "bg-amber-400 text-teal-950 font-black border-amber-300 shadow-sm"
                           : "bg-white/10 text-white/90 hover:bg-white/20 font-bold border-white/10"
                       }`}
                     >
-                      <span className="block text-[11px] sm:text-xs leading-none">{p.label}</span>
+                      <span className="block text-[11px] sm:text-xs leading-none whitespace-nowrap">{p.label}</span>
                       <span className="hidden sm:block text-[8px] opacity-75 leading-tight mt-0.5">
                         {p.sublabel}
                       </span>
@@ -218,7 +218,7 @@ export function UrgentDonationBar() {
               <button
                 type="button"
                 onClick={handleDonateNow}
-                className="focus-ring tap-scale group flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-saffron to-amber-600 px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg hover:from-saffron-dark hover:to-amber-700 transition active:scale-95 cursor-pointer animate-heartbeat whitespace-nowrap shrink-0"
+                className="focus-ring tap-scale group flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-saffron to-amber-600 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg hover:from-saffron-dark hover:to-amber-700 transition active:scale-95 cursor-pointer animate-heartbeat whitespace-nowrap shrink-0"
               >
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-white opacity-90"></span>

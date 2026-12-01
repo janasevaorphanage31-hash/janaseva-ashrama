@@ -103,7 +103,7 @@ export function TaxSavingsCalculator({
                 inputMode="numeric"
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
-                className="w-full bg-transparent text-base font-bold text-white placeholder-white/50 focus:outline-none"
+                className="w-full bg-transparent pr-2 text-base font-bold text-white placeholder-white/50 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 placeholder="Enter amount in INR"
               />
             </div>

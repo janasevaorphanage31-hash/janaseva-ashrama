@@ -367,7 +367,8 @@ h1, h2, h3, .font-display {
   position: fixed;
   left: 0.5rem;
   right: 0.5rem;
-  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 1rem);
+  bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
   z-index: 39;
 }
 
@@ -375,7 +376,8 @@ h1, h2, h3, .font-display {
   .mobile-urgent-bar {
     left: 1rem;
     right: 1rem;
-    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 2rem);
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -385,9 +387,18 @@ h1, h2, h3, .font-display {
     right: auto;
     transform: translateX(-50%);
     bottom: 1.25rem;
-    width: 100%;
+    width: min(calc(100vw - 2rem), 48rem);
     max-width: 48rem;
     z-index: 45;
+  }
+}
+
+/* Hide floating social FAB on narrow screens while user focuses or types in a form input */
+@media (max-width: 767px) {
+  body:has(input:focus, textarea:focus, select:focus) .floating-socials-root:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.85);
   }
 }
 

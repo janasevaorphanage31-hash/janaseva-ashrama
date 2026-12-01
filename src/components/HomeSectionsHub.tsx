@@ -415,7 +415,7 @@ export function HomeSectionsHub({
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2">
           {/* iOS Style Segmented Control Track */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none py-0.5 justify-start md:justify-center scroll-smooth">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none py-0.5 px-0.5 scroll-px-3 justify-start xl:justify-center scroll-smooth">
             {MODES.map((m) => {
               const isSelected = activeMode === m.id;
               return (

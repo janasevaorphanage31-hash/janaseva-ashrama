@@ -652,7 +652,9 @@ const LEGACY_MEDIA_UPGRADES: Record<string, string> = {
   ["/media/" + "video-chant-prayer.mp4"]: "/media/ashrama_video.mp4",
   ["/media/" + "video-chess-boys.mp4"]: "/media/chapter4_play.mp4",
   ["/media/" + "poster-desktop.jpg"]: "/media/poster-desktop.webp",
+  ["/media/" + "poster-mobile.jpg"]: "/media/poster-mobile.webp",
   ["/media/" + "poster.jpg"]: "/media/poster-desktop.webp",
+  ["/media/" + "janaseva-ashrama-original.jpg"]: "/media/poster-desktop.webp",
   ["/media/" + "learning.jpg"]: "/media/real-matron-mentorship.jpg",
   ["/media/" + "education.jpg"]: "/media/real-study-mentorship.jpg",
   ["/media/" + "food.jpg"]: "/media/real-milk-banana-boy.jpg",
@@ -660,23 +662,136 @@ const LEGACY_MEDIA_UPGRADES: Record<string, string> = {
   ["/media/" + "school-kit.jpg"]: "/media/real-school-kits-bags.jpg",
   ["/media/" + "play.jpg"]: "/media/real-clapping-games-joy.jpg",
   ["/media/" + "carrom-play.jpg"]: "/media/real-ludo-indoor-games.jpg",
+  ["/media/" + "carrom-tournament.jpg"]: "/media/real-ludo-indoor-games.jpg",
   ["/media/" + "art-drawings.jpg"]: "/media/real-art-smiles.jpg",
+  ["/media/" + "art-schooling.jpg"]: "/media/real-art-showcase-1.jpg",
   ["/media/" + "evening-satsang.jpg"]: "/media/real-prayer-rows-wide.jpg",
+  ["/media/" + "evening-circle.jpg"]: "/media/real-overhead-smiles-cluster.jpg",
+  ["/media/" + "evening-snacks-gathering.jpg"]: "/media/real-milk-bananas-snack.jpg",
   ["/media/" + "lawn-cheer-circle.jpg"]: "/media/real-ring-game-joy.jpg",
   ["/media/" + "birthday-cake-celebration.jpg"]: "/media/real-birthday-cake-moment.jpg",
+  ["/media/" + "birthday-candle-lighting.jpg"]: "/media/real-birthday-cake-moment.jpg",
   ["/media/" + "birthday-wishes-orange.jpg"]: "/media/real-birthday-hats-wishes.jpg",
   ["/media/" + "birthday-donor-roses.jpg"]: "/media/real-birthday-family-visit.jpg",
   ["/media/" + "birthday-feast-annadana.jpg"]: "/media/real-warm-milk-mugs.jpg",
   ["/media/" + "boys-group-red-assembly.jpg"]: "/media/real-boys-family-saffron.jpg",
+  ["/media/" + "boys-assembly-maroon.jpg"]: "/media/real-boys-family-saffron.jpg",
+  ["/media/" + "boys-group-altar.jpg"]: "/media/real-boys-family-blue.jpg",
+  ["/media/" + "boys-meal-gratitude.jpg"]: "/media/real-prayer-rows-wide.jpg",
   ["/media/" + "pantry.jpg"]: "/media/real-ration-groceries.jpg",
   ["/media/" + "annadana-hall-hd.jpg"]: "/media/real-warm-milk-mugs.jpg",
+  ["/media/" + "annadana-leaves-prayer.jpg"]: "/media/real-prayer-rows-wide.jpg",
   ["/media/" + "volunteers.jpg"]: "/media/real-matron-mentorship.jpg",
   ["/media/" + "community.jpg"]: "/media/hero-star-hearts.jpg",
+  ["/media/" + "abacus-math-class.jpg"]: "/media/real-study-circle-overhead.jpg",
+  ["/media/" + "activities.jpg"]: "/media/real-art-drawing-group.jpg",
+  ["/media/" + "banana-leaf-feast.jpg"]: "/media/real-warm-milk-mugs.jpg",
+  ["/media/" + "books.jpg"]: "/media/real-notebooks-books-gift.jpg",
+  ["/media/" + "constitution-day.jpg"]: "/media/real-boys-family-blue.jpg",
+  ["/media/" + "diwali-deepas.jpg"]: "/media/real-birthday-cake-moment.jpg",
+  ["/media/" + "essay-competition.jpg"]: "/media/real-young-scholar-writing.jpg",
+  ["/media/" + "essentials.jpg"]: "/media/real-tiffin-bottles-kit.jpg",
+  ["/media/" + "excellence-certificates.jpg"]: "/media/real-books-gift-group.jpg",
+  ["/media/" + "festival-pooja.jpg"]: "/media/real-prayer-closeup.jpg",
+  ["/media/" + "flag-assembly.jpg"]: "/media/real-hands-unity-star.jpg",
+  ["/media/" + "flag-hoisting-rangoli.jpg"]: "/media/real-brotherhood-star-five.jpg",
+  ["/media/" + "flag-salute-tall.jpg"]: "/media/real-boys-family-saffron.jpg",
+  ["/media/" + "freedom-fighters-tribute.jpg"]: "/media/real-boys-family-black.jpg",
+  ["/media/" + "gandhi-jayanti.jpg"]: "/media/real-study-hall-wave.jpg",
+  ["/media/" + "ganesha-annadana-feast.jpg"]: "/media/real-warm-milk-mugs.jpg",
+  ["/media/" + "ganesha-chaturthi.jpg"]: "/media/real-prayer-rows-wide.jpg",
+  ["/media/" + "garden.jpg"]: "/media/real-ashrama-chores-teamwork.jpg",
+  ["/media/" + "grains.jpg"]: "/media/real-ration-groceries.jpg",
+  ["/media/" + "handprint-workshop.jpg"]: "/media/real-art-showcase-1.jpg",
+  ["/media/" + "health.jpg"]: "/media/real-milk-banana-boy.jpg",
+  ["/media/" + "kannada-rajyotsava.jpg"]: "/media/real-art-paper-planes.jpg",
+  ["/media/" + "meals.jpg"]: "/media/real-warm-milk-mugs.jpg",
+  ["/media/" + "mentorship-story-circle.jpg"]: "/media/real-study-hall-teacher.jpg",
+  ["/media/" + "morning-assembly-pt.jpg"]: "/media/real-brotherhood-star-five.jpg",
+  ["/media/" + "nutrition.jpg"]: "/media/real-ration-groceries.jpg",
+  ["/media/" + "prayer-meals.jpg"]: "/media/real-prayer-closeup.jpg",
+  ["/media/" + "quit-india-assembly.jpg"]: "/media/real-study-focus-boys.jpg",
+  ["/media/" + "saraswathi-library-pooja.jpg"]: "/media/real-portrait-vidya-boy.jpg",
+  ["/media/" + "shivaratri-pooja.jpg"]: "/media/real-prayer-closeup.jpg",
+  ["/media/" + "sports-race.jpg"]: "/media/real-ring-game-joy.jpg",
+  ["/media/" + "sri-rama-pooja.jpg"]: "/media/real-prayer-rows-wide.jpg",
+  ["/media/" + "swimming-outing.jpg"]: "/media/real-clapping-games-joy.jpg",
+  ["/media/" + "swimming-pool-full.jpg"]: "/media/real-clapping-games-joy.jpg",
+  ["/media/" + "wellness.jpg"]: "/media/real-ring-game-joy.jpg",
+  ["/media/" + "yoga-day.jpg"]: "/media/real-ring-game-joy.jpg",
+  ["/media/" + "yoga-padahastasana.jpg"]: "/media/real-hands-unity-star.jpg",
+  ["/media/" + "yoga-sarvangasana.jpg"]: "/media/real-brotherhood-star-five.jpg",
+  ["/media/" + "yoga-tadasana.jpg"]: "/media/real-boys-family-black.jpg",
 };
 
-function upgradeMediaUrl(url?: string, fallback?: string): string {
-  const raw = url || fallback || "";
-  return LEGACY_MEDIA_UPGRADES[raw] || raw;
+export function upgradeMediaUrl(url?: string | null, fallback?: string): string {
+  const raw = typeof url === "string" ? url.trim() : "";
+  if (!raw || raw.includes(",") || raw === "null" || raw === "undefined") {
+    return fallback || "";
+  }
+  const normalized = raw.startsWith("media/") ? `/${raw}` : raw;
+  const cleanPath = normalized.split(/[?#]/)[0].trim();
+  if (LEGACY_MEDIA_UPGRADES[cleanPath]) {
+    return LEGACY_MEDIA_UPGRADES[cleanPath];
+  }
+  const legacyAshramaPrefix = "/media/" + "ashrama/";
+  if (cleanPath.startsWith(legacyAshramaPrefix)) {
+    if (cleanPath.toLowerCase().endsWith(".mp4")) {
+      return fallback || "/media/ashrama_journey.mp4";
+    }
+    return fallback || "/media/hero-star-hearts.jpg";
+  }
+  return normalized;
+}
+
+export function upgradeMediaGalleryList(gallery?: unknown, fallbackImage?: string): string {
+  if (!gallery) return "";
+  let rawItems: unknown[] = [];
+  if (Array.isArray(gallery)) {
+    rawItems = gallery;
+  } else if (typeof gallery === "string") {
+    const trimmed = gallery.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) rawItems = parsed;
+      } catch {
+        rawItems = trimmed
+          .split(/[\n,]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+    } else {
+      rawItems = trimmed
+        .split(/[\n,]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+  }
+
+  const normalized: unknown[] = [];
+  const seen = new Set<string>();
+  for (const item of rawItems) {
+    if (typeof item === "string") {
+      const cleaned = upgradeMediaUrl(item, fallbackImage);
+      if (cleaned && !seen.has(cleaned)) {
+        seen.add(cleaned);
+        normalized.push(cleaned);
+      }
+    } else if (item && typeof item === "object") {
+      const obj = item as Record<string, unknown>;
+      const urlRaw = typeof obj.url === "string" ? obj.url : "";
+      const urlClean = upgradeMediaUrl(urlRaw, fallbackImage);
+      const posterClean = typeof obj.poster === "string" ? upgradeMediaUrl(obj.poster) : obj.poster;
+      if (urlClean && !seen.has(urlClean)) {
+        seen.add(urlClean);
+        normalized.push({ ...obj, url: urlClean, ...(posterClean !== undefined ? { poster: posterClean } : {}) });
+      }
+    }
+  }
+
+  return normalized.length > 0 ? JSON.stringify(normalized) : "";
 }
 
 export async function getSiteContentMap(): Promise<SiteContentMap> {
@@ -706,9 +821,9 @@ export async function getSiteContentMap(): Promise<SiteContentMap> {
       heroVideoUrl,
       heroPosterUrl: upgradeMediaUrl(parsed.heroPosterUrl, "/media/poster-desktop.webp"),
       heroFallbackImageUrl: upgradeMediaUrl(parsed.heroFallbackImageUrl, DEFAULT_SITE_CONTENT.heroFallbackImageUrl),
-      volunteerVideoUrl: parsed.volunteerVideoUrl || DEFAULT_SITE_CONTENT.volunteerVideoUrl,
+      volunteerVideoUrl: upgradeMediaUrl(parsed.volunteerVideoUrl, DEFAULT_SITE_CONTENT.volunteerVideoUrl),
       volunteerPhotoUrl: upgradeMediaUrl(parsed.volunteerPhotoUrl, DEFAULT_SITE_CONTENT.volunteerPhotoUrl),
-      creatorReelUrl: parsed.creatorReelUrl || DEFAULT_SITE_CONTENT.creatorReelUrl,
+      creatorReelUrl: upgradeMediaUrl(parsed.creatorReelUrl, DEFAULT_SITE_CONTENT.creatorReelUrl),
       creatorPhotoUrl: upgradeMediaUrl(parsed.creatorPhotoUrl, DEFAULT_SITE_CONTENT.creatorPhotoUrl),
       docChapters: Array.isArray(parsed.docChapters)
         ? parsed.docChapters.map((ch: any, idx: number) => {
@@ -752,9 +867,15 @@ export async function getSiteContentMap(): Promise<SiteContentMap> {
             };
           })
         : DEFAULT_SITE_CONTENT.supportTiers,
-      celebrationPackages: parsed.celebrationPackages
+      celebrationPackages: Array.isArray(parsed.celebrationPackages)
         ? [
-            ...parsed.celebrationPackages,
+            ...(parsed.celebrationPackages as any[]).map((pp: any) => {
+              const defPkg = DEFAULT_CELEBRATION_PACKAGES.find((dp) => dp.id === pp?.id);
+              return {
+                ...pp,
+                image: upgradeMediaUrl(pp?.image, defPkg?.image || "/media/real-birthday-hats-wishes.jpg"),
+              };
+            }),
             ...DEFAULT_CELEBRATION_PACKAGES.filter(
               (dp) => !(parsed.celebrationPackages as any[]).some((pp: any) => pp.id === dp.id)
             ),
@@ -773,7 +894,15 @@ export async function getSiteContentMap(): Promise<SiteContentMap> {
             ),
           ]
         : DEFAULT_SHAGUN_TIERS,
-      ngoActivities: parsed.ngoActivities || DEFAULT_SITE_CONTENT.ngoActivities,
+      ngoActivities: Array.isArray(parsed.ngoActivities)
+        ? (parsed.ngoActivities as any[]).map((act: any, idx: number) => ({
+            ...act,
+            image: upgradeMediaUrl(
+              act?.image,
+              DEFAULT_NGO_ACTIVITIES[idx]?.image || "/media/real-warm-milk-mugs.jpg"
+            ),
+          }))
+        : DEFAULT_SITE_CONTENT.ngoActivities,
       bankDetails: {
         ...DEFAULT_SITE_CONTENT.bankDetails,
         ...(parsed.bankDetails || {}),
