@@ -190,7 +190,7 @@ export function DocumentaryVideoSection({
                     decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-103"
                   />
-                  <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="relative z-10 flex h-full w-full items-center justify-center pb-8 sm:pb-0">
                     <span className="flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-xl ring-2 ring-white/50 group-hover:scale-105 transition">
                       <span>▶</span>
                       <span>Watch Chapter {current.number}</span>
@@ -225,17 +225,17 @@ export function DocumentaryVideoSection({
               </div>
 
               {/* Bottom Video Controls & Info */}
-              <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div className="max-w-md">
-                  <p className="text-xs font-bold uppercase tracking-wider text-teal-300">
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex items-end justify-between gap-3 pointer-events-none">
+                <div className="max-w-md min-w-0">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-teal-300 truncate sm:whitespace-normal">
                     {current.subtitle}
                   </p>
-                  <p className="mt-1 text-xs text-white/80 line-clamp-2">
+                  <p className="mt-1 hidden text-xs text-white/80 sm:line-clamp-2">
                     {current.description}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 shrink-0 pointer-events-auto">
                   <button
                     type="button"
                     onClick={handleTogglePlay}

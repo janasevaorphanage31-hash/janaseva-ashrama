@@ -237,9 +237,12 @@ export const SITE = {
     "https://www.google.com/maps/dir/?api=1&destination=Janaseva+Ashrama%2CVGXQ%2B7JM%2CThurahalli+Rd%2CSubramanyapura%2CBengaluru%2CKarnataka+560061&travelmode=driving",
   mapsReviewsUrl:
     "https://www.google.com/maps/place/Janaseva+Ashrama/@12.8982167,77.5390337,17z/data=!4m8!3m7!1s0x3bae3fed70d97ccd:0xd9253237ccb74717!8m2!3d12.8982167!4d77.5390337!9m1!1b1!16s%2Fg%2F11g8_bvbjm",
+  mapsWriteReviewUrl: "https://g.page/r/CRdHt8w3MiXZEBM/review",
   appleMapsUrl: "https://maps.apple.com/?ll=12.8982167,77.5390337&q=Janaseva+Ashrama",
+  mapsOsmEmbedUrl:
+    "https://www.openstreetmap.org/export/embed.html?bbox=77.5345%2C12.8950%2C77.5435%2C12.9015&layer=mapnik&marker=12.8982167%2C77.5390337",
   mapsEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3889.1477920662905!2d77.5390337!3d12.8982167!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3fed70d97ccd%3A0xd9253237ccb74717!2sJanaseva%20Ashrama!5e0!3m2!1sen!2sin!4v1796329459599!5m2!1sen!2sin",
+    "https://maps.google.com/maps?cid=15646967695607809815&hl=en&z=16&output=embed",
   mapsRating: {
     ratingValue: "4.8",
     reviewCount: "53",
@@ -391,7 +394,11 @@ export function getSafeMapsEmbedUrl(candidate?: string | null): string {
     raw.startsWith("https://www.google.com/maps/embed") ||
     raw.startsWith("https://maps.google.com/maps");
   if (!isGoogleMapsEmbed) return SITE.mapsEmbedUrl;
-  if (raw.includes("2sjana%20seva%20ashrama") || raw.includes("77.53645877367013")) {
+  if (
+    raw.includes("2sjana%20seva%20ashrama") ||
+    raw.includes("77.53645877367013") ||
+    raw.includes("1796329459599")
+  ) {
     return SITE.mapsEmbedUrl;
   }
   return raw;

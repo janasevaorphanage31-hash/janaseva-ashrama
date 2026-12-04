@@ -18,9 +18,9 @@ interface AshramaMapEmbedProps {
 }
 
 /**
- * Lightweight interactive Google Maps embed with verified Place pin, Plus Code,
- * Google Review bridge, and multi-app GPS directions (Google Maps / Apple Maps).
- * Uses IntersectionObserver so mobile initial LCP never eagerly downloads map bundles.
+ * Lightweight interactive Ashrama campus map with verified Google Maps Place pin,
+ * zero-error Street Map default + optional Google Map toggle, Plus Code copy,
+ * Google Reviews & Review-Write bridge, and multi-app GPS directions.
  */
 export function AshramaMapEmbed({
   id = "map",
@@ -36,10 +36,13 @@ export function AshramaMapEmbed({
 }: AshramaMapEmbedProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [mapMode, setMapMode] = useState<"street" | "google">("street");
   const [copiedKey, setCopiedKey] = useState<"plus" | "address" | null>(null);
 
-  const safeEmbedUrl = getSafeMapsEmbedUrl(embedUrl);
+  const safeGoogleEmbedUrl = getSafeMapsEmbedUrl(embedUrl);
+  const activeEmbedUrl = mapMode === "google" ? safeGoogleEmbedUrl : SITE.mapsOsmEmbedUrl;
+  const iframeLoaded = loadedSrc === activeEmbedUrl;
   const primaryMapsUrl = mapsUrl?.trim() || SITE.mapsUrl;
   const directionsUrl = buildMapsDirectionsUrl(originLabel ? `${originLabel}, Bengaluru, Karnataka` : undefined);
   const isCompact = variant === "compact";
@@ -47,7 +50,6 @@ export function AshramaMapEmbed({
   useEffect(() => {
     if (shouldLoadMap) return;
 
-    // Immediately load map if user specifically navigated to this map anchor (e.g. /contact#map)
     if (typeof window !== "undefined" && window.location.hash === `#${id}`) {
       const t = setTimeout(() => setShouldLoadMap(true), 0);
       return () => clearTimeout(t);
@@ -90,7 +92,7 @@ export function AshramaMapEmbed({
       ref={containerRef}
       className={`scroll-mt-24 overflow-hidden rounded-3xl border border-teal-900/15 bg-white shadow-sm ${className}`}
     >
-      {/* Top Verification & Google Reviews Strip */}
+      {/* Top Verification, Google Reviews & Map Layer Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-900/10 bg-cream/70 px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-900">
@@ -111,17 +113,46 @@ export function AshramaMapEmbed({
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => handleCopy(SITE.mapsPlusCode, "plus")}
-          className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-teal-900/15 bg-white px-3 py-1 text-[11px] font-mono font-bold text-teal-950 transition hover:border-teal-900/35 hover:bg-sand/50 cursor-pointer"
-          title="Copy Google Maps Plus Code for Ola, Uber, Rapido & delivery apps"
-        >
-          <span>Plus Code: {SITE.mapsPlusCodeShort}</span>
-          <span className="font-sans text-[10px] text-teal-800">
-            {copiedKey === "plus" ? "✓ Copied" : "Copy"}
-          </span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-full border border-teal-900/15 bg-white p-0.5 text-[11px] font-bold">
+            <button
+              type="button"
+              onClick={() => {
+                setMapMode("street");
+                setShouldLoadMap(true);
+              }}
+              className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                mapMode === "street" ? "bg-teal-900 text-white" : "text-teal-900 hover:bg-sand/40"
+              }`}
+            >
+              Street Map
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMapMode("google");
+                setShouldLoadMap(true);
+              }}
+              className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                mapMode === "google" ? "bg-teal-900 text-white" : "text-teal-900 hover:bg-sand/40"
+              }`}
+            >
+              Google Map
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => handleCopy(SITE.mapsPlusCode, "plus")}
+            className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-teal-900/15 bg-white px-3 py-1 text-[11px] font-mono font-bold text-teal-950 transition hover:border-teal-900/35 hover:bg-sand/50 cursor-pointer"
+            title="Copy Google Maps Plus Code for Ola, Uber, Rapido & delivery apps"
+          >
+            <span>Plus Code: {SITE.mapsPlusCodeShort}</span>
+            <span className="font-sans text-[10px] text-teal-800">
+              {copiedKey === "plus" ? "✓ Copied" : "Copy"}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Optional Origin-to-Ashrama Route Banner on Locality Pages */}
@@ -169,8 +200,8 @@ export function AshramaMapEmbed({
               </p>
               <p className="mt-1 max-w-md text-xs text-teal-950/75 leading-relaxed">
                 {shouldLoadMap
-                  ? "Loading interactive Google Map…"
-                  : "Tap below to load the interactive Google Map, Street View & turn-by-turn directions."}
+                  ? "Loading interactive campus map…"
+                  : "Tap below to load the interactive campus map and turn-by-turn directions."}
               </p>
             </div>
             {!shouldLoadMap && (
@@ -182,7 +213,7 @@ export function AshramaMapEmbed({
                 }}
                 className="focus-ring rounded-xl bg-teal-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal-800 cursor-pointer"
               >
-                Load Interactive Google Map
+                Load Interactive Campus Map
               </button>
             )}
           </div>
@@ -190,16 +221,23 @@ export function AshramaMapEmbed({
 
         {shouldLoadMap && (
           <iframe
-            title="Janaseva Ashrama Interactive Google Map - Turahalli, Bengaluru"
-            src={safeEmbedUrl}
+            key={activeEmbedUrl}
+            title={`Janaseva Ashrama Interactive ${mapMode === "google" ? "Google" : "Street"} Map - Turahalli, Bengaluru`}
+            src={activeEmbedUrl}
             className={`relative z-10 h-full w-full border-0 transition-opacity duration-300 ${
               iframeLoaded ? "opacity-100" : "opacity-0"
             }`}
             allowFullScreen
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
-            onLoad={() => setIframeLoaded(true)}
+            onLoad={() => setLoadedSrc(activeEmbedUrl)}
           />
+        )}
+
+        {iframeLoaded && mapMode === "street" && (
+          <div className="pointer-events-none absolute left-3 bottom-3 z-20 rounded-xl bg-teal-950/90 px-3 py-1.5 text-[11px] font-bold text-white shadow-md ring-1 ring-white/15">
+            📍 Janaseva Ashrama · Turahalli ({SITE.mapsPlusCodeShort})
+          </div>
         )}
       </div>
 
@@ -248,6 +286,16 @@ export function AshramaMapEmbed({
             className="focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-teal-900/15 bg-white px-3.5 py-2 text-xs font-semibold text-teal-900 transition hover:bg-cream/60"
           >
             <span>Apple Maps ↗</span>
+          </a>
+
+          <a
+            href={SITE.mapsWriteReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("maps_interaction", { action: "write_review", origin: originLabel || "campus" })}
+            className="focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-100"
+          >
+            <span>Leave a Review ★</span>
           </a>
 
           <button
