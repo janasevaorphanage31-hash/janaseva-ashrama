@@ -167,16 +167,27 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name: "Bengaluru, Karnataka, India",
         },
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-12-01T18:00:00+05:30",
+        dateModified: "2026-12-04T20:15:00+05:30",
         sameAs: [
           SITE.mapsUrl,
+          SITE.mapsCidUrl,
           SITE.instagramUrl,
           SITE.facebookUrl,
           SITE.twitterUrl,
           SITE.linkedinUrl,
           "https://www.youtube.com/@janasevaashrama",
         ],
-        hasMap: SITE.mapsUrl,
+        hasMap: {
+          "@type": "Map",
+          url: SITE.mapsPlaceUrl,
+        },
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: SITE.mapsRating.ratingValue,
+          reviewCount: SITE.mapsRating.reviewCount,
+          bestRating: "5",
+          worstRating: "1",
+        },
         address: {
           "@type": "PostalAddress",
           streetAddress: "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura",
@@ -287,7 +298,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         image: [
           `${SITE.url}/media/real-birthday-cake-moment.jpg`,
           `${SITE.url}/media/real-birthday-hats-wishes.jpg`,
-          `${SITE.url}/media/non-veg-biryani-feast.jpg`,
+          `${SITE.url}/media/non-veg-biryani-feast.jpg?v=2`,
           `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         ],
         performer: {
@@ -351,7 +362,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         "@id": `${SITE.url}/#place`,
         name: `${SITE.name} Children's Home & Orphanage`,
         image: `${SITE.url}/media/hero-star-hearts.jpg`,
-        hasMap: SITE.mapsUrl,
+        hasMap: {
+          "@type": "Map",
+          url: SITE.mapsPlaceUrl,
+        },
+        sameAs: [SITE.mapsUrl, SITE.mapsCidUrl],
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: SITE.mapsRating.ratingValue,
+          reviewCount: SITE.mapsRating.reviewCount,
+          bestRating: "5",
+          worstRating: "1",
+        },
         address: {
           "@type": "PostalAddress",
           streetAddress: "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura",
@@ -432,7 +454,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         description:
           "Authentic video of 25 resident boys reciting daily prayers before receiving hot, nutritious Annadana meals at Janaseva Ashrama in Turahalli, Bengaluru.",
         thumbnailUrl: [
-          `${SITE.url}/media/poster-desktop.webp`,
+          `${SITE.url}/media/poster-desktop.webp?v=2`,
           `${SITE.url}/media/hero-star-hearts.jpg`,
           `${SITE.url}/media/real-warm-milk-mugs.jpg`,
         ],

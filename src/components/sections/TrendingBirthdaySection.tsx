@@ -122,7 +122,7 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     description: "A royal 1-time feast for all 25 boys featuring aromatic Bengaluru dum chicken biryani, hot crispy chicken kababs, boiled farm eggs, raita, and sweet dessert.",
     servings: "Grand feast for all 25 resident boys (1 Time Meal)",
     icon: "🍗",
-    image: "/media/non-veg-biryani-feast.jpg",
+    image: "/media/non-veg-biryani-feast.jpg?v=2",
     features: [
       "Aromatic Bengaluru Dum Chicken Biryani Rice",
       "Crispy hot Chicken Kababs with lemon & onions",

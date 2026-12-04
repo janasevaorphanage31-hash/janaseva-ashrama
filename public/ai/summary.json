@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Janaseva Ashrama",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-04",
   "alternateNames": [
     "Janaseva Ashrama Charitable Trust",
     "Janaseva Orphanage",
@@ -17,8 +17,16 @@
   "country": "India",
   "address": "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru - 560061",
   "geo": {
-    "latitude": 12.8982219,
-    "longitude": 77.5364587
+    "latitude": 12.8982167,
+    "longitude": 77.5390337
+  },
+  "maps": {
+    "plusCode": "VGXQ+7JM Bengaluru, Karnataka",
+    "shortUrl": "https://maps.app.goo.gl/FMaM6eLKk3nNJmth8",
+    "cidUrl": "https://maps.google.com/?cid=15646967695607809815",
+    "websiteMapUrl": "https://www.janasevaashrama.org/contact#map",
+    "rating": 4.8,
+    "reviewCount": 53
   },
   "phone": "+91 99803 59595",
   "secondaryPhone": "+91 99452 23232",

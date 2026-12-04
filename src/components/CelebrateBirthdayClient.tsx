@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "./CartProvider";
+import { AshramaMapEmbed } from "./AshramaMapEmbed";
 import { formatINR, SITE } from "@/lib/site";
 import type { WishVideoItem, SiteContentMap } from "@/lib/site-content";
 import { track } from "@/lib/track";
@@ -21,7 +22,6 @@ import {
 } from "@/lib/validation";
 import { ValidationErrorModal } from "./ValidationErrorModal";
 import {
-  VisitAshramaIcon,
   CalendarSlotIcon,
   MapPinIcon,
   WhatsAppStatusIcon,
@@ -99,7 +99,7 @@ const PACKAGES: FeastPackage[] = [
     price: 7500,
     highlight: true,
     badge: "🍗 Non-Veg Feast (25 Boys)",
-    image: "/media/non-veg-biryani-feast.jpg",
+    image: "/media/non-veg-biryani-feast.jpg?v=2",
     menu: [
       "Aromatic Bengaluru Dum Chicken Biryani Rice",
       "Crispy hot Chicken Kababs with onion & lemon",
@@ -1165,23 +1165,14 @@ export function CelebrateBirthdayClient({
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-amber-500/20 shadow-md min-h-[220px] bg-white flex items-center justify-center p-6 text-center">
-            <div>
-              <VisitAshramaIcon className="h-12 w-12 text-amber-700 mx-auto mb-2" />
-              <h3 className="font-display font-bold text-teal-950 text-base">Direct GPS Navigation</h3>
-              <p className="text-xs text-teal-950/70 mt-1 max-w-xs mx-auto">
-                Tap below to open turn-by-turn navigation directly on your phone.
-              </p>
-              <a
-                href={SITE.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-block rounded-xl bg-gradient-celebrate px-5 py-2.5 text-xs font-black uppercase text-white hover:opacity-95 transition shadow glow-saffron cursor-pointer"
-              >
-                Start Navigation →
-              </a>
-            </div>
-          </div>
+          <AshramaMapEmbed
+            id="birthday-map"
+            variant="compact"
+            embedUrl={content?.googleMapsEmbedUrl}
+            mapsUrl={content?.googleMapsUrl || SITE.mapsUrl}
+            address={content?.contactAddress || SITE.address}
+            hours={content?.contactHours || SITE.visitingHours}
+          />
         </div>
       </section>
 

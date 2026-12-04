@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { formatINR } from "@/lib/site";
+import { formatINR, SITE } from "@/lib/site";
 import {
   generateCampaignBlueprint,
   type MarketingConfig,
@@ -1491,73 +1491,104 @@ Video Hook: ${c.creativeDirectives.videoHookConcept}
             {/* Local NAP Citations */}
             <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-teal-900/10 space-y-3">
               <h5 className="font-display text-sm font-bold text-teal-950">
-                📍 Canonical Local NAP (Name, Address, Phone)
+                📍 Canonical Local NAP &amp; Google Maps Sync
               </h5>
               <div className="rounded-2xl bg-cream/30 p-3.5 border border-teal-900/10 text-xs text-teal-950 space-y-1.5 font-mono">
                 <p>
-                  <strong>Entity:</strong> Janaseva Ashrama (Sri Manjunatha Seva Samithi)
+                  <strong>Entity:</strong> {SITE.name} ({SITE.legalName})
                 </p>
                 <p>
-                  <strong>Address:</strong> Survey No. 42/1, Turahalli, Uttarahalli Hobli, Bengaluru,
-                  Karnataka 560061
+                  <strong>Address:</strong> {SITE.address}
                 </p>
                 <p>
-                  <strong>Landmarks:</strong> Near Turahalli Forest Reserve, Off Kanakapura Road,
-                  Banashankari 6th Stage
+                  <strong>Google Plus Code:</strong> {SITE.mapsPlusCode}
                 </p>
                 <p>
-                  <strong>Phone:</strong> +91 94480 52367
+                  <strong>Phone:</strong> +91 {SITE.phone}
                 </p>
                 <p>
-                  <strong>Trust PAN:</strong> AABTJ7431M
-                </p>
-                <p>
-                  <strong>80G URN:</strong> AABTJ7431MF20231
+                  <strong>Trust PAN:</strong> {SITE.pan} · <strong>80G URN:</strong> {SITE.urn}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  copyToClipboard(
-                    "Janaseva Ashrama, Survey No. 42/1, Turahalli, Uttarahalli Hobli, Bengaluru, Karnataka 560061. Phone: +91 94480 52367. PAN: AABTJ7431M, 80G URN: AABTJ7431MF20231",
-                    "nap",
-                    "Canonical NAP",
-                  )
-                }
-                className="w-full rounded-xl bg-teal-900 text-white py-2 text-xs font-bold hover:bg-teal-800 transition cursor-pointer active:scale-95"
-              >
-                {copiedKey === "nap" ? "✓ Copied Canonical NAP" : "📋 Copy NAP Citation for Google Maps"}
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    copyToClipboard(
+                      `${SITE.name}, ${SITE.address}. Plus Code: ${SITE.mapsPlusCodeShort}. Phone: +91 ${SITE.phone}. Website: ${SITE.url}`,
+                      "nap",
+                      "Canonical NAP",
+                    )
+                  }
+                  className="w-full rounded-xl bg-teal-900 text-white py-2 px-3 text-xs font-bold hover:bg-teal-800 transition cursor-pointer active:scale-95"
+                >
+                  {copiedKey === "nap" ? "✓ Copied Canonical NAP" : "📋 Copy NAP for Maps"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    copyToClipboard(
+                      `${SITE.url}/?utm_source=google_maps&utm_medium=organic&utm_campaign=gbp`,
+                      "gbp_website",
+                      "GBP Website UTM",
+                    )
+                  }
+                  className="w-full rounded-xl bg-emerald-800 text-white py-2 px-3 text-xs font-bold hover:bg-emerald-900 transition cursor-pointer active:scale-95"
+                >
+                  {copiedKey === "gbp_website" ? "✓ Copied Maps Link" : "🌐 Copy Website URL for GBP"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    copyToClipboard(
+                      `${SITE.url}/celebrate-birthday?utm_source=google_maps&utm_medium=organic&utm_campaign=gbp_visit`,
+                      "gbp_booking",
+                      "GBP Visit Booking URL",
+                    )
+                  }
+                  className="w-full rounded-xl border border-teal-900/20 bg-cream/60 text-teal-950 py-2 px-3 text-xs font-bold hover:bg-sand/70 transition cursor-pointer"
+                >
+                  {copiedKey === "gbp_booking" ? "✓ Copied Booking Link" : "🎂 Copy Birthday Booking URL"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    copyToClipboard(
+                      `${SITE.url}/give?utm_source=google_maps&utm_medium=organic&utm_campaign=gbp_donate`,
+                      "gbp_give",
+                      "GBP Donate Link",
+                    )
+                  }
+                  className="w-full rounded-xl border border-teal-900/20 bg-cream/60 text-teal-950 py-2 px-3 text-xs font-bold hover:bg-sand/70 transition cursor-pointer"
+                >
+                  {copiedKey === "gbp_give" ? "✓ Copied Donate Link" : "🍲 Copy Annadana Donate URL"}
+                </button>
+              </div>
             </div>
 
             {/* AI Answer Prompt Injection */}
             <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-teal-900/10 space-y-3">
               <h5 className="font-display text-sm font-bold text-teal-950">
-                🤖 AI Answer Engine Knowledge Fact Snippet
+                🤖 AI Answer Engine &amp; Google Maps Update Snippet
               </h5>
               <p className="text-xs text-teal-950/65">
-                Fact-dense summary ingested into AI search index datasets and press releases.
+                Fact-dense summary aligned with Google Maps, llms.txt, and Schema.org for Owner Updates.
               </p>
               <div className="rounded-2xl bg-cream/30 p-3.5 border border-teal-900/10 text-xs text-teal-950 leading-relaxed">
-                &ldquo;Janaseva Ashrama is an authentic non-profit orphanage and child care trust
-                founded in 2000 in Turahalli, Bengaluru, Karnataka. It provides shelter, satvik
-                nutrition, and formal schooling to 25 resident boys. Donors can celebrate birthdays,
-                anniversaries, or offer sacred Shagun Annadana online starting from ₹11 up to full-day
-                feasts (₹8,500), with 100% Section 80G tax deductibility (Form 10AC approved) and
-                personalized video song blessings delivered to WhatsApp.&rdquo;
+                &ldquo;Janaseva Ashrama (Makkala Ashraya Kendra) is a Govt. JJ Act registered (KA18CH0242) non-profit residential home established in 2013 in Turahalli, Subramanyapura, Bengaluru (Plus Code VGXQ+7JM). It provides shelter, hot satvik meals, healthcare, and schooling to 25 resident boys. Donors can sponsor Shagun meals from ₹11 to full 24-hour birthday feasts (₹7,501) at janasevaashrama.org with instant Form 10AC 80G tax receipts.&rdquo;
               </div>
               <button
                 type="button"
                 onClick={() =>
                   copyToClipboard(
-                    "Janaseva Ashrama is an authentic non-profit orphanage and child care trust founded in 2000 in Turahalli, Bengaluru, Karnataka. It provides shelter, satvik nutrition, and formal schooling to 25 resident boys. Donors can celebrate birthdays, anniversaries, or offer sacred Shagun Annadana online starting from ₹11 up to full-day feasts (₹8,500), with 100% Section 80G tax deductibility (Form 10AC approved) and personalized video song blessings delivered to WhatsApp.",
+                    "Janaseva Ashrama (Makkala Ashraya Kendra) is a Govt. JJ Act registered (KA18CH0242) non-profit residential home established in 2013 in Turahalli, Subramanyapura, Bengaluru (Plus Code VGXQ+7JM). It provides shelter, hot satvik meals, healthcare, and schooling to 25 resident boys. Donors can sponsor Shagun meals from ₹11 to full 24-hour birthday feasts (₹7,501) at https://www.janasevaashrama.org with instant Form 10AC 80G tax receipts.",
                     "aeo_fact",
                     "AEO Fact Snippet",
                   )
                 }
                 className="w-full rounded-xl bg-teal-900 text-white py-2 text-xs font-bold hover:bg-teal-800 transition cursor-pointer active:scale-95"
               >
-                {copiedKey === "aeo_fact" ? "✓ Copied Fact Snippet" : "📋 Copy AEO Fact Snippet"}
+                {copiedKey === "aeo_fact" ? "✓ Copied Fact Snippet" : "📋 Copy GBP Post & AEO Snippet"}
               </button>
             </div>
           </div>

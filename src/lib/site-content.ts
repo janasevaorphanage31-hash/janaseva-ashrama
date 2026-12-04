@@ -1,7 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { contentEntries } from "@/db/schema";
-import { SITE, CINEMATIC, EMOTIONAL_QUOTES } from "./site";
+import { SITE, CINEMATIC, EMOTIONAL_QUOTES, getSafeMapsEmbedUrl } from "./site";
 import { SUPPORTER_CATEGORIES, type SupporterCategory } from "./supporter-form";
 
 export type TodayMealStatusItem = {
@@ -286,7 +286,7 @@ export const DEFAULT_CELEBRATION_PACKAGES: CelebrationPackageItem[] = [
     description: "A royal 1-time feast for all 25 boys featuring aromatic Bengaluru dum chicken biryani, hot crispy chicken kababs, boiled farm eggs, raita, and sweet dessert in your honor.",
     servings: "Grand feast for all 25 resident boys (1 Time Meal)",
     icon: "🍗",
-    image: "/media/non-veg-biryani-feast.jpg",
+    image: "/media/non-veg-biryani-feast.jpg?v=2",
     features: [
       "Aromatic Bengaluru Dum Chicken Biryani Rice",
       "Crispy hot Chicken Kababs with lemon & onions",
@@ -651,10 +651,13 @@ let cachedSiteContent: { data: SiteContentMap; expiresAt: number } | null = null
 const LEGACY_MEDIA_UPGRADES: Record<string, string> = {
   ["/media/" + "video-chant-prayer.mp4"]: "/media/ashrama_video.mp4",
   ["/media/" + "video-chess-boys.mp4"]: "/media/chapter4_play.mp4",
-  ["/media/" + "poster-desktop.jpg"]: "/media/poster-desktop.webp",
-  ["/media/" + "poster-mobile.jpg"]: "/media/poster-mobile.webp",
-  ["/media/" + "poster.jpg"]: "/media/poster-desktop.webp",
-  ["/media/" + "janaseva-ashrama-original.jpg"]: "/media/poster-desktop.webp",
+  ["/media/" + "poster-desktop.jpg"]: "/media/poster-desktop.webp?v=2",
+  ["/media/" + "poster-mobile.jpg"]: "/media/poster-mobile.webp?v=2",
+  ["/media/" + "poster-desktop.webp"]: "/media/poster-desktop.webp?v=2",
+  ["/media/" + "poster-mobile.webp"]: "/media/poster-mobile.webp?v=2",
+  ["/media/" + "non-veg-biryani-feast.jpg"]: "/media/non-veg-biryani-feast.jpg?v=2",
+  ["/media/" + "poster.jpg"]: "/media/poster-desktop.webp?v=2",
+  ["/media/" + "janaseva-ashrama-original.jpg"]: "/media/poster-desktop.webp?v=2",
   ["/media/" + "learning.jpg"]: "/media/real-matron-mentorship.jpg",
   ["/media/" + "education.jpg"]: "/media/real-study-mentorship.jpg",
   ["/media/" + "food.jpg"]: "/media/real-milk-banana-boy.jpg",
@@ -819,7 +822,8 @@ export async function getSiteContentMap(): Promise<SiteContentMap> {
       ...DEFAULT_SITE_CONTENT,
       ...parsed,
       heroVideoUrl,
-      heroPosterUrl: upgradeMediaUrl(parsed.heroPosterUrl, "/media/poster-desktop.webp"),
+      googleMapsEmbedUrl: getSafeMapsEmbedUrl(parsed.googleMapsEmbedUrl),
+      heroPosterUrl: upgradeMediaUrl(parsed.heroPosterUrl, "/media/poster-desktop.webp?v=2"),
       heroFallbackImageUrl: upgradeMediaUrl(parsed.heroFallbackImageUrl, DEFAULT_SITE_CONTENT.heroFallbackImageUrl),
       volunteerVideoUrl: upgradeMediaUrl(parsed.volunteerVideoUrl, DEFAULT_SITE_CONTENT.volunteerVideoUrl),
       volunteerPhotoUrl: upgradeMediaUrl(parsed.volunteerPhotoUrl, DEFAULT_SITE_CONTENT.volunteerPhotoUrl),

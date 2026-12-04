@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Section } from "@/components/ui";
+import { AshramaMapEmbed } from "@/components/AshramaMapEmbed";
 import { SITE } from "@/lib/site";
 import { AioAnswerCapsule } from "./AioAnswerCapsule";
 import { SevaComparisonTable } from "./SevaComparisonTable";
@@ -68,6 +69,14 @@ export function CampusAboutSection() {
                   Operational Home Address
                 </dt>
                 <dd className="font-medium text-teal-950 mt-0.5">{SITE.address}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-teal-900/60">
+                  Google Maps Plus Code &amp; Coordinates
+                </dt>
+                <dd className="font-mono text-xs font-bold text-teal-900 mt-0.5">
+                  {SITE.mapsPlusCode} ({SITE.geo.latitude}, {SITE.geo.longitude}) · {SITE.mapsRating.ratingValue} ★ ({SITE.mapsRating.reviewCount} reviews)
+                </dd>
               </div>
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-teal-900/60">
@@ -142,6 +151,8 @@ export function CampusAboutSection() {
             </ol>
           </div>
         </div>
+
+        <AshramaMapEmbed id="campus-map" variant="full" />
 
         {/* Real Active Campus Photographs */}
         <div className="grid gap-4 sm:grid-cols-3">

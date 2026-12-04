@@ -102,7 +102,7 @@ export default function NotFound() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 mt-2 font-bold text-xs text-emerald-800 hover:text-emerald-900 underline underline-offset-4"
           >
-            <span>💬 WhatsApp Caregiver Team (+91 94480 50358)</span>
+            <span>💬 WhatsApp Caregiver Team (+91 {SITE.phone})</span>
           </a>
         </div>
       </div>

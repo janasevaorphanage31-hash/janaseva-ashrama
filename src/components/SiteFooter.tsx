@@ -137,6 +137,11 @@ export function SiteFooter() {
               <p className="text-[11px] text-gold/80 pl-6">
                 Visiting: 10:00 AM – 6:00 PM (Prior notice requested)
               </p>
+              <p className="text-[11px] pl-6">
+                <Link href="/contact#map" className="text-emerald-300 underline underline-offset-2 hover:text-gold transition">
+                  Interactive Map &amp; Directions ({SITE.mapsPlusCodeShort} · {SITE.mapsRating.ratingValue} ★) →
+                </Link>
+              </p>
             </div>
           </div>
 

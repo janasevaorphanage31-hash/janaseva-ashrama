@@ -222,12 +222,28 @@ export const SITE = {
   country: "India",
   pincode: "560061",
   geo: {
-    latitude: 12.8982219,
-    longitude: 77.5364587,
+    latitude: 12.8982167,
+    longitude: 77.5390337,
   },
   visitingHours: "Monday to Sunday: 10:00 AM to 6:00 PM (IST) with prior telephone appointment",
+  mapsPlusCode: "VGXQ+7JM Bengaluru, Karnataka",
+  mapsPlusCodeShort: "VGXQ+7JM",
+  mapsCid: "15646967695607809815",
   mapsUrl: "https://maps.app.goo.gl/FMaM6eLKk3nNJmth8",
-  mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.1477109811526!2d77.53645877367013!3d12.898221916485635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3fed70d97ccd%3A0xd9253237ccb74717!2sjana%20seva%20ashrama!5e0!3m2!1sen!2sin!4v1791617144025!5m2!1sen!2sin",
+  mapsPlaceUrl:
+    "https://www.google.com/maps/place/Janaseva+Ashrama/@12.8982167,77.5390337,17z/data=!4m6!3m5!1s0x3bae3fed70d97ccd:0xd9253237ccb74717!8m2!3d12.8982167!4d77.5390337!16s%2Fg%2F11g8_bvbjm",
+  mapsCidUrl: "https://maps.google.com/?cid=15646967695607809815",
+  mapsDirectionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=Janaseva+Ashrama%2CVGXQ%2B7JM%2CThurahalli+Rd%2CSubramanyapura%2CBengaluru%2CKarnataka+560061&travelmode=driving",
+  mapsReviewsUrl:
+    "https://www.google.com/maps/place/Janaseva+Ashrama/@12.8982167,77.5390337,17z/data=!4m8!3m7!1s0x3bae3fed70d97ccd:0xd9253237ccb74717!8m2!3d12.8982167!4d77.5390337!9m1!1b1!16s%2Fg%2F11g8_bvbjm",
+  appleMapsUrl: "https://maps.apple.com/?ll=12.8982167,77.5390337&q=Janaseva+Ashrama",
+  mapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3889.1477920662905!2d77.5390337!3d12.8982167!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3fed70d97ccd%3A0xd9253237ccb74717!2sJanaseva%20Ashrama!5e0!3m2!1sen!2sin!4v1796329459599!5m2!1sen!2sin",
+  mapsRating: {
+    ratingValue: "4.8",
+    reviewCount: "53",
+  },
   taxExemption: "Provisional 80G Approval (Form 10AC, URN: AABTJ7431MF20231) · 12AA Certified · CSR Eligible (CSR00078800)",
   registeredTrust: "Child Care Institution (JJ Act KA18CH0242) · Registered Charitable Society (Karnataka) under Section 12AA/80G",
   bankDetails: BANK_DETAILS,
@@ -272,8 +288,8 @@ export const EMOTIONAL_QUOTES = [
 export const CINEMATIC = {
   videoDesktop: "/media/ashrama_video.mp4",
   videoMobile: "/media/ashrama_video.mp4",
-  posterDesktop: "/media/poster-desktop.webp",
-  posterMobile: "/media/poster-mobile.webp",
+  posterDesktop: "/media/poster-desktop.webp?v=2",
+  posterMobile: "/media/poster-mobile.webp?v=2",
 };
 
 export const CHAPTERS = [
@@ -350,4 +366,35 @@ export const CAMPAIGN_TYPES = [
   "Community",
   "Sports Team",
 ] as const;
+
+const DESTINATION_QUERY = "Janaseva Ashrama, VGXQ+7JM, Thurahalli Rd, Subramanyapura, Bengaluru, Karnataka 560061";
+
+/** Builds a Google Maps turn-by-turn directions URL, optionally seeded from a local Bengaluru neighborhood. */
+export function buildMapsDirectionsUrl(origin?: string): string {
+  const params = new URLSearchParams({
+    api: "1",
+    destination: DESTINATION_QUERY,
+    travelmode: "driving",
+  });
+  const cleanOrigin = origin?.trim();
+  if (cleanOrigin) {
+    params.set("origin", cleanOrigin);
+  }
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
+/** Validates CMS map embed URLs and upgrades legacy lowercase/offset embed strings to the live verified Place pin. */
+export function getSafeMapsEmbedUrl(candidate?: string | null): string {
+  const raw = typeof candidate === "string" ? candidate.trim() : "";
+  if (!raw) return SITE.mapsEmbedUrl;
+  const isGoogleMapsEmbed =
+    raw.startsWith("https://www.google.com/maps/embed") ||
+    raw.startsWith("https://maps.google.com/maps");
+  if (!isGoogleMapsEmbed) return SITE.mapsEmbedUrl;
+  if (raw.includes("2sjana%20seva%20ashrama") || raw.includes("77.53645877367013")) {
+    return SITE.mapsEmbedUrl;
+  }
+  return raw;
+}
+
 

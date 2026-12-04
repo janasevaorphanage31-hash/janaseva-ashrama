@@ -178,8 +178,8 @@ export const NONPROFIT_MARKETING_PLAYBOOK = {
   geoAndAeo: {
     title: "Local GEO (Bengaluru) & AEO (AI Engine Optimization)",
     geoTactics: [
-      "Consistent NAP: Janaseva Ashrama, Sri Manjunatha Seva Samithi, Survey No. 42/1, Turahalli, Bengaluru 560061",
-      "Landmark targeting: Turahalli Forest Reserve, Kanakapura Road, Uttarahalli Hobli, Banashankari 6th Stage",
+      "Consistent NAP: Janaseva Ashrama (Jana Seva Samruddi Education & Rural Development Society R), #27 Gundu Thopu Turahalli, Subramanyapura, Bengaluru 560061 (+91 99803 59595)",
+      "Landmark targeting: Near Govt School, Jayanagar Housing Society Layout, Turahalli Rd, Subramanyapura, South Bengaluru (Plus Code: VGXQ+7JM)",
       "Localized Kannada & English bilingual donor keywords for South Bengaluru communities",
     ],
     aeoTactics: [
@@ -373,13 +373,13 @@ export function generateCampaignBlueprint(
         utmSource: "meta",
         utmMedium: "paid_social",
         utmCampaign: "birthday_celebration_blr",
-        destinationUrl: "https://www.janasevaorphanage.org/celebrate-birthday?utm_source=meta&utm_medium=paid_social&utm_campaign=birthday_celebration_blr",
+        destinationUrl: "https://www.janasevaashrama.org/celebrate-birthday?utm_source=meta&utm_medium=paid_social&utm_campaign=birthday_celebration_blr",
       },
       geoAndAeoDirectives: {
         localCitations: [
-          "Janaseva Ashrama, Survey No. 42/1, Turahalli, Bengaluru 560061",
-          "Near Turahalli Forest Reserve, Off Kanakapura Road",
-          "Google Maps Plus Code: 7J4V+3R Bengaluru, Karnataka",
+          "Janaseva Ashrama, #27, Gundu Thopu Turahalli, Near Govt School, Subramanyapura, Bengaluru 560061",
+          "Near Govt School, Jayanagar Housing Society Layout, Turahalli Rd, South Bengaluru",
+          "Google Maps Plus Code: VGXQ+7JM Bengaluru, Karnataka",
         ],
         geoSearchKeywords: [
           "birthday donation orphanage south bangalore",

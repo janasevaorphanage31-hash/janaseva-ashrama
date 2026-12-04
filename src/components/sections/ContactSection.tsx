@@ -1,4 +1,5 @@
 import { Container, Head, Section } from "../ui";
+import { AshramaMapEmbed } from "../AshramaMapEmbed";
 import { SITE } from "@/lib/site";
 import type { SiteContentMap } from "@/lib/site-content";
 
@@ -147,6 +148,11 @@ export function ContactSection({ content }: { content?: Partial<SiteContentMap> 
                   <strong>Visiting Hours:</strong> {hours}
                 </p>
                 <p>
+                  <strong>Google Maps Plus Code:</strong>{" "}
+                  <span className="font-mono font-bold text-gold">{SITE.mapsPlusCodeShort}</span>{" "}
+                  <span className="text-white/60">({SITE.mapsRating.ratingValue} ★ · {SITE.mapsRating.reviewCount} reviews)</span>
+                </p>
+                <p>
                   <strong>Landmarks:</strong> Near Govt School, Jayanagar Housing Society Layout, Turahalli, Subramanyapura, South Bengaluru.
                 </p>
               </div>
@@ -195,6 +201,18 @@ export function ContactSection({ content }: { content?: Partial<SiteContentMap> 
               </div>
             </div>
           </div>
+        </div>
+
+        {/* ── INTERACTIVE GOOGLE MAPS EMBED, DIRECTIONS & 4.8★ REVIEWS BRIDGE ── */}
+        <div className="mt-6">
+          <AshramaMapEmbed
+            id="map"
+            embedUrl={content?.googleMapsEmbedUrl}
+            mapsUrl={mapsUrl}
+            address={address}
+            hours={hours}
+            variant="full"
+          />
         </div>
       </Container>
     </Section>

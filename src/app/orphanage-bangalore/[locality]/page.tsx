@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
+import { AshramaMapEmbed } from "@/components/AshramaMapEmbed";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BANGALORE_LOCALITIES } from "@/lib/locations-data";
 import { SITE } from "@/lib/site";
@@ -144,7 +145,18 @@ export default async function LocalityPage({ params }: PageProps) {
             closes: "18:00",
           },
         ],
-        hasMap: SITE.mapsUrl,
+        hasMap: {
+          "@type": "Map",
+          url: SITE.mapsPlaceUrl,
+        },
+        sameAs: [SITE.mapsUrl, SITE.mapsCidUrl],
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: SITE.mapsRating.ratingValue,
+          reviewCount: SITE.mapsRating.reviewCount,
+          bestRating: "5",
+          worstRating: "1",
+        },
         areaServed: [
           {
             "@type": "AdministrativeArea",
@@ -285,6 +297,15 @@ export default async function LocalityPage({ params }: PageProps) {
                   </p>
                 </div>
               </div>
+
+              <AshramaMapEmbed
+                id="locality-map"
+                variant="compact"
+                originLabel={loc.name}
+                distanceLabel={loc.distanceKm}
+                travelTimeLabel={loc.travelTimeMin}
+                className="mt-5"
+              />
             </div>
 
             {/* Nearby Landmarks */}
@@ -319,7 +340,7 @@ export default async function LocalityPage({ params }: PageProps) {
                 <div>
                   <span className="text-xs font-bold text-emerald-800 uppercase block mb-1">Individual Meal</span>
                   <h4 className="font-bold text-stone-900 text-lg mb-1">₹100</h4>
-                  <p className="text-xs text-stone-600">Sponsor one child's warm nutritious lunch or dinner.</p>
+                  <p className="text-xs text-stone-600">Sponsor one child&apos;s warm nutritious lunch or dinner.</p>
                 </div>
                 <Link
                   href="/donate?amount=100"

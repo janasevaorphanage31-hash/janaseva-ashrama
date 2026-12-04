@@ -48,7 +48,7 @@ export default function CampusPage() {
         name: "About Janaseva Ashrama & Active Campus (Turahalli, Bengaluru)",
         description:
           "About Janaseva Ashrama's active Turahalli residential home caring for 25 boys in South Bengaluru, visiting hours, daily care schedule, statutory credentials, and future campus expansion roadmap.",
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-04",
         inLanguage: "en-IN",
         speakable: {
           "@type": "SpeakableSpecification",
@@ -57,7 +57,23 @@ export default function CampusPage() {
         mainEntity: {
           "@type": "Place",
           name: `${SITE.name} Campus (Turahalli, Bengaluru)`,
-          hasMap: SITE.mapsUrl,
+          hasMap: {
+            "@type": "Map",
+            url: SITE.mapsPlaceUrl,
+          },
+          sameAs: [SITE.mapsUrl, SITE.mapsCidUrl],
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: SITE.geo.latitude,
+            longitude: SITE.geo.longitude,
+          },
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: SITE.mapsRating.ratingValue,
+            reviewCount: SITE.mapsRating.reviewCount,
+            bestRating: "5",
+            worstRating: "1",
+          },
           address: {
             "@type": "PostalAddress",
             streetAddress: "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura",

@@ -368,7 +368,7 @@ export const DEFAULT_ITEMS: ImpactItem[] = [
     todayNeed: true,
     featured: true,
     unitLabel: "non-veg feast",
-    imageUrl: "/media/non-veg-biryani-feast.jpg",
+    imageUrl: "/media/non-veg-biryani-feast.jpg?v=2",
     accountingMeaning: "Covers fresh chicken, basmati rice, eggs, spices, frying oil, salad, and festive sweet vouchers.",
     operationalMeaning: "Provides protein-rich festive chicken biryani feast for all 25 resident boys.",
     financeApproval: "approved",

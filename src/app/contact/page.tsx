@@ -57,7 +57,24 @@ export default async function ContactPage() {
           url: SITE.url,
           telephone: SITE.phoneIntl,
           email: SITE.email,
-          hasMap: SITE.mapsUrl,
+          hasMap: {
+            "@type": "Map",
+            url: SITE.mapsPlaceUrl,
+          },
+          sameAs: [
+            SITE.mapsUrl,
+            SITE.mapsCidUrl,
+            SITE.instagramUrl,
+            SITE.facebookUrl,
+            SITE.youtubeUrl,
+          ],
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: SITE.mapsRating.ratingValue,
+            reviewCount: SITE.mapsRating.reviewCount,
+            bestRating: "5",
+            worstRating: "1",
+          },
           address: {
             "@type": "PostalAddress",
             streetAddress: "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura",

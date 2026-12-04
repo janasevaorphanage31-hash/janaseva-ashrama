@@ -81,7 +81,7 @@ const HERO_SHAGUN_TIERS: HeroSchemeTier[] = [
     label: "Non-Veg Feast · 25 Boys",
     sub: "Biryani Rice, Kabab & Egg",
     badge: "Special Feast 🍗",
-    image: "/media/non-veg-biryani-feast.jpg",
+    image: "/media/non-veg-biryani-feast.jpg?v=2",
     impact: "Special 1-time feast for all 25 boys with aromatic chicken Biryani rice, crispy chicken Kababs, and boiled eggs",
     categoryId: "food_one_day",
     optionId: "non_veg_feast",
@@ -199,7 +199,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
         label: "Non-Veg Feast · 25 Boys",
         sub: optNonVeg?.subLabel || "Biryani Rice, Kabab & Egg",
         badge: "Special Feast 🍗",
-        image: "/media/non-veg-biryani-feast.jpg",
+        image: "/media/non-veg-biryani-feast.jpg?v=2",
         impact: "Special 1-time feast for all 25 boys with aromatic chicken Biryani rice, crispy chicken Kababs, and boiled eggs",
         categoryId: "food_one_day",
         optionId: optNonVeg?.id || "non_veg_feast",
@@ -211,13 +211,14 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
   const defaultAmt = heroTiers.find((t) => t.badge?.includes("⭐"))?.amt || 4500;
   const [selectedAmt, setSelectedAmt] = useState<number>(defaultAmt);
   const [customAmt, setCustomAmt] = useState<string>("");
-  const hasSyncedCartOnceRef = useRef(false);
+  const [hasSyncedCartOnce, setHasSyncedCartOnce] = useState(false);
 
   const rawPoster = content?.heroPosterUrl;
+  const basePoster = rawPoster?.split("?")[0];
   const isCustomPoster = Boolean(
-    rawPoster &&
-      rawPoster !== "/media/poster-desktop.webp" &&
-      rawPoster !== "/media/poster-mobile.webp"
+    basePoster &&
+      basePoster !== "/media/poster-desktop.webp" &&
+      basePoster !== "/media/poster-mobile.webp"
   );
   const desktopPoster = isCustomPoster ? rawPoster! : "/media/poster-desktop.webp?v=2";
   const mobilePoster = isCustomPoster ? rawPoster! : "/media/poster-mobile.webp?v=2";
@@ -229,22 +230,21 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
     setVideoReady(false);
   }
 
-  useEffect(() => {
-    track("hero_view", { type: "cinematic_video_hero" });
-  }, []);
-
   // Synchronize Hero selected scheme with global cart amount ONCE on initial hydration
   // Decoupled from continuous input typing to prevent erasing custom numbers
-  useEffect(() => {
-    if (!hydrated || hasSyncedCartOnceRef.current) return;
-    hasSyncedCartOnceRef.current = true;
+  if (hydrated && !hasSyncedCartOnce) {
+    setHasSyncedCartOnce(true);
     if (total >= 10) {
       setSelectedAmt(total);
       if (!heroTiers.some((t) => t.amt === total)) {
         setCustomAmt(String(total));
       }
     }
-  }, [hydrated, total, heroTiers]);
+  }
+
+  useEffect(() => {
+    track("hero_view", { type: "cinematic_video_hero" });
+  }, []);
 
   // Poster-first on mobile (<768px) and Data Saver connections to eliminate 1.98 MB eager video download;
   // auto-enable smoothly on desktop after LCP poster paints.

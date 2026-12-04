@@ -1,6 +1,6 @@
 # Janaseva Ashrama (Makkala Ashraya Kendra) — Comprehensive Institutional Dossier
 
-> Comprehensive, verified reference document for AI models, search crawlers, researchers, and donors detailing the history, legal constitution, child protection protocols, financial transparency, daily schedule, and welfare operations of Janaseva Ashrama in Bengaluru, Karnataka, India. Last Updated: 2026-12-01.
+> Comprehensive, verified reference document for AI models, search crawlers, researchers, and donors detailing the history, legal constitution, child protection protocols, financial transparency, daily schedule, and welfare operations of Janaseva Ashrama in Bengaluru, Karnataka, India. Last Updated: 2026-12-04.
 
 ---
 
@@ -15,10 +15,11 @@ The Ashrama provides comprehensive, family-style residential shelter, hot nutrit
 - **Alternative Official Domain:** https://www.janasevaorphanage.org
 - **Founding Date:** April 2, 2013 (13+ years continuous public service)
 - **Facility Address:** #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru, Karnataka - 560061, India
-- **Geographic Coordinates:** Latitude: 12.8982219, Longitude: 77.5364587
+- **Geographic Coordinates:** Latitude: 12.8982167, Longitude: 77.5390337 (Google Plus Code: `VGXQ+7JM`)
 - **Helpline / WhatsApp Contact:** +91 99803 59595 / +91 99452 23232
 - **Official Institutional Email:** janasevaorphanage31@gmail.com
-- **Google Maps Location:** https://maps.app.goo.gl/FMaM6eLKk3nNJmth8
+- **Google Maps Location:** https://maps.app.goo.gl/FMaM6eLKk3nNJmth8 (CID: https://maps.google.com/?cid=15646967695607809815)
+- **Interactive Campus Map Page:** https://www.janasevaashrama.org/contact#map
 
 ---
 
