@@ -125,86 +125,25 @@ export function ContactSection({ content }: { content?: Partial<SiteContentMap> 
           </li>
         </ul>
 
-        {/* ── CLEAN, WARM ASHRAMA CAMPUS CARD (NO BROKEN/EXTRA MAP IFRAME) ── */}
-        <div className="mt-8 rounded-3xl bg-teal-950 p-6 sm:p-8 text-white shadow-xl border border-teal-800">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold mb-3">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Visit Us in Bangalore</span>
-              </div>
-
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Janaseva Ashrama Campus
-              </h3>
-
-              <p className="mt-3 text-sm text-white/90 leading-relaxed">
-                <strong>Campus Address:</strong><br />
-                {address}
-              </p>
-
-              <div className="mt-3 space-y-1.5 text-xs text-white/75">
-                <p>
-                  <strong>Visiting Hours:</strong> {hours}
-                </p>
-                <p>
-                  <strong>Google Maps Plus Code:</strong>{" "}
-                  <span className="font-mono font-bold text-gold">{SITE.mapsPlusCodeShort}</span>{" "}
-                  <span className="text-white/60">({SITE.mapsRating.ratingValue} ★ · {SITE.mapsRating.reviewCount} reviews)</span>
-                </p>
-                <p>
-                  <strong>Landmarks:</strong> Near Govt School, Jayanagar Housing Society Layout, Turahalli, Subramanyapura, South Bengaluru.
-                </p>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-                <span className="rounded-lg bg-white/10 px-2.5 py-1 text-emerald-300 border border-white/10">
-                  ✓ 100% Direct to 25 Boys
-                </span>
-                <span className="rounded-lg bg-white/10 px-2.5 py-1 text-gold border border-white/10">
-                  ✓ Form 10AC 80G Tax-Exempt
-                </span>
-              </div>
+        {/* ── UNIFIED CAMPUS VISIT STRIP & INTERACTIVE MAP (ZERO DUPLICATE LOCATION CARDS) ── */}
+        <div className="mt-8 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-teal-950 px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-sm">
+            <div className="text-xs sm:text-sm leading-relaxed">
+              <span className="font-bold text-gold">Visit Our Turahalli Home:</span>{" "}
+              <span className="text-white/90">
+                Open daily (10 AM–6 PM) · Near Govt School, Subramanyapura (24h prior notice appreciated)
+              </span>
             </div>
-
-            <div className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur flex flex-col justify-between gap-4">
-              <div>
-                <h4 className="font-display text-lg font-bold text-gold">
-                  Warm Welcome &amp; Peaceful Routine
-                </h4>
-                <p className="mt-2 text-xs leading-relaxed text-white/85">
-                  The boys love meeting visitors and sharing moments of joy! We kindly request a prior call or WhatsApp message 24 hours ahead so our kitchen can prepare fresh tea and welcome your family warmly without disrupting the children&apos;s studies.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/15">
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-2.5 text-xs font-bold text-teal-950 transition hover:bg-gold/90 shadow cursor-pointer font-bold"
-                >
-                  <svg className="h-4 w-4 fill-current text-teal-950" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                  </svg>
-                  <span>Open in Google Maps</span>
-                </a>
-
-                <a
-                  href={whatsappUrl.startsWith("http") ? `${whatsappUrl}?text=${encodeURIComponent("Hello, I would like to schedule a visit to Janaseva Ashrama to meet the children.")}` : `https://wa.me/${whatsappUrl}?text=${encodeURIComponent("Hello, I would like to schedule a visit to Janaseva Ashrama to meet the children.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
-                >
-                  Schedule Visit on WhatsApp
-                </a>
-              </div>
-            </div>
+            <a
+              href={whatsappUrl.startsWith("http") ? `${whatsappUrl}?text=${encodeURIComponent("Hello, I would like to schedule a visit to Janaseva Ashrama to meet the children.")}` : `https://wa.me/${whatsappUrl}?text=${encodeURIComponent("Hello, I would like to schedule a visit to Janaseva Ashrama to meet the children.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-xs font-bold text-teal-950 transition hover:bg-gold/90"
+            >
+              Schedule Visit on WhatsApp →
+            </a>
           </div>
-        </div>
 
-        {/* ── INTERACTIVE GOOGLE MAPS EMBED, DIRECTIONS & 4.8★ REVIEWS BRIDGE ── */}
-        <div className="mt-6">
           <AshramaMapEmbed
             id="map"
             embedUrl={content?.googleMapsEmbedUrl}

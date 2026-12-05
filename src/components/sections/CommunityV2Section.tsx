@@ -255,12 +255,6 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
             >
               <span>💬 WhatsApp Volunteer Lead (+91 94481 05663)</span>
             </a>
-            <a
-              href="#contact"
-              className="focus-ring tap-scale inline-flex items-center gap-2 rounded-2xl border border-teal-900/20 bg-white px-4 py-2.5 text-xs font-bold text-teal-950 hover:bg-cream transition cursor-pointer"
-            >
-              <span>📍 Directions to Turahalli Ashrama</span>
-            </a>
           </div>
         </div>
 

@@ -61,7 +61,7 @@ import type {
   getApprovedMedia,
 } from "@/lib/content";
 
-export type HomeMode = "tiers" | "celebrate" | "annadana" | "life" | "community" | "trust" | "all";
+export type HomeMode = "tiers" | "celebrate" | "annadana" | "life" | "community" | "trust" | "map" | "all";
 
 interface ModeItem {
   id: HomeMode;
@@ -122,12 +122,12 @@ const MODES: ModeItem[] = [
     description: "Form 10AC, CSR-1, Axis Bank wire & FAQs",
   },
   {
-    id: "all",
-    label: "All Stories",
-    icon: "🌟",
-    badge: "Overview",
-    targetId: "hub-top",
-    description: "Complete continuous journey of Janaseva Ashrama",
+    id: "map",
+    label: "Visit & Map",
+    icon: "📍",
+    badge: "Map",
+    targetId: "section-map",
+    description: "Interactive Turahalli campus map, GPS directions, Plus Code VGXQ+7JM & 4.8★ reviews",
   },
 ];
 
@@ -138,6 +138,7 @@ const MODE_TARGET_MAP: Record<HomeMode, string> = {
   life: "section-life",
   community: "section-community",
   trust: "section-trust",
+  map: "section-map",
   all: "hub-top",
 };
 
@@ -180,7 +181,13 @@ const HASH_MODE_MAP: Record<string, HomeMode> = {
   "80g": "trust",
   bank: "trust",
   faq: "trust",
-  contact: "trust",
+  "section-map": "map",
+  map: "map",
+  "campus-map": "map",
+  contact: "map",
+  visit: "map",
+  directions: "map",
+  location: "map",
   "hub-top": "all",
   top: "all",
   all: "all",
@@ -351,6 +358,7 @@ export function HomeSectionsHub({
 
           // Ordered list of sections from bottom to top for viewport collision detection
           const sections: { mode: HomeMode; id: string; fallbackId: string }[] = [
+            { mode: "map", id: "section-map", fallbackId: "map" },
             { mode: "trust", id: "section-trust", fallbackId: "transparency" },
             { mode: "community", id: "section-community", fallbackId: "volunteer" },
             { mode: "life", id: "section-life", fallbackId: "boys-gallery" },
@@ -362,7 +370,7 @@ export function HomeSectionsHub({
           let detected: HomeMode = "tiers";
 
           if (isBottom) {
-            detected = "trust";
+            detected = "map";
           } else {
             // Trigger activation line: below the sticky headers (top bar + hub nav ~120px)
             const triggerY = 170;
@@ -531,7 +539,6 @@ export function HomeSectionsHub({
           <div id="80g" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="tax" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="bank" className="scroll-mt-24 sm:scroll-mt-28" />
-          <div id="contact" className="scroll-mt-24 sm:scroll-mt-28" />
           <TransparencySection docs={docs} />
           <TrustSection content={siteContent} />
           <VerifiedImpactSection metrics={metrics} totals={totals} />
@@ -540,6 +547,10 @@ export function HomeSectionsHub({
               <DonationFAQ faqs={siteContent?.faqs} />
             </Container>
           </section>
+        </section>
+
+        {/* ── CHAPTER 7: VISIT CAMPUS, CONTACT & INTERACTIVE MAP ── */}
+        <section id="section-map" className="scroll-mt-24 sm:scroll-mt-28">
           <ContactSection content={siteContent} />
         </section>
 
@@ -591,6 +602,13 @@ export function HomeSectionsHub({
                 className="focus-ring tap-scale inline-flex items-center gap-1.5 rounded-xl bg-white border border-teal-900/15 px-3.5 py-2 text-xs font-bold text-teal-950 hover:bg-cream transition shadow-2xs cursor-pointer"
               >
                 <span>🛡️ 80G Trust</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMode("map")}
+                className="focus-ring tap-scale inline-flex items-center gap-1.5 rounded-xl bg-white border border-teal-900/15 px-3.5 py-2 text-xs font-bold text-teal-950 hover:bg-cream transition shadow-2xs cursor-pointer"
+              >
+                <span>📍 Visit &amp; Map</span>
               </button>
               <button
                 type="button"

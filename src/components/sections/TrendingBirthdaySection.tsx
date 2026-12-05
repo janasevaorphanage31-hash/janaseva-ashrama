@@ -698,7 +698,7 @@ export function TrendingBirthdaySection({
             <div className="lg:col-span-7 space-y-3">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-0.5 text-xs font-bold text-gold border border-gold/30">
                 <MapPinIcon className="h-3.5 w-3.5" />
-                <span>Visit Turahalli Bangalore Campus in Person</span>
+                <span>In-Person Birthday Cake &amp; Feast Slots</span>
               </div>
 
               <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">

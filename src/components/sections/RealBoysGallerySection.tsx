@@ -301,29 +301,6 @@ export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } 
             </button>
           </div>
         )}
-
-        {/* Bottom Banner */}
-        <div className="mt-12 rounded-3xl bg-teal-900 p-6 md:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <span className="inline-block rounded-md bg-gold/20 px-3 py-1 text-xs font-bold uppercase tracking-widest text-gold mb-2">
-              Open Campus Door Policy
-            </span>
-            <h3 className="font-display text-xl md:text-2xl font-bold">
-              Visit Janaseva Ashrama &amp; Meet the 25 Boys in Person
-            </h3>
-            <p className="mt-1 text-xs md:text-sm text-white/80 max-w-2xl leading-relaxed">
-              We warmly invite donors, families, and volunteers to visit our facility at Thurahalli, Bangalore. Join our boys during morning Annadana, sit with them for lunch, or volunteer with weekend mathematics and art.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/contact#map"
-              className="focus-ring rounded-xl bg-gold px-5 py-3 text-xs font-bold text-teal-950 transition hover:bg-gold/90 shadow-sm"
-            >
-              Get Campus Directions &rarr;
-            </Link>
-          </div>
-        </div>
       </Container>
 
       {/* ==================== LIGHTBOX MODAL ==================== */}

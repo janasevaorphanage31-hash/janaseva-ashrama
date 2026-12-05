@@ -202,44 +202,23 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* ── BENGALURU LOCALITY DIRECTORY & COMMUNITY SEVA HUBS ── */}
-      <div className="mx-auto mt-10 pt-8 border-t border-teal-900/60 max-w-7xl">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-          <div>
+      {/* ── COMPACT BENGALURU AREAS DIRECTORY LINKS ── */}
+      <div className="mx-auto mt-8 pt-4 border-t border-teal-900/50 max-w-7xl flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-white/60">
+        <Link href="/orphanage-bangalore" className="font-semibold text-gold/90 hover:text-gold transition">
+          Bengaluru Areas Served:
+        </Link>
+        {BANGALORE_LOCALITIES.map((loc, idx) => (
+          <span key={loc.slug} className="inline-flex items-center gap-2">
             <Link
-              href="/orphanage-bangalore"
-              className="text-xs font-bold uppercase tracking-wider text-gold hover:text-white transition inline-flex items-center gap-1.5"
-            >
-              <span>📍</span> Orphanage Near You · Bengaluru Locality Hubs
-              <span className="text-[10px] text-teal-300 lowercase tracking-normal font-medium">→ view citywide guide</span>
-            </Link>
-            <p className="text-[11px] text-white/65 mt-0.5">
-              Serving 25 resident boys in Turahalli, Bengaluru. Visit in person or sponsor Annadana meals from your neighbourhood.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <Link
-              href="/orphanage-bangalore"
-              className="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1 text-[11px] font-semibold text-gold transition"
-            >
-              Bangalore Orphanage Directory →
-            </Link>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 text-xs">
-          {BANGALORE_LOCALITIES.map((loc) => (
-            <Link
-              key={loc.slug}
               href={`/orphanage-bangalore/${loc.slug}`}
-              className="rounded-lg bg-white/5 hover:bg-white/10 p-2.5 text-white/80 hover:text-gold transition border border-white/5 flex flex-col justify-center"
+              className="hover:text-gold transition"
               title={`Janaseva Ashrama Orphanage near ${loc.name}, Bangalore`}
             >
-              <span className="font-semibold text-white/95 leading-snug">{loc.name}</span>
-              <span className="text-[10px] text-white/55 truncate mt-0.5">{loc.distanceKm}</span>
+              {loc.name}
             </Link>
-          ))}
-        </div>
+            {idx < BANGALORE_LOCALITIES.length - 1 && <span aria-hidden="true" className="text-white/30">·</span>}
+          </span>
+        ))}
       </div>
 
       <div className="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/60">
