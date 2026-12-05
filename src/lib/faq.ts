@@ -20,7 +20,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     q: "Where is Janaseva Ashrama located in Bangalore, and can I visit?",
     category: "Visiting & Location",
-    a: `Janaseva Ashrama is situated at #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura, Bangalore - 560061, Karnataka. Visiting hours are Monday to Sunday from 10:00 AM to 6:00 PM (IST). To safeguard the boys' daily study routines, privacy, and health, donors and visitors are requested to schedule their visit in advance by calling or messaging us on WhatsApp at +91 ${SITE.phone}.`,
+    a: `Janaseva Ashrama is situated at #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura, Bangalore - 560061, Karnataka (Google Maps Plus Code: ${SITE.mapsPlusCodeShort}, ${SITE.mapsUrl}). Visiting hours are Monday to Sunday from 10:00 AM to 6:00 PM (IST). To safeguard the boys' daily study routines, privacy, and health, donors and visitors are requested to schedule their visit in advance by calling or messaging us on WhatsApp at +91 ${SITE.phone}.`,
   },
   {
     q: "Can I celebrate my birthday, anniversary, or a family milestone at the Ashrama?",

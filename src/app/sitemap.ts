@@ -10,7 +10,7 @@ export const revalidate = 86400; // 24 hours
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE.url; // "https://www.janasevaashrama.org"
-  const stableLastModified = new Date("2026-12-01T18:00:00+05:30");
+  const stableLastModified = new Date("2026-12-05T18:00:00+05:30");
 
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "daily" as const },

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CinematicHero } from "@/components/CinematicHero";
 import { HorizontalMovingReel } from "@/components/HorizontalMovingReel";
 import { HomeSectionsHub } from "@/components/HomeSectionsHub";
@@ -11,6 +12,28 @@ import {
   getApprovedMedia,
 } from "@/lib/content";
 import { getSiteContentMap } from "@/lib/site-content";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Janaseva Ashrama: Verified Orphanage & 80G Charity NGO in Bangalore",
+  },
+  description:
+    "Support 25 orphaned & vulnerable boys (ages 7–18) at Janaseva Ashrama, Turahalli, Bengaluru. Govt JJ Act (KA18CH0242) registered children's home offering Section 80G Form 10AC tax-exempt Annadana meals, birthday celebrations & school kits.",
+  keywords: [
+    "best ngo in bangalore",
+    "verified orphanage in bangalore",
+    "janaseva ashrama bangalore",
+    "donate to orphanage bangalore",
+    "annadana meal sponsorship bangalore",
+    "celebrate birthday in orphanage bangalore",
+    "80g tax exemption ngo karnataka",
+    "csr partner ngo bangalore",
+  ],
+  alternates: {
+    canonical: SITE.url,
+  },
+};
 
 export const revalidate = 300;
 

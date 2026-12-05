@@ -259,6 +259,15 @@ function ThankYouClientInner() {
           >
             {copiedLink ? "✓ Copied to Clipboard!" : "📋 Copy Donation Link"}
           </button>
+
+          <a
+            href={SITE.mapsWriteReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-2xl border border-amber-400/50 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-xs px-5 py-3 transition active:scale-95"
+          >
+            <span>★ Rate Your Seva Experience on Google</span>
+          </a>
         </div>
       </div>
 

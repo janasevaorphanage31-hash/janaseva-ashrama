@@ -40,6 +40,9 @@ export const metadata: Metadata = {
     "uttarahalli ngo",
     "south bangalore orphanage",
     "verified ngo karnataka",
+    "best ngo in bangalore",
+    "child welfare ngo bangalore",
+    "csr 1 registered ngo bangalore",
   ],
   authors: [{ name: SITE.legalName, url: SITE.url }],
   creator: SITE.name,
@@ -167,7 +170,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name: "Bengaluru, Karnataka, India",
         },
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-12-04T20:15:00+05:30",
+        dateModified: "2026-12-05T18:45:00+05:30",
         sameAs: [
           SITE.mapsUrl,
           SITE.mapsCidUrl,

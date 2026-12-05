@@ -170,6 +170,16 @@ export default async function ReceiptPage({ params }: { params: Promise<{ public
             <h2 className="font-display text-lg font-bold text-teal-900">Share your impact</h2>
             <p className="mb-3 text-sm text-teal-950/65">Your name and amount are never included - only an invitation.</p>
             <ShareButtons kind="receipt" url="/" text="I chose to make an impact at Janaseva Ashrama. You can too:" />
+            <div className="mt-4 border-t border-teal-900/10 pt-3">
+              <a
+                href={SITE.mapsWriteReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-100"
+              >
+                <span>★ Leave a Google Maps Review for Janaseva Ashrama</span>
+              </a>
+            </div>
           </div>
         )}
         {verified && <ReceiptActions donationPublicId={publicId} />}
