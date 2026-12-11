@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
 import { useCart } from "./CartProvider";
 import { track } from "@/lib/track";
+import { trackContactAction } from "@/lib/tracking";
 
 export function FloatingSocials() {
   const pathname = usePathname();
@@ -87,6 +88,7 @@ export function FloatingSocials() {
               rel="noopener noreferrer"
               onClick={() => {
                 track("floating_social_click", { channel: "whatsapp" });
+                trackContactAction("whatsapp", "floating_socials");
                 setOpen(false);
               }}
               title="Chat on WhatsApp (+91 9980359595)"
@@ -107,6 +109,7 @@ export function FloatingSocials() {
               href={`tel:${SITE.phoneIntl}`}
               onClick={() => {
                 track("floating_social_click", { channel: "call" });
+                trackContactAction("phone_call", "floating_socials");
                 setOpen(false);
               }}
               title="Call Caretaker: +91 9980359595"

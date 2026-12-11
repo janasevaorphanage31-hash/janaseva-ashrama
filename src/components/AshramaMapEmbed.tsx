@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SITE, buildMapsDirectionsUrl, getSafeMapsEmbedUrl } from "@/lib/site";
 import { track } from "@/lib/track";
+import { trackContactAction } from "@/lib/tracking";
 
 interface AshramaMapEmbedProps {
   id?: string;
@@ -173,7 +174,10 @@ export function AshramaMapEmbed({
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track("maps_interaction", { action: "locality_route", origin: originLabel })}
+            onClick={() => {
+              track("maps_interaction", { action: "locality_route", origin: originLabel });
+              trackContactAction("directions", `locality_${originLabel}`);
+            }}
             className="focus-ring inline-flex items-center gap-1 rounded-lg bg-teal-900 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-teal-800"
           >
             Open Live GPS Route ↗
@@ -259,7 +263,10 @@ export function AshramaMapEmbed({
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track("maps_interaction", { action: "directions", origin: originLabel || "campus" })}
+            onClick={() => {
+              track("maps_interaction", { action: "directions", origin: originLabel || "campus" });
+              trackContactAction("directions", originLabel || "campus");
+            }}
             className="focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-teal-900 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-teal-800"
           >
             <svg className="h-4 w-4 fill-current text-gold shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -272,7 +279,10 @@ export function AshramaMapEmbed({
             href={primaryMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track("maps_interaction", { action: "open_place", origin: originLabel || "campus" })}
+            onClick={() => {
+              track("maps_interaction", { action: "open_place", origin: originLabel || "campus" });
+              trackContactAction("directions", `${originLabel || "campus"}_place`);
+            }}
             className="focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-teal-900/20 bg-cream/60 px-3.5 py-2 text-xs font-bold text-teal-950 transition hover:bg-sand/70"
           >
             <span>Open in Google Maps ↗</span>

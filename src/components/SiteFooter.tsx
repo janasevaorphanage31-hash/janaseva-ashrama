@@ -134,6 +134,9 @@ export function SiteFooter() {
                   <strong>Ashrama:</strong> {SITE.address}
                 </a>
               </p>
+              <p className="text-[11px] text-white/65 pl-6">
+                <strong>Regd. Office (Form 10AC):</strong> {SITE.registeredOffice}
+              </p>
               <p className="text-[11px] text-gold/80 pl-6">
                 Visiting: 10:00 AM – 6:00 PM (Prior notice requested)
               </p>

@@ -4,9 +4,12 @@ import { useEffect, useRef, Suspense } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 
+import { normalizeGoogleTagId, normalizeGtmId } from "@/lib/tracking";
+
 export interface TrackingScriptsProps {
   metaPixelId?: string;
   googleAdsId?: string;
+  googleAnalyticsId?: string;
   googleAdsConversionLabel?: string;
   googleTagManagerId?: string;
 }
@@ -59,19 +62,25 @@ function SpaRouteTracker() {
 export function TrackingScripts({
   metaPixelId: propPixelId,
   googleAdsId: propGoogleAdsId,
-  googleAdsConversionLabel: propConversionLabel,
+  googleAnalyticsId: propGaId,
+  googleAdsConversionLabel: _propConversionLabel,
   googleTagManagerId: propGtmId,
 }: TrackingScriptsProps) {
-  // Resolve configuration from props or public environment variables
+  // Resolve configuration from props or public environment variables (strictly validated)
   const metaPixelId =
     (propPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "2627567804376774").trim();
-  const googleAdsId =
-    (propGoogleAdsId ||
-      process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ||
-      process.env.NEXT_PUBLIC_GTAG_ID ||
-      "").trim();
-  const googleTagManagerId =
-    (propGtmId || process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID || "").trim();
+  const googleAdsId = normalizeGoogleTagId(
+    propGoogleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || process.env.NEXT_PUBLIC_GTAG_ID || "",
+  );
+  const googleAnalyticsId = normalizeGoogleTagId(
+    propGaId || process.env.NEXT_PUBLIC_GA4_ID || "",
+  );
+  const primaryGoogleTagId = googleAdsId || googleAnalyticsId;
+  const secondaryGoogleTagId =
+    googleAdsId && googleAnalyticsId && googleAdsId !== googleAnalyticsId ? googleAnalyticsId : "";
+  const googleTagManagerId = normalizeGtmId(
+    propGtmId || process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID || "",
+  );
 
   return (
     <>
@@ -143,12 +152,12 @@ export function TrackingScripts({
         </>
       )}
 
-      {/* ── 2. Official Google Tag (gtag.js) for Google Ads & Analytics ── */}
-      {googleAdsId && (
+      {/* ── 2. Official Google Tag (gtag.js) for Google Ads (AW-) & GA4 (G-) with Enhanced Conversions ── */}
+      {primaryGoogleTagId && (
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
-              googleAdsId,
+              primaryGoogleTagId,
             )}`}
             strategy="afterInteractive"
           />
@@ -158,10 +167,16 @@ export function TrackingScripts({
               function gtag(){dataLayer.push(arguments);}
               window.gtag = gtag;
               gtag('js', new Date());
-              gtag('config', '${googleAdsId}', {
+              gtag('config', '${primaryGoogleTagId}', {
                 page_path: window.location.pathname,
-                send_page_view: true
+                send_page_view: true,
+                allow_enhanced_conversions: true
               });
+              ${
+                secondaryGoogleTagId
+                  ? `gtag('config', '${secondaryGoogleTagId}', { page_path: window.location.pathname, send_page_view: true });`
+                  : ""
+              }
             `}
           </Script>
         </>

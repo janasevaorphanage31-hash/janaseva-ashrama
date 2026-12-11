@@ -527,7 +527,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <TrackingScripts
           metaPixelId={marketingConfig?.metaPixelId}
-          googleAdsId={marketingConfig?.googleAdsId || marketingConfig?.googleAdsCustomerId}
+          googleAdsId={marketingConfig?.googleAdsId}
+          googleAnalyticsId={process.env.NEXT_PUBLIC_GA4_ID}
           googleAdsConversionLabel={marketingConfig?.googleAdsConversionLabel}
           googleTagManagerId={marketingConfig?.googleTagManagerId}
         />

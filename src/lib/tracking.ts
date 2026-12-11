@@ -35,6 +35,31 @@ export interface DonationTrackingPayload {
   mode?: "live" | "demo" | "recurring";
 }
 
+export function normalizeGoogleTagId(raw?: string | null): string {
+  const cleaned = typeof raw === "string" ? raw.trim().toUpperCase() : "";
+  if (!cleaned) return "";
+  return /^(AW-\d{6,}|G-[A-Z0-9]{6,}|GT-[A-Z0-9]{6,}|DC-\d+)$/.test(cleaned) ? cleaned : "";
+}
+
+export function normalizeGtmId(raw?: string | null): string {
+  const cleaned = typeof raw === "string" ? raw.trim().toUpperCase() : "";
+  if (!cleaned) return "";
+  return /^GTM-[A-Z0-9]{4,}$/.test(cleaned) ? cleaned : "";
+}
+
+export function formatIndianE164Phone(raw?: string | null): string {
+  const digits = typeof raw === "string" ? raw.replace(/\D/g, "") : "";
+  if (!digits) return "";
+  if (digits.length === 10 && /^[6-9]/.test(digits)) return `+91${digits}`;
+  if (digits.length === 11 && digits.startsWith("0") && /^[6-9]/.test(digits.slice(1))) {
+    return `+91${digits.slice(1)}`;
+  }
+  if (digits.length === 12 && digits.startsWith("91") && /^[6-9]/.test(digits.slice(2))) {
+    return `+${digits}`;
+  }
+  return "";
+}
+
 /**
  * Get active tracking configuration from public env vars or runtime fallback.
  */
@@ -43,21 +68,34 @@ export function getClientTrackingConfig() {
     typeof process !== "undefined"
       ? process.env.NEXT_PUBLIC_META_PIXEL_ID || "2627567804376774"
       : "2627567804376774";
-  const googleAdsId =
+  const googleAdsId = normalizeGoogleTagId(
     typeof process !== "undefined"
-      ? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ||
-        process.env.NEXT_PUBLIC_GTAG_ID ||
-        ""
-      : "";
+      ? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || process.env.NEXT_PUBLIC_GTAG_ID || ""
+      : "",
+  );
+  const googleAnalyticsId = normalizeGoogleTagId(
+    typeof process !== "undefined" ? process.env.NEXT_PUBLIC_GA4_ID || "" : "",
+  );
   const googleAdsConversionLabel =
     typeof process !== "undefined"
-      ? process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || ""
+      ? (process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || "").trim()
+      : "";
+  const googleAdsCallLabel =
+    typeof process !== "undefined"
+      ? (process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL || "").trim()
+      : "";
+  const googleAdsDirectionsLabel =
+    typeof process !== "undefined"
+      ? (process.env.NEXT_PUBLIC_GOOGLE_ADS_DIRECTIONS_LABEL || "").trim()
       : "";
 
   return {
     metaPixelId,
     googleAdsId,
+    googleAnalyticsId,
     googleAdsConversionLabel,
+    googleAdsCallLabel,
+    googleAdsDirectionsLabel,
   };
 }
 
@@ -229,11 +267,51 @@ export function trackLead(params?: {
 }
 
 /**
+ * Maps, Phone Call & WhatsApp Micro-Conversion Tracking for Local Google Ads / Maps.
+ */
+export function trackContactAction(
+  channel: "phone_call" | "whatsapp" | "directions",
+  context?: string,
+) {
+  trackMetaEvent("Contact", {
+    content_name: `Janaseva Ashrama ${channel}`,
+    content_category: channel,
+    location_context: context || "site",
+  });
+
+  trackGoogleEvent("contact_action", {
+    channel,
+    context: context || "site",
+  });
+
+  trackGoogleEvent("generate_lead", {
+    currency: "INR",
+    lead_type: channel === "directions" ? "map_directions" : channel,
+    context: context || "site",
+  });
+
+  const { googleAdsId, googleAdsCallLabel, googleAdsDirectionsLabel } = getClientTrackingConfig();
+  if (!googleAdsId) return;
+
+  const label =
+    channel === "phone_call"
+      ? googleAdsCallLabel
+      : channel === "directions"
+        ? googleAdsDirectionsLabel
+        : "";
+  if (label) {
+    trackGoogleEvent("conversion", {
+      send_to: `${googleAdsId}/${label}`,
+    });
+  }
+}
+
+/**
  * Core Donation Tracking Trigger:
  * Executes the exact user-specified Razorpay success tracking logic:
  * 1. fbq('track', 'Donate', { value: donationAmount, currency: 'INR' })
  * 2. fbq('track', 'Purchase', { value: donationAmount, currency: 'INR' })
- * 3. Google Ads Purchase & Conversion Events
+ * 3. Google Ads Purchase, Enhanced Conversions user_data & Conversion Events (live donations only)
  */
 export function trackDonationSuccess(data: DonationTrackingPayload): {
   success: boolean;
@@ -279,35 +357,53 @@ export function trackDonationSuccess(data: DonationTrackingPayload): {
     transaction_id: data.paymentId || undefined,
   });
 
-  // 3. Google Ads / GA4: Fire 'purchase'
-  const transactionId = data.paymentId || data.orderId || `txn_${Date.now()}`;
-  trackGoogleEvent("purchase", {
-    transaction_id: transactionId,
-    value: donationAmount,
-    currency: "INR",
-    items: [
-      {
-        item_id: "donation_general",
-        item_name: "Janaseva Ashrama Child Welfare Donation",
-        price: donationAmount,
-        quantity: 1,
-      },
-    ],
-  });
+  // Never send sandbox/demo donations into real Google Ads conversion bidding
+  if (data.mode !== "demo") {
+    const transactionId = data.paymentId || data.orderId || `txn_${Date.now()}`;
 
-  // 4. Google Ads: Fire 'conversion' if tag ID / conversion label is available
-  const { googleAdsId, googleAdsConversionLabel } = getClientTrackingConfig();
-  if (googleAdsId) {
-    const sendTo = googleAdsConversionLabel
-      ? `${googleAdsId}/${googleAdsConversionLabel}`
-      : googleAdsId;
+    // Google Ads Enhanced Conversions: attach normalized user_data before conversion event
+    const email = data.donorEmail?.trim().toLowerCase();
+    const phone = formatIndianE164Phone(data.donorPhone);
+    if (typeof window !== "undefined" && typeof window.gtag === "function" && (email || phone)) {
+      try {
+        window.gtag("set", "user_data", {
+          ...(email ? { email } : {}),
+          ...(phone ? { phone_number: phone } : {}),
+        });
+      } catch {
+        // Ignore gtag user_data errors when blocked
+      }
+    }
 
-    trackGoogleEvent("conversion", {
-      send_to: sendTo,
+    // 3. Google Ads / GA4: Fire 'purchase'
+    trackGoogleEvent("purchase", {
+      transaction_id: transactionId,
       value: donationAmount,
       currency: "INR",
-      transaction_id: transactionId,
+      items: [
+        {
+          item_id: "donation_general",
+          item_name: "Janaseva Ashrama Child Welfare Donation",
+          price: donationAmount,
+          quantity: 1,
+        },
+      ],
     });
+
+    // 4. Google Ads: Fire 'conversion' if AW-/GT- tag ID is configured
+    const { googleAdsId, googleAdsConversionLabel } = getClientTrackingConfig();
+    if (googleAdsId) {
+      const sendTo = googleAdsConversionLabel
+        ? `${googleAdsId}/${googleAdsConversionLabel}`
+        : googleAdsId;
+
+      trackGoogleEvent("conversion", {
+        send_to: sendTo,
+        value: donationAmount,
+        currency: "INR",
+        transaction_id: transactionId,
+      });
+    }
   }
 
   // Mark as tracked
