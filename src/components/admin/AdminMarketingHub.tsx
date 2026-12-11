@@ -1293,52 +1293,55 @@ Video Hook: ${c.creativeDirectives.videoHookConcept}
         </div>
       )}
 
-      {/* ================= 4. GOOGLE ADS & $10K GRANTS ================= */}
+      {/* ================= 4. GOOGLE ADS, MAPS & NONPROFIT VERIFICATION ================= */}
       {subtab === "google" && (
         <div className="space-y-6">
           <div className="rounded-3xl bg-amber-950 text-white p-6 shadow-md border border-amber-800 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-white/10 pb-3">
               <div>
                 <span className="inline-block rounded-md bg-amber-500/20 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300 mb-1">
-                  Google for Nonprofits · TechSoup India Validation
+                  Google Ads CID 152-030-0931 · Search + Maps Promoted Pin + ₹20k Match
                 </span>
                 <h4 className="font-display text-lg sm:text-xl font-bold text-white">
-                  Google Ad Grants: $10,000 USD / Month (~₹8,30,000) Free Search Ads
+                  Google Ads Account, GBP Maps Linking &amp; NGO Verification Hub
                 </h4>
               </div>
-              <span className="rounded-xl bg-gold text-teal-950 px-3 py-1.5 text-xs font-bold">
-                100% Free for 80G Registered Trusts
-              </span>
+              <a
+                href="https://ads.google.com/aw/overview?ocid=8723390864&authuser=0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl bg-gold text-teal-950 px-3.5 py-2 text-xs font-bold hover:opacity-90 transition text-center"
+              >
+                Open CID 152-030-0931 ↗
+              </a>
             </div>
 
             <p className="text-xs text-white/80 leading-relaxed max-w-3xl">
-              As an Indian registered charitable trust holding Form 10AC Section 80G and 12A approvals,
-              Janaseva Ashrama is eligible to apply for Google for Nonprofits via TechSoup India
-              (BigTech). Google gives <strong>$329 USD daily ($10,000 monthly)</strong> in free Google
-              Search ad budget forever to capture high-intent Bangalore donors searching for orphanages,
-              food sponsorship, and tax exemptions.
+              Your new Google Ads account (<strong>152-030-0931</strong>) carries the GBP{" "}
+              <strong>Spend ₹20,000 &rarr; Get ₹20,000 ad credit</strong> offer (by Feb 9, 2027). Note
+              that Google for Nonprofits ($10k/mo Ad Grants) uses <strong>Goodstack</strong> and
+              requires <strong>FCRA registration</strong> in India — until FCRA is filed, run INR
+              Search + Maps Location campaigns with Organization Advertiser Verification.
             </p>
 
             <div className="grid gap-3 sm:grid-cols-3 pt-2">
-              <div className="rounded-2xl bg-white/10 p-3.5 border border-white/10">
-                <span className="text-[10px] font-bold text-gold uppercase">Step 1: TechSoup Token</span>
-                <p className="text-xs text-white/80 mt-1">
-                  Register at <strong>bigtech.in</strong> with Trust Deed &amp; 80G Certificate to
-                  receive validation token.
+              <div className="rounded-2xl bg-white/10 p-3.5 border border-white/10 space-y-1">
+                <span className="text-[10px] font-bold text-gold uppercase">1. Advertiser Docs (India)</span>
+                <p className="text-xs text-white/80 leading-relaxed">
+                  <strong>Have:</strong> PAN (<code className="font-mono">AABTJ7431M</code>), 12AA, Form 10AC 80G, CSR-1, JJ Act (<code className="font-mono">KA18CH0242</code>).<br />
+                  <strong>Upload Needed:</strong> Karnataka Society Registration Cert + MoA + Signatory ID.
                 </p>
               </div>
-              <div className="rounded-2xl bg-white/10 p-3.5 border border-white/10">
-                <span className="text-[10px] font-bold text-gold uppercase">Step 2: Google Nonprofits</span>
-                <p className="text-xs text-white/80 mt-1">
-                  Apply at <strong>google.com/nonprofits</strong> with token and link your Google Ads
-                  Customer ID.
+              <div className="rounded-2xl bg-white/10 p-3.5 border border-white/10 space-y-1">
+                <span className="text-[10px] font-bold text-gold uppercase">2. Maps &amp; Tag Sync</span>
+                <p className="text-xs text-white/80 leading-relaxed">
+                  Finish billing under <strong>Organization</strong> (<code className="font-mono">JANA SEVA SAMRUDDI EDUCATION &amp; RURAL DEVELOPMENT SOCIETY R</code>), link your verified Turahalli GBP pin, then save your <code className="font-mono">AW-</code> tag ID in <strong>API &amp; Pixels</strong>.
                 </p>
               </div>
-              <div className="rounded-2xl bg-white/10 p-3.5 border border-white/10">
-                <span className="text-[10px] font-bold text-gold uppercase">Step 3: Deploy RSAs</span>
-                <p className="text-xs text-white/80 mt-1">
-                  Copy our pre-approved 15 RSA headlines below to maintain the mandatory 5%+ account
-                  CTR.
+              <div className="rounded-2xl bg-white/10 p-3.5 border border-white/10 space-y-1">
+                <span className="text-[10px] font-bold text-gold uppercase">3. Negative Keywords</span>
+                <p className="text-xs text-white/80 leading-relaxed">
+                  Add day-1 negatives: <code className="font-mono">jobs, vacancy, salary, internship, adoption, adopt baby, old age home, pet, free food</code>.
                 </p>
               </div>
             </div>
@@ -1715,7 +1718,7 @@ Video Hook: ${c.creativeDirectives.videoHookConcept}
 
                   <div>
                     <label className="block text-xs font-bold text-teal-950 mb-1">
-                      Google Ads Conversion Label:
+                      Online Donation Conversion Label:
                     </label>
                     <input
                       type="text"
@@ -1729,6 +1732,52 @@ Video Hook: ${c.creativeDirectives.videoHookConcept}
                     <span className="text-[10px] text-teal-950/60 mt-0.5 block">
                       From Google Ads &gt; Goals &gt; Conversions &gt; Tag setup &gt; Snippet.
                     </span>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-bold text-teal-950 mb-1">
+                        GA4 Measurement ID (Optional):
+                      </label>
+                      <input
+                        type="text"
+                        value={config.googleAnalyticsId || ""}
+                        onChange={(e) =>
+                          setConfig({ ...config, googleAnalyticsId: e.target.value })
+                        }
+                        placeholder="e.g. G-XXXXXXXXXX"
+                        className="w-full rounded-xl border border-teal-900/20 bg-white p-2.5 text-xs font-mono text-teal-950 focus:border-teal-900 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-teal-950 mb-1">
+                        Map Directions Label (Optional):
+                      </label>
+                      <input
+                        type="text"
+                        value={config.googleAdsDirectionsLabel || ""}
+                        onChange={(e) =>
+                          setConfig({ ...config, googleAdsDirectionsLabel: e.target.value })
+                        }
+                        placeholder="e.g. Dir_xYz123"
+                        className="w-full rounded-xl border border-teal-900/20 bg-white p-2.5 text-xs font-mono text-teal-950 focus:border-teal-900 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-teal-950 mb-1">
+                      Call Click Conversion Label (+91 99803 59595, Optional):
+                    </label>
+                    <input
+                      type="text"
+                      value={config.googleAdsCallLabel || ""}
+                      onChange={(e) =>
+                        setConfig({ ...config, googleAdsCallLabel: e.target.value })
+                      }
+                      placeholder="e.g. Call_aBc456"
+                      className="w-full rounded-xl border border-teal-900/20 bg-white p-2.5 text-xs font-mono text-teal-950 focus:border-teal-900 focus:outline-none"
+                    />
                   </div>
 
                   <div>

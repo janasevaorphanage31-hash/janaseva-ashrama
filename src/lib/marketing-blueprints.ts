@@ -6,7 +6,10 @@ export interface MarketingConfig {
   metaCapiTestEventCode: string;
   googleAdsCustomerId: string;
   googleAdsId?: string;
+  googleAnalyticsId?: string;
   googleAdsConversionLabel?: string;
+  googleAdsCallLabel?: string;
+  googleAdsDirectionsLabel?: string;
   googleTagManagerId: string;
   aiApiKey: string;
   aiProvider: "gemini" | "openai" | "internal";
@@ -79,9 +82,12 @@ export const DEFAULT_MARKETING_CONFIG: MarketingConfig = {
   metaPixelId: "2627567804376774",
   metaCapiToken: "",
   metaCapiTestEventCode: "",
-  googleAdsCustomerId: "",
+  googleAdsCustomerId: "152-030-0931",
   googleAdsId: "",
+  googleAnalyticsId: "",
   googleAdsConversionLabel: "",
+  googleAdsCallLabel: "",
+  googleAdsDirectionsLabel: "",
   googleTagManagerId: "",
   aiApiKey: "",
   aiProvider: "gemini",

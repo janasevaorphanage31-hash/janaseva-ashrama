@@ -528,8 +528,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <TrackingScripts
           metaPixelId={marketingConfig?.metaPixelId}
           googleAdsId={marketingConfig?.googleAdsId}
-          googleAnalyticsId={process.env.NEXT_PUBLIC_GA4_ID}
+          googleAnalyticsId={marketingConfig?.googleAnalyticsId || process.env.NEXT_PUBLIC_GA4_ID}
           googleAdsConversionLabel={marketingConfig?.googleAdsConversionLabel}
+          googleAdsCallLabel={marketingConfig?.googleAdsCallLabel}
+          googleAdsDirectionsLabel={marketingConfig?.googleAdsDirectionsLabel}
           googleTagManagerId={marketingConfig?.googleTagManagerId}
         />
         <script

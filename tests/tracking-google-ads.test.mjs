@@ -89,4 +89,45 @@ test("Google Ads & GA4 Tag Normalization + Conversion Safety", async (t) => {
       process.env = origEnv;
     }
   });
+
+  await t.test("uses Admin DB runtime window.__JANASEVA_TRACKING__ config when NEXT_PUBLIC_ env vars are unset", () => {
+    const events = [];
+    const origWindow = globalThis.window;
+    const origEnv = { ...process.env };
+    delete process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+    delete process.env.NEXT_PUBLIC_GTAG_ID;
+    delete process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
+    delete process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL;
+
+    globalThis.window = {
+      __JANASEVA_TRACKING__: {
+        googleAdsId: "AW-777888999",
+        googleAdsConversionLabel: "DbRuntimeDon",
+        googleAdsCallLabel: "DbRuntimeCall",
+      },
+      gtag: (...args) => events.push(args),
+      fbq: () => {},
+      dataLayer: [],
+    };
+
+    try {
+      const res = trackDonationSuccess({
+        amount: 3500,
+        paymentId: "pay_rt_db_01",
+        mode: "live",
+      });
+      assert.strictEqual(res.success, true);
+      const conv = events.find((e) => e[0] === "event" && e[1] === "conversion");
+      assert.strictEqual(conv?.[2]?.send_to, "AW-777888999/DbRuntimeDon");
+      assert.strictEqual(conv?.[2]?.value, 3500);
+
+      events.length = 0;
+      trackContactAction("phone_call", "footer_test");
+      const callConv = events.find((e) => e[0] === "event" && e[1] === "conversion");
+      assert.strictEqual(callConv?.[2]?.send_to, "AW-777888999/DbRuntimeCall");
+    } finally {
+      globalThis.window = origWindow;
+      process.env = origEnv;
+    }
+  });
 });

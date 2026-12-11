@@ -11,6 +11,8 @@ export interface TrackingScriptsProps {
   googleAdsId?: string;
   googleAnalyticsId?: string;
   googleAdsConversionLabel?: string;
+  googleAdsCallLabel?: string;
+  googleAdsDirectionsLabel?: string;
   googleTagManagerId?: string;
 }
 
@@ -63,7 +65,9 @@ export function TrackingScripts({
   metaPixelId: propPixelId,
   googleAdsId: propGoogleAdsId,
   googleAnalyticsId: propGaId,
-  googleAdsConversionLabel: _propConversionLabel,
+  googleAdsConversionLabel: propConversionLabel,
+  googleAdsCallLabel: propCallLabel,
+  googleAdsDirectionsLabel: propDirectionsLabel,
   googleTagManagerId: propGtmId,
 }: TrackingScriptsProps) {
   // Resolve configuration from props or public environment variables (strictly validated)
@@ -75,12 +79,28 @@ export function TrackingScripts({
   const googleAnalyticsId = normalizeGoogleTagId(
     propGaId || process.env.NEXT_PUBLIC_GA4_ID || "",
   );
+  const googleAdsConversionLabel = (
+    propConversionLabel || process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || ""
+  ).trim();
+  const googleAdsCallLabel = (
+    propCallLabel || process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL || ""
+  ).trim();
+  const googleAdsDirectionsLabel = (
+    propDirectionsLabel || process.env.NEXT_PUBLIC_GOOGLE_ADS_DIRECTIONS_LABEL || ""
+  ).trim();
   const primaryGoogleTagId = googleAdsId || googleAnalyticsId;
   const secondaryGoogleTagId =
     googleAdsId && googleAnalyticsId && googleAdsId !== googleAnalyticsId ? googleAnalyticsId : "";
   const googleTagManagerId = normalizeGtmId(
     propGtmId || process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID || "",
   );
+  const runtimeTrackingPayload = JSON.stringify({
+    googleAdsId,
+    googleAnalyticsId,
+    googleAdsConversionLabel,
+    googleAdsCallLabel,
+    googleAdsDirectionsLabel,
+  });
 
   return (
     <>
@@ -89,9 +109,10 @@ export function TrackingScripts({
         <SpaRouteTracker />
       </Suspense>
 
-      {/* ── Global Defensive Shims & Google Consent Mode v2 ── */}
+      {/* ── Global Defensive Shims, Runtime DB Config Sync & Google Consent Mode v2 ── */}
       <Script id="tracking-defensive-shims" strategy="afterInteractive">
         {`
+          window.__JANASEVA_TRACKING__ = ${runtimeTrackingPayload};
           window.dataLayer = window.dataLayer || [];
           if (typeof window.gtag !== 'function') {
             window.gtag = function() { window.dataLayer.push(arguments); };

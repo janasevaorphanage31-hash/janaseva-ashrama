@@ -18,6 +18,13 @@ declare global {
     _fbq?: any;
     dataLayer?: any[];
     gtag?: (...args: any[]) => void;
+    __JANASEVA_TRACKING__?: {
+      googleAdsId?: string;
+      googleAnalyticsId?: string;
+      googleAdsConversionLabel?: string;
+      googleAdsCallLabel?: string;
+      googleAdsDirectionsLabel?: string;
+    };
   }
 }
 
@@ -64,30 +71,33 @@ export function formatIndianE164Phone(raw?: string | null): string {
  * Get active tracking configuration from public env vars or runtime fallback.
  */
 export function getClientTrackingConfig() {
+  const rt = typeof window !== "undefined" ? window.__JANASEVA_TRACKING__ : undefined;
   const metaPixelId =
     typeof process !== "undefined"
       ? process.env.NEXT_PUBLIC_META_PIXEL_ID || "2627567804376774"
       : "2627567804376774";
   const googleAdsId = normalizeGoogleTagId(
-    typeof process !== "undefined"
-      ? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || process.env.NEXT_PUBLIC_GTAG_ID || ""
-      : "",
+    rt?.googleAdsId ||
+      (typeof process !== "undefined"
+        ? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || process.env.NEXT_PUBLIC_GTAG_ID || ""
+        : ""),
   );
   const googleAnalyticsId = normalizeGoogleTagId(
-    typeof process !== "undefined" ? process.env.NEXT_PUBLIC_GA4_ID || "" : "",
+    rt?.googleAnalyticsId ||
+      (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_GA4_ID || "" : ""),
   );
-  const googleAdsConversionLabel =
-    typeof process !== "undefined"
-      ? (process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || "").trim()
-      : "";
-  const googleAdsCallLabel =
-    typeof process !== "undefined"
-      ? (process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL || "").trim()
-      : "";
-  const googleAdsDirectionsLabel =
-    typeof process !== "undefined"
-      ? (process.env.NEXT_PUBLIC_GOOGLE_ADS_DIRECTIONS_LABEL || "").trim()
-      : "";
+  const googleAdsConversionLabel = (
+    rt?.googleAdsConversionLabel ||
+    (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || "" : "")
+  ).trim();
+  const googleAdsCallLabel = (
+    rt?.googleAdsCallLabel ||
+    (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL || "" : "")
+  ).trim();
+  const googleAdsDirectionsLabel = (
+    rt?.googleAdsDirectionsLabel ||
+    (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_GOOGLE_ADS_DIRECTIONS_LABEL || "" : "")
+  ).trim();
 
   return {
     metaPixelId,
