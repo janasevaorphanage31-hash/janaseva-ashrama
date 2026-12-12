@@ -7,6 +7,7 @@ import {
   trackDonationSuccess,
   trackContactAction,
 } from "../src/lib/tracking.ts";
+import { DEFAULT_MARKETING_CONFIG } from "../src/lib/marketing-blueprints.ts";
 
 test("Google Ads & GA4 Tag Normalization + Conversion Safety", async (t) => {
   await t.test("accepts valid Google Ads / GA4 / GTM IDs and rejects raw Customer IDs", () => {
@@ -129,5 +130,10 @@ test("Google Ads & GA4 Tag Normalization + Conversion Safety", async (t) => {
       globalThis.window = origWindow;
       process.env = origEnv;
     }
+  });
+
+  await t.test("ships live GA4 Measurement ID and Google Ads Customer ID defaults", () => {
+    assert.strictEqual(normalizeGoogleTagId(DEFAULT_MARKETING_CONFIG.googleAnalyticsId), "G-1NL1Q7RPNJ");
+    assert.strictEqual(DEFAULT_MARKETING_CONFIG.googleAdsCustomerId, "152-030-0931");
   });
 });

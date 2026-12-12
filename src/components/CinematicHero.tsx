@@ -305,6 +305,27 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
     >
       {/* ── 1. FULL-WIDTH 100% UNOBSTRUCTED CINEMATIC VIDEO VIEWPORT ── */}
       <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:h-[50svh] lg:h-[54svh] min-h-[250px] max-h-[580px] overflow-hidden bg-black select-none flex items-center justify-center">
+        {/* Ambient looping video (deferred until after LCP on desktop; tap-to-play on mobile, always in DOM for crawlers) */}
+        <video
+          id="hero-video-player"
+          key={videoSrc}
+          ref={videoRef}
+          src={videoSrc}
+          poster={mobilePoster}
+          title="Daily Annadana Prayers and Meals for 25 Boys at Janaseva Ashrama Bangalore"
+          autoPlay={videoEnabled}
+          muted={isMuted}
+          loop
+          playsInline
+          preload={videoEnabled ? "metadata" : "none"}
+          onLoadedData={() => setVideoReady(true)}
+          onCanPlay={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
+          className={`absolute inset-0 z-0 h-full w-full ${
+            fitMode === "contain" ? "object-contain" : "object-cover object-center"
+          }`}
+        />
+
         {/* Responsive srcset picks 72KB poster-mobile.webp on <768px without downloading desktop poster */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -315,37 +336,16 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className={`absolute inset-0 h-full w-full ${
+          className={`absolute inset-0 z-[1] h-full w-full ${
             fitMode === "contain" ? "object-contain" : "object-cover object-center"
+          } transition-opacity duration-700 ${
+            videoReady ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         />
 
-        {/* Ambient looping video (deferred until after LCP on desktop; tap-to-play on mobile) */}
-        {videoEnabled && (
-          <video
-            key={videoSrc}
-            ref={videoRef}
-            src={videoSrc}
-            autoPlay
-            muted={isMuted}
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden
-            onLoadedData={() => setVideoReady(true)}
-            onCanPlay={() => setVideoReady(true)}
-            onPlaying={() => setVideoReady(true)}
-            className={`absolute inset-0 h-full w-full ${
-              fitMode === "contain" ? "object-contain" : "object-cover object-center"
-            } transition-opacity duration-700 ${
-              videoReady ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        )}
-
         {/* Vignette Gradients */}
-        <div className="absolute inset-x-0 top-0 h-20 sm:h-24 bg-gradient-to-b from-black/70 via-black/30 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-teal-950 via-teal-950/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 z-10 h-20 sm:h-24 bg-gradient-to-b from-black/70 via-black/30 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 z-10 h-20 sm:h-24 bg-gradient-to-t from-teal-950 via-teal-950/60 to-transparent pointer-events-none" />
 
         {/* Top Floating Controls */}
         <div className="absolute inset-x-0 top-2.5 sm:top-4 z-20 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 pointer-events-auto">

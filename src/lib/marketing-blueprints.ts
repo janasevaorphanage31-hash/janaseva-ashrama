@@ -84,7 +84,7 @@ export const DEFAULT_MARKETING_CONFIG: MarketingConfig = {
   metaCapiTestEventCode: "",
   googleAdsCustomerId: "152-030-0931",
   googleAdsId: "",
-  googleAnalyticsId: "",
+  googleAnalyticsId: "G-1NL1Q7RPNJ",
   googleAdsConversionLabel: "",
   googleAdsCallLabel: "",
   googleAdsDirectionsLabel: "",

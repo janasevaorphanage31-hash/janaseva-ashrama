@@ -38,6 +38,10 @@ export async function getMarketingConfig(): Promise<MarketingConfig> {
       const config: MarketingConfig = {
         ...DEFAULT_MARKETING_CONFIG,
         ...parsed,
+        googleAdsCustomerId:
+          parsed.googleAdsCustomerId?.trim() || DEFAULT_MARKETING_CONFIG.googleAdsCustomerId,
+        googleAnalyticsId:
+          parsed.googleAnalyticsId?.trim() || DEFAULT_MARKETING_CONFIG.googleAnalyticsId,
         savedCampaigns: Array.isArray(parsed.savedCampaigns)
           ? parsed.savedCampaigns
           : [],

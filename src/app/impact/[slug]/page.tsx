@@ -47,21 +47,61 @@ export default async function ImpactDetailPage({
     "@graph": [
       {
         "@type": "Product",
+        "@id": `${SITE.url}/impact/${item.slug}#product`,
         name: item.name,
         description: item.description,
+        sku: item.slug,
+        mpn: item.slug,
         url: `${SITE.url}/impact/${item.slug}`,
         category: item.category,
+        brand: {
+          "@type": "Brand",
+          name: "Janaseva Ashrama",
+        },
         image: item.imageUrl
           ? item.imageUrl.startsWith("http")
             ? item.imageUrl
             : `${SITE.url}${item.imageUrl}`
-          : undefined,
+          : `${SITE.url}/media/hero-star-hearts.jpg`,
         offers: {
           "@type": "Offer",
           url: `${SITE.url}/impact/${item.slug}`,
           price: item.unitPrice,
           priceCurrency: "INR",
+          priceValidUntil: "2027-12-31",
           availability: "https://schema.org/InStock",
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "IN",
+            returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+          },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: "0",
+              currency: "INR",
+            },
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 0,
+                maxValue: 0,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 0,
+                maxValue: 0,
+                unitCode: "DAY",
+              },
+            },
+          },
           seller: {
             "@type": "NGO",
             "@id": `${SITE.url}/#organization`,

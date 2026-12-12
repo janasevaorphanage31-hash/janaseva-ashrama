@@ -77,7 +77,7 @@ export function TrackingScripts({
     propGoogleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || process.env.NEXT_PUBLIC_GTAG_ID || "",
   );
   const googleAnalyticsId = normalizeGoogleTagId(
-    propGaId || process.env.NEXT_PUBLIC_GA4_ID || "",
+    propGaId || process.env.NEXT_PUBLIC_GA4_ID || "G-1NL1Q7RPNJ",
   );
   const googleAdsConversionLabel = (
     propConversionLabel || process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || ""
