@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { desc, gte, sql } from "drizzle-orm";
+import { and, eq, gte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { celebrationBookings } from "@/db/schema";
 import { clean, clientIp, isEmail, isPhone, normalizePhone, rateLimit } from "@/lib/server-utils";
 import { NAME_REGEX, PAN_REGEX } from "@/lib/validation";
+import { buildPublicCelebrationsSummary } from "@/lib/celebrations-privacy";
 
 export async function POST(req: Request) {
   if (!rateLimit(`celeb-book:${clientIp(req)}`, 15, 10 * 60_000)) {
@@ -63,33 +64,62 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid PAN card format. Standard format is 5 letters, 4 numbers, and 1 letter (e.g. ABCDE1234F)." }, { status: 400 });
   }
 
-  // Generate unique memorable reference
-  const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-  const dateTag = celebrationDate.replace(/-/g, "").slice(2);
-  const reference = `JA-CELEB-${dateTag}-${randomSuffix}`;
+  // Deduplicate identical active PENDING bookings for the same coordinator within 24h
+  const [existingPending] = await db
+    .select()
+    .from(celebrationBookings)
+    .where(
+      and(
+        eq(celebrationBookings.donorPhone, donorPhone),
+        eq(celebrationBookings.celebrationDate, celebrationDate),
+        eq(celebrationBookings.occasion, occasion),
+        eq(celebrationBookings.celebrantName, celebrantName),
+        eq(celebrationBookings.celebrationStatus, "PENDING"),
+        gte(celebrationBookings.createdAt, sql`now() - interval '24 hours'`),
+      ),
+    )
+    .limit(1);
 
-  const [booking] = await db
-    .insert(celebrationBookings)
-    .values({
-      reference,
-      celebrantName,
-      occasion,
-      celebrationDate,
-      packageId,
-      packageName,
-      amount,
-      visitMode,
-      timeSlot,
-      guestCount,
-      blessingMessage,
-      donorName,
-      donorPhone,
-      donorEmail: donorEmail || null,
-      donorPan: donorPan || null,
-      paymentStatus,
-      celebrationStatus,
-    })
-    .returning();
+  const [booking] = existingPending
+    ? await db
+        .update(celebrationBookings)
+        .set({
+          packageId,
+          packageName,
+          amount,
+          visitMode,
+          timeSlot,
+          guestCount,
+          blessingMessage,
+          donorName,
+          donorEmail: donorEmail || null,
+          donorPan: donorPan || null,
+          updatedAt: new Date(),
+        })
+        .where(eq(celebrationBookings.id, existingPending.id))
+        .returning()
+    : await db
+        .insert(celebrationBookings)
+        .values({
+          reference: `JA-CELEB-${celebrationDate.replace(/-/g, "").slice(2)}-${Math.floor(1000 + Math.random() * 9000)}`,
+          celebrantName,
+          occasion,
+          celebrationDate,
+          packageId,
+          packageName,
+          amount,
+          visitMode,
+          timeSlot,
+          guestCount,
+          blessingMessage,
+          donorName,
+          donorPhone,
+          donorEmail: donorEmail || null,
+          donorPan: donorPan || null,
+          paymentStatus,
+          celebrationStatus,
+        })
+        .returning();
 
   return NextResponse.json({
     ok: true,
@@ -104,37 +134,25 @@ export async function POST(req: Request) {
       amount: booking.amount,
       visitMode: booking.visitMode,
       timeSlot: booking.timeSlot,
-      celebrationStatus: booking.celebrationStatus,
     },
   });
 }
 
-export async function GET(req: Request) {
-  // Public feed of recent and upcoming celebrations (safeguarded: no phone/email/PAN exposed)
-  const url = new URL(req.url);
-  const page = Math.max(1, parseInt(url.searchParams.get("page") || "1", 10));
-  const limit = Math.min(50, Math.max(1, parseInt(url.searchParams.get("limit") || "20", 10)));
-  const offset = (page - 1) * limit;
+export async function GET() {
+  // Donor privacy protection: never expose other donors' names, dates, statuses, or booking references publicly
+  try {
+    const [stats] = await db
+      .select({
+        upcomingConfirmedCount: sql<number>`count(*) filter (where ${celebrationBookings.celebrationStatus} in ('CONFIRMED', 'FOOD_PREPARED', 'CELEBRATED', 'PHOTOS_SENT') and ${celebrationBookings.celebrationDate} >= to_char(now(), 'YYYY-MM-DD'))::int`,
+        celebratedCount: sql<number>`count(*) filter (where ${celebrationBookings.celebrationStatus} in ('CELEBRATED', 'PHOTOS_SENT'))::int`,
+      })
+      .from(celebrationBookings);
 
-  const rows = await db
-    .select({
-      id: celebrationBookings.id,
-      reference: celebrationBookings.reference,
-      celebrantName: celebrationBookings.celebrantName,
-      occasion: celebrationBookings.occasion,
-      celebrationDate: celebrationBookings.celebrationDate,
-      packageName: celebrationBookings.packageName,
-      celebrationStatus: celebrationBookings.celebrationStatus,
-      photoProofUrl: celebrationBookings.photoProofUrl,
-    })
-    .from(celebrationBookings)
-    .where(gte(celebrationBookings.celebrationDate, sql`to_char(now() - interval '30 days', 'YYYY-MM-DD')`))
-    .orderBy(desc(celebrationBookings.celebrationDate), desc(celebrationBookings.id))
-    .limit(limit)
-    .offset(offset);
-
-  return NextResponse.json(
-    { celebrations: rows, page, limit },
-    { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120" } }
-  );
+    return NextResponse.json(
+      buildPublicCelebrationsSummary(stats),
+      { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
+    );
+  } catch {
+    return NextResponse.json(buildPublicCelebrationsSummary());
+  }
 }

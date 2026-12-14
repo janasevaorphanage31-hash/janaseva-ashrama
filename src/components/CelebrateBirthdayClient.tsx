@@ -214,24 +214,12 @@ export function CelebrateBirthdayClient({
   const [validationModalMessage, setValidationModalMessage] = useState("");
   const [copiedStory, setCopiedStory] = useState(false);
 
-  // Community feed of upcoming celebrations
-  const [communityCelebs, setCommunityCelebs] = useState<any[]>([]);
-
   useEffect(() => {
     trackViewContent({
       content_name: "Celebrate Birthday with 25 Children",
       content_category: "Birthday Feasts & Blessings",
       value: 3500,
     });
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/celebrations")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.celebrations) setCommunityCelebs(d.celebrations);
-      })
-      .catch(() => {});
   }, []);
 
   const activePackage = packages.find((p) => p.id === selectedPkg) || packages[1] || packages[0];
@@ -682,8 +670,8 @@ export function CelebrateBirthdayClient({
                     <strong className="text-teal-950">{bookingSuccess.visitMode === "in_person" ? "In-Person Visit" : "Remote Seva with Photos"}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-teal-950/60">Status:</span>
-                    <strong className="text-emerald-800 uppercase font-mono">{bookingSuccess.celebrationStatus}</strong>
+                    <span className="text-teal-950/60">Reservation:</span>
+                    <strong className="text-emerald-800">Slot Recorded · Confirm Online or on WhatsApp</strong>
                   </div>
                 </div>
 
@@ -1004,7 +992,7 @@ export function CelebrateBirthdayClient({
                     )}
                   </button>
                   <p className="mt-2 text-center text-[11px] text-teal-950/60 font-medium">
-                    Reserve your date now; you can contribute online via UPI/Card or at the Ashrama during your visit.
+                    Reserve your date now; contribute online via UPI/Card or at the Ashrama. Your personal details, dates &amp; booking status stay strictly private.
                   </p>
                 </div>
               </form>
@@ -1013,61 +1001,7 @@ export function CelebrateBirthdayClient({
         </div>
       </section>
 
-      {/* ── 3. COMMUNITY CELEBRATIONS SCHEDULE FEED ── */}
-      {communityCelebs.length > 0 && (
-        <section className="rounded-3xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-teal-900/10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-            <div>
-              <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-900">
-                Community Joy
-              </span>
-              <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold text-teal-950">
-                Recent &amp; Upcoming Celebrations at Janaseva
-              </h3>
-              <p className="text-xs text-teal-950/70 mt-1">
-                See fellow donors celebrating birthdays and life moments with our children.
-              </p>
-            </div>
-            <Link
-              href="#booking-section"
-              className="rounded-xl bg-teal-900 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800 transition shrink-0"
-            >
-              Book Your Date →
-            </Link>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {communityCelebs.map((c) => (
-              <div
-                key={c.id}
-                className="rounded-2xl bg-cream/50 p-4 border border-teal-900/10 flex flex-col justify-between space-y-3"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-teal-900/60">{c.celebrationDate}</span>
-                    <span className="rounded-md bg-gold/20 px-2 py-0.5 text-[10px] font-bold text-teal-950">
-                      {c.occasion}
-                    </span>
-                  </div>
-                  <h4 className="mt-2 font-display text-sm font-bold text-teal-950">
-                    {c.celebrantName}
-                  </h4>
-                  <p className="text-[11px] text-teal-950/70 mt-0.5 font-medium">
-                    {c.packageName}
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-teal-900/10 flex items-center justify-between text-[11px]">
-                  <span className="text-emerald-800 font-bold flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-                    {c.celebrationStatus}
-                  </span>
-                  <span className="text-teal-900/50 font-mono text-[10px]">{c.reference}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* ── 3. DONOR PRIVACY GUARANTEE (OTHER DONOR BOOKINGS KEPT STRICTLY PRIVATE) ── */}
 
       {/* ── 4. SOCIAL MEDIA STORY GENERATOR ── */}
       <section className="rounded-3xl bg-gradient-glass-card p-6 sm:p-8 shadow-xl border border-amber-500/25">
