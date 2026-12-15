@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   keywords: [
     "orphanage in bangalore",
     "orphanage near me bangalore",
+    "anathashrama near me bangalore",
+    "anathashrama in south bangalore",
+    "makkala anathashrama bangalore",
     "children home in bangalore",
     "donate to orphanage bangalore",
     "annadana in bangalore",
@@ -213,8 +216,8 @@ export default function OrphanageBangaloreIndexPage() {
             <AioAnswerCapsule
               id="bangalore-orphanage-answer"
               eyebrow="Local Verification · South Bengaluru Child Care Home"
-              question="Is Janaseva Ashrama a verified, government-licensed orphanage near me in Bengaluru?"
-              answer={`Yes. Located in Turahalli, Subramanyapura (Banashankari 6th Stage, Bengaluru ${SITE.pincode}), Janaseva Ashrama is licensed under Govt. of Karnataka JJ Act Form 28 (${SITE.jjActNumber}) to nurture 25 resident boys (ages 7–18). Families from Jayanagar, JP Nagar, Banashankari, Uttarahalli, RR Nagar, Indiranagar, and Whitefield visit daily (10 AM–6 PM) or sponsor 80G tax-exempt meals online.`}
+              question="Is Janaseva Ashrama a verified, government-licensed orphanage (Anathashrama) near me in Bengaluru?"
+              answer={`Yes. Located in Turahalli, Subramanyapura (Banashankari 6th Stage, Bengaluru ${SITE.pincode}), Janaseva Ashrama is a trusted govt-licensed Anathashrama (ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ) under Govt. of Karnataka JJ Act Form 28 (${SITE.jjActNumber}) nurturing 25 resident boys (ages 7–18). Families from Jayanagar, JP Nagar, Banashankari, Uttarahalli, RR Nagar, Indiranagar, and Whitefield visit daily (10 AM–6 PM) or sponsor 80G tax-exempt meals online.`}
               primaryCta={{ label: "About & Campus Directions →", href: "/campus" }}
               secondaryCta={{ label: "Sponsor Daily Meals (₹101+) →", href: "/donate" }}
             />

@@ -208,8 +208,8 @@ export const SITE = {
   whatsapp: "919980359595",
   email: "janasevaorphanage31@gmail.com",
   /** Replace once official handles are confirmed. */
-  instagramUrl: "https://www.instagram.com/janaseva_ashrama?cplk=MWQxOXF6bWxoaXd3eA==",
-  facebookUrl: "https://www.facebook.com/share/19joh5EZuQ/",
+  instagramUrl: "https://www.instagram.com/janaseva_ashrama/",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61594874973646",
   twitterUrl: "https://x.com/janasevaashrama",
   linkedinUrl: "https://linkedin.com/company/janaseva-ashrama",
   youtubeUrl: "https://youtube.com/@janasevaashrama",

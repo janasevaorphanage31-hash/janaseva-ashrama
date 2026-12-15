@@ -27,6 +27,8 @@ export const metadata: Metadata = {
     "janaseva orphanage bangalore",
     "orphanage in bangalore",
     "orphanage near me bangalore",
+    "anathashrama near me bangalore",
+    "anathashrama in bangalore",
     "children home in bangalore",
     "donate to orphanage bangalore",
     "donate meals orphanage bangalore",
@@ -147,6 +149,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         alternateName: [
           "Janaseva Ashrama Charitable Trust",
           "Janaseva Orphanage",
+          "Janaseva Anathashrama Bengaluru",
+          "ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ",
           "Janaseva Children's Home Bangalore",
         ],
         description:

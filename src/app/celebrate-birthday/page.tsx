@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     "Make your birthday unforgettable. Sponsor a wholesome feast for 25 children or visit Janaseva Ashrama orphanage in Turahalli, Subramanyapura, Bangalore to celebrate in person. Form 10AC 80G tax benefit.",
   keywords: [
     "celebrate birthday at orphanage bangalore",
+    "birthday celebration in anathashrama bangalore",
     "birthday celebration with orphanage children near me",
     "orphanage visit for birthday bangalore",
     "sponsor food on birthday bangalore",
