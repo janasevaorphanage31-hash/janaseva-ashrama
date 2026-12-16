@@ -57,17 +57,22 @@ test("GEO / AI discovery artifacts reflect 2026-12-16 update and verified helpli
   assert.doesNotMatch(llmsFull, /04:00 AM\s*–\s*04:30 PM/);
 });
 
-test("published Section 80G tax rules story is wired into sitemap, blog hub, and all 6 media assets", () => {
+test("published Section 80G, Corporate CSR guides, and IndexNow verification file are wired cleanly", () => {
   const storyPage = readFile("src/app/stories/section-80g-tax-rules-charity-donations-india/page.tsx");
+  const csrPage = readFile("src/app/stories/corporate-csr-partnerships-bangalore-ngos/page.tsx");
   const sitemap = readFile("src/app/sitemap.ts");
   const blogPage = readFile("src/app/blog/page.tsx");
   const storiesPage = readFile("src/app/stories/page.tsx");
+  const indexNowKey = readFile("public/8f4e2a91c3d74b6892e15a04f7c2b3d9.txt");
 
+  assert.match(indexNowKey.trim(), /^8f4e2a91c3d74b6892e15a04f7c2b3d9$/);
   assert.match(storyPage, /"@type":\s*"BlogPosting"/);
-  assert.match(storyPage, /"@type":\s*"FAQPage"/);
+  assert.match(csrPage, /"@type":\s*"BlogPosting"/);
+  assert.match(csrPage, /"@type":\s*"FAQPage"/);
   assert.match(sitemap, /\/stories\/section-80g-tax-rules-charity-donations-india/);
-  assert.match(blogPage, /\/stories\/section-80g-tax-rules-charity-donations-india/);
-  assert.match(storiesPage, /\/stories\/section-80g-tax-rules-charity-donations-india/);
+  assert.match(sitemap, /\/stories\/corporate-csr-partnerships-bangalore-ngos/);
+  assert.match(blogPage, /\/stories\/corporate-csr-partnerships-bangalore-ngos/);
+  assert.match(storiesPage, /\/stories\/corporate-csr-partnerships-bangalore-ngos/);
 
   for (const imgName of [
     "section-80g-charity-tax-deduction-india.webp",
@@ -80,6 +85,20 @@ test("published Section 80G tax rules story is wired into sitemap, blog hub, and
     assert.ok(
       fs.existsSync(path.join(root, "public/media/stories/section-80g", imgName)),
       `Missing public article image: ${imgName}`
+    );
+  }
+
+  for (const csrImg of [
+    "corporate-csr-partnerships-bangalore-ngos.webp",
+    "section-135-csr-threshold-calculator.avif",
+    "mca-form-csr1-compliance-pack.avif",
+    "schedule-vii-nutrition-education-csr.avif",
+    "jj-act-facility-due-diligence.avif",
+    "form-csr2-utilization-reporting.avif",
+  ]) {
+    assert.ok(
+      fs.existsSync(path.join(root, "public/media/stories/corporate-csr", csrImg)),
+      `Missing public CSR article image: ${csrImg}`
     );
   }
 });

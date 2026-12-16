@@ -155,13 +155,13 @@ export default function StoriesPage() {
           </div>
 
           {/* Featured Pillar Guides */}
-          <div className="mb-10 grid gap-6 md:grid-cols-2">
+          <div className="mb-10 grid gap-6 md:grid-cols-3">
             <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950 via-[#042825] to-[#0A4D46] p-6 sm:p-7 text-white shadow-md border border-emerald-800 flex flex-col justify-between">
               <div>
                 <span className="inline-block px-3 py-1 bg-amber-400 text-stone-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
                   Comprehensive 2026 Donor Guide
                 </span>
-                <h2 className="text-xl sm:text-2xl font-serif font-bold mb-2">
+                <h2 className="text-xl font-serif font-bold mb-2">
                   How to Sponsor Meals (Annadana) &amp; Donate to Orphanages in Bangalore
                 </h2>
                 <p className="text-stone-300 text-xs sm:text-sm mb-4 leading-relaxed">
@@ -172,7 +172,7 @@ export default function StoriesPage() {
                 href="/stories/sponsor-meals-orphanage-bangalore-guide"
                 className="self-start inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow"
               >
-                Read Complete Guide &amp; FAQs &rarr;
+                Read Complete Guide &rarr;
               </Link>
             </div>
 
@@ -181,7 +181,7 @@ export default function StoriesPage() {
                 <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
                   Tax &amp; 80G Reference
                 </span>
-                <h2 className="text-xl sm:text-2xl font-serif font-bold mb-2">
+                <h2 className="text-xl font-serif font-bold mb-2">
                   Section 80G Tax Rules for Charity Donations in India
                 </h2>
                 <p className="text-stone-600 text-xs sm:text-sm mb-4 leading-relaxed">
@@ -193,6 +193,26 @@ export default function StoriesPage() {
                 className="self-start inline-flex items-center gap-2 bg-[#042825] hover:bg-teal-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow"
               >
                 Read Tax Rules &rarr;
+              </Link>
+            </div>
+
+            <div className="overflow-hidden rounded-3xl bg-white p-6 sm:p-7 text-[#042825] shadow-sm ring-1 ring-teal-900/10 flex flex-col justify-between">
+              <div>
+                <span className="inline-block px-3 py-1 bg-amber-100 text-amber-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+                  Corporate CSR &amp; Section 135
+                </span>
+                <h2 className="text-xl font-serif font-bold mb-2">
+                  Corporate CSR Partnerships With Verified Bangalore NGOs
+                </h2>
+                <p className="text-stone-600 text-xs sm:text-sm mb-4 leading-relaxed">
+                  How companies verify MCA Form CSR-1, Schedule VII nutrition/schooling grants, Karnataka JJ Act Form 28 safeguarding, and Form CSR-2 audit proof.
+                </p>
+              </div>
+              <Link
+                href="/stories/corporate-csr-partnerships-bangalore-ngos"
+                className="self-start inline-flex items-center gap-2 bg-[#042825] hover:bg-teal-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow"
+              >
+                Read CSR Rules &rarr;
               </Link>
             </div>
           </div>
