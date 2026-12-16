@@ -154,23 +154,45 @@ export default function StoriesPage() {
             </div>
           </div>
 
-          {/* Featured Pillar Guide Banner */}
-          <div className="mb-10 overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950 via-[#042825] to-[#0A4D46] p-6 sm:p-8 text-white shadow-md border border-emerald-800">
-            <div className="max-w-2xl">
-              <span className="inline-block px-3 py-1 bg-amber-400 text-stone-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
-                Comprehensive 2026 Donor Guide
-              </span>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold mb-2">
-                How to Sponsor Meals (Annadana) & Donate to Orphanages in Bangalore
-              </h2>
-              <p className="text-stone-300 text-xs sm:text-sm mb-4 leading-relaxed">
-                A complete, verified guide covering Karnataka JJ Act licensing (KA18CH0242), Form 10AC Section 80G tax exemptions, meal cost breakdowns, and in-person birthday celebration visits.
-              </p>
+          {/* Featured Pillar Guides */}
+          <div className="mb-10 grid gap-6 md:grid-cols-2">
+            <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950 via-[#042825] to-[#0A4D46] p-6 sm:p-7 text-white shadow-md border border-emerald-800 flex flex-col justify-between">
+              <div>
+                <span className="inline-block px-3 py-1 bg-amber-400 text-stone-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+                  Comprehensive 2026 Donor Guide
+                </span>
+                <h2 className="text-xl sm:text-2xl font-serif font-bold mb-2">
+                  How to Sponsor Meals (Annadana) &amp; Donate to Orphanages in Bangalore
+                </h2>
+                <p className="text-stone-300 text-xs sm:text-sm mb-4 leading-relaxed">
+                  Verified guidance covering Karnataka JJ Act licensing (KA18CH0242), Form 10AC Section 80G exemptions, meal costs, and celebration visits.
+                </p>
+              </div>
               <Link
                 href="/stories/sponsor-meals-orphanage-bangalore-guide"
-                className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow"
+                className="self-start inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow"
               >
-                Read Complete Guide & FAQs &rarr;
+                Read Complete Guide &amp; FAQs &rarr;
+              </Link>
+            </div>
+
+            <div className="overflow-hidden rounded-3xl bg-white p-6 sm:p-7 text-[#042825] shadow-sm ring-1 ring-teal-900/10 flex flex-col justify-between">
+              <div>
+                <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+                  Tax &amp; 80G Reference
+                </span>
+                <h2 className="text-xl sm:text-2xl font-serif font-bold mb-2">
+                  Section 80G Tax Rules for Charity Donations in India
+                </h2>
+                <p className="text-stone-600 text-xs sm:text-sm mb-4 leading-relaxed">
+                  Understand Old vs New Regime eligibility, the ₹2,000 cash cap, Form 10AC, Form 10BE, and worked rupee tax-saving examples before filing Schedule 80G.
+                </p>
+              </div>
+              <Link
+                href="/stories/section-80g-tax-rules-charity-donations-india"
+                className="self-start inline-flex items-center gap-2 bg-[#042825] hover:bg-teal-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow"
+              >
+                Read Tax Rules &rarr;
               </Link>
             </div>
           </div>

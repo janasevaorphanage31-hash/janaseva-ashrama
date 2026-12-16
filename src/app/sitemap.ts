@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/orphanage-bangalore", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/impact", priority: 0.95, changeFrequency: "daily" as const },
     { path: "/stories/sponsor-meals-orphanage-bangalore-guide", priority: 0.95, changeFrequency: "weekly" as const },
+    { path: "/stories/section-80g-tax-rules-charity-donations-india", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/story", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/stories", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/today", priority: 0.9, changeFrequency: "daily" as const },

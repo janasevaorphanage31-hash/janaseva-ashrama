@@ -56,3 +56,30 @@ test("GEO / AI discovery artifacts reflect 2026-12-16 update and verified helpli
   assert.match(llms, /99803 59595/);
   assert.doesNotMatch(llmsFull, /04:00 AM\s*–\s*04:30 PM/);
 });
+
+test("published Section 80G tax rules story is wired into sitemap, blog hub, and all 6 media assets", () => {
+  const storyPage = readFile("src/app/stories/section-80g-tax-rules-charity-donations-india/page.tsx");
+  const sitemap = readFile("src/app/sitemap.ts");
+  const blogPage = readFile("src/app/blog/page.tsx");
+  const storiesPage = readFile("src/app/stories/page.tsx");
+
+  assert.match(storyPage, /"@type":\s*"BlogPosting"/);
+  assert.match(storyPage, /"@type":\s*"FAQPage"/);
+  assert.match(sitemap, /\/stories\/section-80g-tax-rules-charity-donations-india/);
+  assert.match(blogPage, /\/stories\/section-80g-tax-rules-charity-donations-india/);
+  assert.match(storiesPage, /\/stories\/section-80g-tax-rules-charity-donations-india/);
+
+  for (const imgName of [
+    "section-80g-charity-tax-deduction-india.webp",
+    "section-80g-old-vs-new-tax-regime.avif",
+    "section-80g-2000-cash-limit-upi.avif",
+    "form-10ac-10bd-10be-certificate.avif",
+    "80g-tax-savings-meal-calculation.avif",
+    "verify-80g-jj-act-ngo-bangalore.avif",
+  ]) {
+    assert.ok(
+      fs.existsSync(path.join(root, "public/media/stories/section-80g", imgName)),
+      `Missing public article image: ${imgName}`
+    );
+  }
+});

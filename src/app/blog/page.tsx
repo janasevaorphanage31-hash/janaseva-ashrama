@@ -42,6 +42,27 @@ export default function BlogIndexPage() {
         blogPost: [
           {
             "@type": "BlogPosting",
+            headline: "Section 80G Tax Rules for Charity Donations in India",
+            url: `${SITE.url}/stories/section-80g-tax-rules-charity-donations-india`,
+            image: `${SITE.url}/media/stories/section-80g/section-80g-charity-tax-deduction-india.webp`,
+            datePublished: "2026-12-16T09:00:00+05:30",
+            dateModified: "2026-12-16T09:00:00+05:30",
+            author: {
+              "@type": "Person",
+              "@id": `${SITE.url}/about/sunita-bai#person`,
+              name: "Sunita Bai",
+              jobTitle: "Head Caregiver & Matron",
+              url: `${SITE.url}/about/sunita-bai`,
+              worksFor: {
+                "@type": "Organization",
+                "@id": `${SITE.url}/#organization`,
+                name: SITE.name,
+                url: SITE.url,
+              },
+            },
+          },
+          {
+            "@type": "BlogPosting",
             headline: "How to Sponsor Meals (Annadana) & Donate to Orphanages in Bangalore (80G Tax Exemption Guide)",
             url: `${SITE.url}/stories/sponsor-meals-orphanage-bangalore-guide`,
             image: `${SITE.url}/media/hero-star-hearts.jpg`,
@@ -99,6 +120,39 @@ export default function BlogIndexPage() {
       <Section tone="cream" className="py-12">
         <Container className="max-w-5xl">
           {/* Featured Article Card */}
+          <div className="bg-white rounded-3xl p-6 md:p-8 border border-stone-200 shadow-sm mb-8">
+            <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
+              Tax &amp; Compliance · December 2026
+            </span>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-3">
+              <Link
+                href="/stories/section-80g-tax-rules-charity-donations-india"
+                className="hover:text-emerald-800 transition"
+              >
+                Section 80G Tax Rules for Charity Donations in India
+              </Link>
+            </h2>
+            <p className="text-stone-600 text-sm md:text-base leading-relaxed mb-6">
+              Learn how Old vs New Tax Regime rules, the ₹2,000 cash cap, Form 10AC, Form 10BD, and Form 10BE affect Section 80G tax deductions for charity donations and orphanage meal sponsorships.
+            </p>
+            <div className="flex items-center justify-between pt-4 border-t border-stone-100 text-xs text-stone-500">
+              <span>
+                By{" "}
+                <Link href="/about/sunita-bai" className="font-semibold text-stone-700 hover:text-emerald-800 underline underline-offset-2">
+                  Sunita Bai, Head Caregiver
+                </Link>{" "}
+                · 8 min read
+              </span>
+              <Link
+                href="/stories/section-80g-tax-rules-charity-donations-india"
+                className="font-bold text-emerald-800 hover:text-emerald-950 flex items-center gap-1"
+              >
+                Read Tax Rules &rarr;
+              </Link>
+            </div>
+          </div>
+
+          {/* Featured Annadana Guide Card */}
           <div className="bg-white rounded-3xl p-6 md:p-8 border border-stone-200 shadow-sm mb-10">
             <span className="inline-block px-3 py-1 bg-amber-400 text-stone-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
               Featured 2026 Comprehensive Guide
