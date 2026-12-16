@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy · Janaseva Ashrama Bangalore",
   description:
-    "Official Privacy Policy of Janaseva Ashrama Charitable Trust. Learn how we collect, process, and protect donor data in compliance with Indian IT Act, DPDPA 2023, and payment security standards.",
+    "Official Privacy Policy of Janaseva Ashrama Charitable Trust under India's IT Act & DPDPA 2023—how we protect donor and payment records.",
   alternates: {
     canonical: `${SITE.url}/privacy-policy`,
   },

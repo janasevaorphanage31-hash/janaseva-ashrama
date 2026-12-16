@@ -8,9 +8,9 @@ import { JsonLdScript, SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Make a Day Matter · Occasion Giving · Janaseva Ashrama Bangalore",
+  title: "Make a Day Matter · Occasion Seva | Janaseva Ashrama",
   description:
-    "Turn your birthday, anniversary, first salary, or memorial day into wholesome daily meals and learning support for children at Janaseva Ashrama. Form 10AC 80G tax benefit.",
+    "Turn birthdays, anniversaries, or memorial days into hot daily meals & school support for 25 boys at Janaseva Ashrama with Form 10AC 80G tax benefit.",
   alternates: {
     canonical: `${SITE.url}/make-a-day-matter`,
   },

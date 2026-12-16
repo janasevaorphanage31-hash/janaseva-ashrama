@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact Us · Janaseva Ashrama Bangalore",
   description:
-    "Reach Janaseva Ashrama in Turahalli, Subramanyapura, Bengaluru. Call, WhatsApp, email, or visit our residential children's home. Form 10AC 80G tax exemption support.",
+    "Contact Janaseva Ashrama in Turahalli, Bengaluru. Call, WhatsApp, email, or visit our children's home for meals & 80G tax receipts.",
   alternates: {
     canonical: `${SITE.url}/contact`,
   },

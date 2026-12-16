@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Community Fundraising Campaigns · Janaseva Ashrama Bangalore",
   description:
-    "Start or support verified community fundraising campaigns for Janaseva Ashrama. Transparent allocation for child nourishment, education, and healthcare with 80G tax benefit.",
+    "Start or support verified community campaigns for Janaseva Ashrama. Direct child meal, schooling & health support with Form 10AC 80G tax benefit.",
   alternates: {
     canonical: `${SITE.url}/campaigns`,
   },

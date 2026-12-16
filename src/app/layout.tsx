@@ -15,11 +15,11 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Janaseva Ashrama: Orphanage in Bangalore | 80G Tax Exemption",
-    template: "%s · Janaseva Ashrama Bangalore",
+    default: "Janaseva Ashrama: Orphanage in Bangalore | 80G NGO",
+    template: "%s",
   },
   description:
-    "Official website of Janaseva Ashrama, Bangalore. Supporting 25 resident boys with meals, education, and shelter. 80G tax exemption & JJ Act KA18CH0242 registered.",
+    "Official site of Janaseva Ashrama, Bengaluru. Caring for 25 orphaned boys with meals, schooling & shelter. 80G tax-exempt & JJ Act KA18CH0242 registered.",
   keywords: [
     "janaseva ashrama",
     "janaseva ashrama bangalore",
@@ -82,9 +82,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE.url,
     siteName: SITE.name,
-    title: "Janaseva Ashrama: Orphanage in Bangalore | 80G Tax Exemption",
+    title: "Janaseva Ashrama: Orphanage in Bangalore | 80G NGO",
     description:
-      "Caring for 25 resident children with daily nutritious meals, schooling, and shelter in Bengaluru. 100% direct allocation under JJ Act KA18CH0242 and 80G tax benefit.",
+      "Caring for 25 resident boys with daily meals, schooling, and shelter in Bengaluru. Verified JJ Act KA18CH0242 & Form 10AC 80G tax benefit.",
     images: [
       {
         url: `${SITE.url}/media/hero-star-hearts.jpg`,
@@ -173,7 +173,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name: "Bengaluru, Karnataka, India",
         },
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-12-05T18:45:00+05:30",
+        dateModified: "2026-12-16T12:00:00+05:30",
         sameAs: [
           SITE.mapsUrl,
           SITE.mapsCidUrl,
@@ -346,7 +346,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         name: SITE.name,
         alternateName: ["Janaseva Orphanage", "Janaseva Ashrama Bangalore"],
         image: `${SITE.url}/media/hero-star-hearts.jpg`,
-        dateModified: "2026-12-01T18:00:00+05:30",
+        dateModified: "2026-12-16T12:00:00+05:30",
         publisher: { "@id": `${SITE.url}/#organization` },
         potentialAction: {
           "@type": "SearchAction",

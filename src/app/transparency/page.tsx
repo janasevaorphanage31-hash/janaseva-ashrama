@@ -9,9 +9,9 @@ import { getDocuments } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Transparency & Financial Governance · Janaseva Ashrama Bangalore",
+  title: "Transparency & Governance | Janaseva Ashrama Bangalore",
   description:
-    "Explore official registration certificates, Form 10AC 80G tax approvals, trust deeds, annual reports, and transparent financial governance policies of Janaseva Ashrama.",
+    "Verify official JJ Act certificates, Form 10AC 80G tax approvals, Section 12AA orders, trust deeds & financial governance at Janaseva Ashrama Bengaluru.",
   alternates: {
     canonical: `${SITE.url}/transparency`,
   },

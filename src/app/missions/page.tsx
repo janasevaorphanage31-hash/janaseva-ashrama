@@ -8,7 +8,7 @@ import { getMissions } from "@/lib/content";
 import { formatINR, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Impact Missions · Community Challenges & Collective Goals · Janaseva Ashrama",
+  title: "Impact Missions & Collective Seva | Janaseva Ashrama",
   description:
     "Support verified collective impact missions like meal sponsorship challenges and educational supply drives for 25 boys in Bangalore.",
   alternates: {

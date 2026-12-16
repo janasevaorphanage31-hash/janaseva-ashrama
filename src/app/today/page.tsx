@@ -7,7 +7,7 @@ import { getTodayUpdates } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Today at Janaseva · Daily Needs & Live Updates · Janaseva Ashrama",
+  title: "Today at Janaseva · Daily Needs | Janaseva Ashrama",
   description:
     "Real-time daily updates, immediate shelter needs, and today's urgent grocery and care requirements at Janaseva Ashrama Bangalore.",
   alternates: {

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Official Supporter Form | Sponsor Food, Clothes & Education",
   description:
-    "Official Supporter Form of Janaseva Ashrama (Makkala Ashraya Kendra). Sponsor one-day food for all 25 children, one month meals, clothing sets, or schooling. 100% verified allocation with Form 10AC 80G tax exemption (AABTJ7431MF20231) and JJ Act registration.",
+    "Official Supporter Form for Janaseva Ashrama Bengaluru. Sponsor daily food, clothing sets, or schooling for 25 boys with Form 10AC 80G tax exemption.",
   keywords: [
     "supporter form janaseva ashrama",
     "makkala ashraya kendra bangalore",

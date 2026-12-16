@@ -7,9 +7,9 @@ import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Donate to Janaseva Ashrama | 80G Tax Exemption | 25 Resident Boys Bangalore",
+  title: "Donate to Janaseva Ashrama Bangalore | 80G Tax Exemption",
   description:
-    "Direct online donation to Janaseva Ashrama, Bengaluru. ₹500 feeds a child for a week. 100% Tax Deductible under Section 80G Form 10AC. Instant UPI & WhatsApp receipt.",
+    "Donate online to Janaseva Ashrama Bengaluru. ₹500 feeds a child for a week. 50% Section 80G Form 10AC tax deduction with instant UPI & WhatsApp receipt.",
   keywords: [
     "donate to orphanage bangalore",
     "janaseva ashrama donate",
@@ -139,6 +139,19 @@ export default function DonatePage() {
           },
         ],
       },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How much does it cost to feed 25 children at Janaseva Ashrama and do donations get 80G tax benefit?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `A hot satvik meal starts at ₹101, morning breakfast for all 25 boys costs ₹1,500, festive 25-boy lunch with sweet payasam is ₹2,500, and complete 24-hour 4-meal Annadana is ₹4,500. All online and Axis Bank transfers (${SITE.bankDetails.upiId}) qualify for 50% deduction under Form 10AC Section 80G.`,
+            },
+          },
+        ],
+      },
     ],
   };
 
@@ -148,6 +161,17 @@ export default function DonatePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <header className="mx-auto max-w-5xl text-center mb-4 sm:mb-6 px-2">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-teal-900/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-900">
+          Govt JJ Act KA18CH0242 · Section 80G Form 10AC
+        </p>
+        <h1 className="mt-2 font-display text-2xl sm:text-4xl font-black text-[#042825] tracking-tight">
+          Donate Online to Janaseva Ashrama Bangalore
+        </h1>
+        <p className="speakable-summary mt-1.5 max-w-2xl mx-auto text-xs sm:text-sm text-teal-950/80 font-medium">
+          Sponsor hot satvik Annadana meals, milk, and school kits for 25 resident boys in Turahalli with instant 80G tax receipts.
+        </p>
+      </header>
       <Suspense
         fallback={
           <div className="mx-auto max-w-md p-12 text-center text-teal-950 font-bold">

@@ -5,9 +5,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE, BANK_DETAILS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "How to Sponsor Meals & Donate to Orphanages in Bangalore (2026 Guide) · 80G Tax Exemption",
+  title: "Sponsor Meals at Orphanages in Bangalore | 2026 80G Guide",
   description:
-    "Comprehensive guide to sponsoring hot meals (Annadana) and supporting verified orphanages in Bangalore. Learn about JJ Act KA18CH0242 registration, 80G Form 10AC tax benefits, visiting guidelines, and cost breakdowns.",
+    "Guide to sponsoring Annadana meals at verified orphanages in Bangalore: JJ Act KA18CH0242 checks, 80G Form 10AC tax benefits, visiting hours & costs.",
   keywords: [
     "sponsor meals orphanage bangalore",
     "annadana donation bangalore",

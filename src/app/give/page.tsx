@@ -7,9 +7,9 @@ import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Quick Annadana & Tier Seva · Support 25 Resident Boys | Janaseva Ashrama",
+  title: "Quick Annadana Meals & Seva | Janaseva Ashrama Bangalore",
   description:
-    "Sponsor instant breakfast (₹1,500), hot lunch (₹2,500), full-day Annadana (₹4,500), or micro-seva from ₹11 for 25 orphaned boys in Bengaluru with 80G Form 10AC exemption.",
+    "Sponsor breakfast (₹1,500), lunch (₹2,500), full-day Annadana (₹4,500), or milk from ₹11 for 25 boys in Bengaluru with 80G Form 10AC tax receipts.",
   keywords: [
     "donate to orphanage bangalore",
     "janaseva ashrama donate",
@@ -102,6 +102,19 @@ export default function GivePage() {
           },
         ],
       },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What can my online donation sponsor for Janaseva Ashrama boys today?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Even ₹51 serves warm breakfast or ₹101 serves a full satvik lunch; ₹700 books a 25-boy personalized WhatsApp birthday song; ₹1,500 feeds all 25 boys breakfast; ₹4,500 covers all 4 meals for a full day. Every verified payment earns an instant Form 10AC Section 80G tax deduction receipt.",
+            },
+          },
+        ],
+      },
     ],
   };
 
@@ -111,6 +124,17 @@ export default function GivePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <header className="mx-auto max-w-5xl text-center mb-4 sm:mb-6 px-2">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-teal-900/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-900">
+          Direct Kitchen &amp; Child Welfare Seva · 80G Exempt
+        </p>
+        <h1 className="mt-2 font-display text-2xl sm:text-4xl font-black text-[#042825] tracking-tight">
+          Quick Annadana &amp; Tier Seva for 25 Resident Boys
+        </h1>
+        <p className="speakable-summary mt-1.5 max-w-2xl mx-auto text-xs sm:text-sm text-teal-950/80 font-medium">
+          Choose direct daily meals, milk, or Vidya kits from ₹11 to ₹4,500 at Janaseva Ashrama Bengaluru with instant 80G receipt.
+        </p>
+      </header>
       <Suspense
         fallback={
           <div className="mx-auto max-w-md p-12 text-center text-teal-950 font-bold">

@@ -30,6 +30,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     "PerplexityBot",
     "ClaudeBot",
     "Claude-SearchBot",
+    "Claude-User",
+    "Perplexity-User",
     "Applebot",
     "Applebot-Extended",
     "Amazonbot",

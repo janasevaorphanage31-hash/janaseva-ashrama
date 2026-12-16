@@ -7,7 +7,7 @@ import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Give Your Skill · Skill-Based Volunteering · Janaseva Ashrama Bangalore",
+  title: "Skill-Based Volunteering | Janaseva Ashrama Bangalore",
   description:
     "Share your professional expertise with resident children at Janaseva Ashrama. Teaching, coding, arts, photography, healthcare, and mentoring.",
   alternates: {

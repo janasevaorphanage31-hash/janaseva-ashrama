@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { MetaAdsDonateComponent } from "@/components/MetaAdsDonateComponent";
 
 export const metadata: Metadata = {
-  title: "Complete Your Donation | Janaseva Ashrama Bangalore | 80G Tax Exemption",
-  description: "Direct online donation for 25 resident boys at Janaseva Ashrama Bengaluru. 100% Tax Deductible under Section 80G Form 10AC. Instant UPI & WhatsApp receipt.",
+  title: "Complete Donation | Janaseva Ashrama Bangalore",
+  description: "Complete your donation for 25 resident boys at Janaseva Ashrama Bengaluru. 80G Form 10AC tax exemption with instant UPI & WhatsApp receipt.",
   robots: { index: false },
 };
 

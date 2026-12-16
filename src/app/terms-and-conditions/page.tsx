@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms and Conditions · Janaseva Ashrama Bangalore",
   description:
-    "Official Terms and Conditions for Janaseva Ashrama Charitable Trust. Understand our voluntary donation policies, 80G tax receipt rules, refund policy, and child safeguarding standards.",
+    "Official Terms and Conditions for Janaseva Ashrama: voluntary donations, 80G tax receipt rules, refund policy & child safeguarding standards.",
   alternates: {
     canonical: `${SITE.url}/terms-and-conditions`,
   },

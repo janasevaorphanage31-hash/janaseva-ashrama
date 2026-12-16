@@ -6,6 +6,7 @@ import { AshramaMapEmbed } from "@/components/AshramaMapEmbed";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BANGALORE_LOCALITIES } from "@/lib/locations-data";
 import { SITE } from "@/lib/site";
+import { formatSeoDescription, formatSeoTitle } from "@/lib/seo-schema";
 
 interface PageProps {
   params: Promise<{ locality: string }>;
@@ -28,8 +29,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `Orphanage near ${loc.name}, Bangalore (${loc.distanceKm}) · Janaseva Ashrama`;
-  const description = `Looking for an orphanage or children's home near ${loc.name}, Bangalore? Janaseva Ashrama in Turahalli is ${loc.distanceKm} away (${loc.travelTimeMin}). Sponsor hot meals (Annadana), celebrate birthdays with 25 boys, and claim 50% 80G tax benefits.`;
+  const locationPhrase = /bangalore|bengaluru/i.test(loc.name) ? loc.name : `${loc.name}, Bangalore`;
+  const title = formatSeoTitle(`Orphanage Near ${locationPhrase} | Janaseva Ashrama`, 62);
+  const description = formatSeoDescription(
+    `Orphanage near ${locationPhrase} (${loc.distanceKm} from Turahalli). Sponsor Annadana meals, celebrate birthdays with 25 boys & claim 80G tax benefit.`
+  );
 
   return {
     title,

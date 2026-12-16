@@ -7,7 +7,7 @@ import { getImpactWall } from "@/lib/content";
 import { formatINR, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Live Impact Wall · Verified Community Impact · Janaseva Ashrama",
+  title: "Live Impact Wall & Verified Giving | Janaseva Ashrama",
   description:
     "A transparent, collective view of verified contributions at Janaseva Ashrama without competitive leaderboards or private donor data.",
   alternates: {

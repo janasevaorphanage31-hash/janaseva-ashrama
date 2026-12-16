@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { INTERESTS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Janaseva Crew · Volunteer Your Skills · Janaseva Ashrama Bangalore",
+  title: "Janaseva Crew · Volunteer in Bangalore | Janaseva Ashrama",
   description:
     "Join the Janaseva Crew. Contribute your teaching, technology, design, photography, or mentoring skills to enrich the lives of 25 resident boys in Bengaluru.",
   alternates: {

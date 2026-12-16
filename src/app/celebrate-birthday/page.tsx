@@ -6,11 +6,16 @@ import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
+import {
+  buildWishVideoObjectsJsonLd,
+  OFFER_PRICE_VALID_UNTIL,
+  OFFER_VALID_FROM,
+} from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Celebrate Birthday at Orphanage in Bangalore - Janaseva Ashrama",
+  title: "Celebrate Birthday at Orphanage Bangalore | Janaseva Ashrama",
   description:
-    "Make your birthday unforgettable. Sponsor a wholesome feast for 25 children or visit Janaseva Ashrama orphanage in Turahalli, Subramanyapura, Bangalore to celebrate in person. Form 10AC 80G tax benefit.",
+    "Celebrate your birthday with 25 boys at Janaseva Ashrama, Turahalli, Bengaluru. Sponsor a feast or birthday song video with Form 10AC 80G tax benefit.",
   keywords: [
     "celebrate birthday at orphanage bangalore",
     "birthday celebration in anathashrama bangalore",
@@ -140,6 +145,8 @@ export default async function CelebrateBirthdayPage() {
             name: "WhatsApp Video Song & Ayu Suktam Blessing",
             price: "700",
             priceCurrency: "INR",
+            validFrom: OFFER_VALID_FROM,
+            priceValidUntil: OFFER_PRICE_VALID_UNTIL,
             availability: "https://schema.org/InStock",
             url: `${SITE.url}/celebrate-birthday`,
           },
@@ -148,6 +155,8 @@ export default async function CelebrateBirthdayPage() {
             name: "Birthday Cake Cutting & Singing Blessing",
             price: "1500",
             priceCurrency: "INR",
+            validFrom: OFFER_VALID_FROM,
+            priceValidUntil: OFFER_PRICE_VALID_UNTIL,
             availability: "https://schema.org/InStock",
             url: `${SITE.url}/celebrate-birthday`,
           },
@@ -156,6 +165,8 @@ export default async function CelebrateBirthdayPage() {
             name: "Birthday Vidya Daan (School Kits Gift)",
             price: "2100",
             priceCurrency: "INR",
+            validFrom: OFFER_VALID_FROM,
+            priceValidUntil: OFFER_PRICE_VALID_UNTIL,
             availability: "https://schema.org/InStock",
             url: `${SITE.url}/celebrate-birthday`,
           },
@@ -164,6 +175,8 @@ export default async function CelebrateBirthdayPage() {
             name: "Evening Snacks, Fruit Baskets & Badam Milk",
             price: "2501",
             priceCurrency: "INR",
+            validFrom: OFFER_VALID_FROM,
+            priceValidUntil: OFFER_PRICE_VALID_UNTIL,
             availability: "https://schema.org/InStock",
             url: `${SITE.url}/celebrate-birthday`,
           },
@@ -172,6 +185,8 @@ export default async function CelebrateBirthdayPage() {
             name: "Special Non-Veg Feast (Chicken Biryani, Kabab & Egg)",
             price: "7500",
             priceCurrency: "INR",
+            validFrom: OFFER_VALID_FROM,
+            priceValidUntil: OFFER_PRICE_VALID_UNTIL,
             availability: "https://schema.org/InStock",
             url: `${SITE.url}/celebrate-birthday`,
           },
@@ -180,6 +195,8 @@ export default async function CelebrateBirthdayPage() {
             name: "Complete 24-Hour Birthday Annadana Sponsorship",
             price: "7501",
             priceCurrency: "INR",
+            validFrom: OFFER_VALID_FROM,
+            priceValidUntil: OFFER_PRICE_VALID_UNTIL,
             availability: "https://schema.org/InStock",
             url: `${SITE.url}/celebrate-birthday`,
           },
@@ -213,6 +230,11 @@ export default async function CelebrateBirthdayPage() {
           },
         })),
       },
+      ...buildWishVideoObjectsJsonLd(
+        siteContent.wishVideos,
+        `${SITE.url}/celebrate-birthday`,
+        `${SITE.url}/celebrate-birthday#webpage`
+      ),
     ],
   };
 

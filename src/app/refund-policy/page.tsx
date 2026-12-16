@@ -5,9 +5,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Refund and Cancellation Policy · Janaseva Ashrama Bangalore",
+  title: "Refund & Cancellation Policy | Janaseva Ashrama",
   description:
-    "Official Refund, Return and Cancellation Policy for Janaseva Ashrama Charitable Trust. Clear guidelines on donations, accidental duplicate transactions, and payment resolution.",
+    "Official Refund & Cancellation Policy for Janaseva Ashrama Charitable Trust covering voluntary donations and duplicate payment resolution.",
   alternates: {
     canonical: `${SITE.url}/refund-policy`,
   },

@@ -3,11 +3,13 @@ import { Container, PageHero, Section } from "@/components/ui";
 import { CelebrateBirthdayClient } from "@/components/CelebrateBirthdayClient";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE } from "@/lib/site";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { buildWishVideoObjectsJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Special Day Celebration in Ashrama - Birthday, Anniversary & Memorial Seva | Bangalore",
+  title: "Birthday, Anniversary & Memorial Seva | Janaseva Ashrama",
   description:
-    "Celebrate your special day with 25 resident children at Janaseva Ashrama, Turahalli, Subramanyapura, Bengaluru. Sponsor a birthday feast, wedding anniversary meal, or memorial payasam seva. Form 10AC 80G tax benefit.",
+    "Celebrate birthdays, anniversaries, or memorial days with 25 boys at Janaseva Ashrama in Bengaluru. Book visits or Annadana meals with 80G tax benefit.",
   keywords: [
     "special day celebration in ashrama bangalore",
     "celebrate birthday in ashrama bangalore",
@@ -57,9 +59,14 @@ export default async function CelebrateSpecialDayPage() {
         "@type": "WebPage",
         "@id": `${SITE.url}/celebrate-special-day#webpage`,
         url: `${SITE.url}/celebrate-special-day`,
-        name: "Special Day Celebration in Ashrama - Birthday, Anniversary & Memorial Seva | Bangalore",
+        name: "Birthday, Anniversary & Memorial Seva | Janaseva Ashrama",
         description:
           "Celebrate birthdays, wedding anniversaries, or memorial days with 25 boys at Janaseva Ashrama in Bengaluru with Form 10AC 80G tax exemption.",
+        inLanguage: "en-IN",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
       },
       {
         "@type": "Service",
@@ -74,6 +81,24 @@ export default async function CelebrateSpecialDayPage() {
           { "@type": "ListItem", position: 2, name: "Special Day Seva", item: `${SITE.url}/celebrate-special-day` },
         ],
       },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How can I sponsor a birthday, anniversary, or memorial feast at Janaseva Ashrama?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Choose a celebration package starting at ₹700 for a personalized 25-boy prayer and song video or ₹1,500–₹7,501 for cake cutting, school kits, or full-day Annadana meals. You can visit daily between 10:00 AM and 6:00 PM or celebrate remotely with instant Form 10AC 80G tax receipts.",
+            },
+          },
+        ],
+      },
+      ...buildWishVideoObjectsJsonLd(
+        siteContent.wishVideos,
+        `${SITE.url}/celebrate-special-day`,
+        `${SITE.url}/celebrate-special-day#webpage`
+      ),
     ],
   };
 
@@ -91,8 +116,18 @@ export default async function CelebrateSpecialDayPage() {
       />
 
       <Section className="py-10">
-        <Container>
-          <CelebrateBirthdayClient content={siteContent} wishVideos={siteContent.wishVideos} />
+        <Container className="space-y-8">
+          <AioAnswerCapsule
+            id="special-day-quick-answer"
+            eyebrow="Special Day Seva · Turahalli, Bengaluru"
+            question="How can I sponsor a birthday, anniversary, or memorial feast at Janaseva Ashrama?"
+            answer="Choose a celebration package starting at ₹700 for a personalized 25-boy prayer and song video or ₹1,500–₹7,501 for cake cutting, school kits, or full-day Annadana meals. You can visit daily between 10:00 AM and 6:00 PM or celebrate remotely with instant Form 10AC 80G tax receipts."
+            primaryCta={{ label: "Select Celebration Option ↓", href: "#special-day-packages" }}
+            secondaryCta={{ label: "Donate General Annadana →", href: "/donate" }}
+          />
+          <div id="special-day-packages">
+            <CelebrateBirthdayClient content={siteContent} wishVideos={siteContent.wishVideos} />
+          </div>
         </Container>
       </Section>
     </div>

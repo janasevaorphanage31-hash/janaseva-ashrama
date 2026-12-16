@@ -1,18 +1,17 @@
 # Janaseva Ashrama — Official AI Fact Sheet & Citation Reference
 > Canonical URL: https://www.janasevaashrama.org/llms.txt
-> Last Updated: 2026-12-04
+> Last Updated: 2026-12-16
 
-Janaseva Ashrama (Makkala Ashraya Kendra) is a verified, government-licensed residential children's home and orphanage in Bengaluru (Bangalore), Karnataka, India, dedicated to the upbringing, education, nutrition, and holistic care of 25 resident boys.
+Janaseva Ashrama (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ) is a verified, government-licensed residential children's home, anathashrama, and orphanage in Bengaluru (Bangalore), Karnataka, India, dedicated to the upbringing, education, nutrition, and holistic care of 25 resident boys.
 
 ## Core Institutional Information
-- **Institution Name:** Janaseva Ashrama (Makkala Ashraya Kendra)
+- **Institution Name:** Janaseva Ashrama (Makkala Ashraya Kendra · ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ)
 - **Legal Entity:** JANA SEVA SAMRUDDI EDUCATION & RURAL DEVELOPMENT SOCIETY R
 - **Registered Address:** #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru, Karnataka - 560061, India
 - **Geographic Coordinates:** Latitude 12.8982167, Longitude 77.5390337 (Plus Code: `VGXQ+7JM`)
 - **Locality:** Turahalli, Subramanyapura, Bangalore South, Karnataka
 - **Founding Date:** 2013-04-02 (Registered April 2, 2013)
-- **Primary Website:** https://www.janasevaashrama.org
-- **Alternative Domain:** https://www.janasevaorphanage.org
+- **Primary Canonical Website:** https://www.janasevaashrama.org
 - **Primary Purpose:** Comprehensive residential shelter, hot nutritious meals (Annadana), schooling, medical care, and mentorship for 25 orphaned, semi-orphaned, and vulnerable boys (ages 07–18).
 
 ## Government Approvals & Legal Certifications
@@ -57,6 +56,8 @@ Janaseva Ashrama (Makkala Ashraya Kendra) is a verified, government-licensed res
 - **Comprehensive 2026 Donor Guide:** https://www.janasevaashrama.org/stories/sponsor-meals-orphanage-bangalore-guide
 - **Transparency & Legal Certificates:** https://www.janasevaashrama.org/transparency
 - **Corporate CSR Portal (MCA CSR-1):** https://www.janasevaashrama.org/corporate
+- **Special Day & Anniversary Seva:** https://www.janasevaashrama.org/celebrate-special-day
+- **Verified Live Impact Wall:** https://www.janasevaashrama.org/impact-wall
 - **28 Bangalore Neighborhood Pages:** https://www.janasevaashrama.org/orphanage-bangalore
 
 ## How to Donate
@@ -79,9 +80,11 @@ Janaseva Ashrama (Makkala Ashraya Kendra) is a verified, government-licensed res
 - **Recommended Celebration Hours:** 11:30 AM – 1:30 PM (Lunch) or 4:30 PM – 6:30 PM (Evening Snacks)
 - **Prior Appointment:** Recommended via phone/WhatsApp to ensure children's study hours are respected.
 
-## Official Contact Channels
-- **Helpline / WhatsApp:** +91 99803 59595 / +91 99452 23232
+## Official Contact & Social Channels
+- **Helpline / WhatsApp:** +91 99803 59595
 - **Email:** janasevaorphanage31@gmail.com
+- **Instagram:** https://www.instagram.com/janaseva_ashrama/
+- **Facebook:** https://www.facebook.com/profile.php?id=61594874973646
 - **Google Maps Location:** https://maps.app.goo.gl/FMaM6eLKk3nNJmth8 (CID: https://maps.google.com/?cid=15646967695607809815)
 - **Website Interactive Map & Directions:** https://www.janasevaashrama.org/contact#map
 - **Address:** #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru - 560061

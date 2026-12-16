@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Blog & Donor Insights · Janaseva Ashrama Bangalore",
   description:
-    "Authoritative articles, donor guides, and community impact reports on child care, 80G tax benefits, Annadana meal sponsorship, and charity transparency in Bengaluru.",
+    "Donor guides and impact reports on child welfare, 80G tax benefits, Annadana meal sponsorship & transparency at Janaseva Ashrama Bengaluru.",
   alternates: {
     canonical: `${SITE.url}/blog`,
   },

@@ -9,9 +9,9 @@ import { BANGALORE_LOCALITIES } from "@/lib/locations-data";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Orphanage in Bangalore | Janaseva Ashrama (Turahalli, South Bangalore)",
+  title: "Orphanage in Bangalore | Janaseva Ashrama (Turahalli)",
   description:
-    "Verified government-registered orphanage and children's home in Bangalore (JJ Act KA18CH0242). Nurturing 25 resident boys with meals, schooling, shelter & 80G tax exemption. Serving all South Bangalore localities.",
+    "Govt JJ Act (KA18CH0242) registered orphanage in Bangalore nurturing 25 boys with daily meals, schooling & shelter. Form 10AC 80G tax-exempt NGO.",
   keywords: [
     "orphanage in bangalore",
     "orphanage near me bangalore",

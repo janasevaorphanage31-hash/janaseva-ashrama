@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sunita Bai — Head Caregiver & Matron | Janaseva Ashrama Bangalore",
+  title: "Sunita Bai, Head Caregiver | Janaseva Ashrama Bangalore",
   description:
-    "Meet Sunita Bai, Head Caregiver & Matron at Janaseva Ashrama (Makkala Ashraya Kendra) in Turahalli, Bengaluru. Over 10 years of dedicated daily child care, nutrition planning, and safeguarding for 25 resident boys.",
+    "Meet Sunita Bai, Head Caregiver & Matron at Janaseva Ashrama in Turahalli, Bengaluru. Over 10 years of daily child care & nutrition for 25 resident boys.",
   alternates: {
     canonical: `${SITE.url}/about/sunita-bai`,
   },

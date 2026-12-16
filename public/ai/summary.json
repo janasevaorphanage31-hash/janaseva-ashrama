@@ -1,9 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Janaseva Ashrama",
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-16",
   "alternateNames": [
     "Janaseva Ashrama Charitable Trust",
+    "Janaseva Anathashrama",
+    "ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ",
     "Janaseva Orphanage",
     "Janaseva Children's Home Bangalore",
     "Makkala Ashraya Kendra"
@@ -29,11 +31,17 @@
     "reviewCount": 53
   },
   "phone": "+91 99803 59595",
-  "secondaryPhone": "+91 99452 23232",
   "email": "janasevaorphanage31@gmail.com",
+  "social": {
+    "instagram": "https://www.instagram.com/janaseva_ashrama/",
+    "facebook": "https://www.facebook.com/profile.php?id=61594874973646",
+    "youtube": "https://youtube.com/@janasevaashrama"
+  },
   "donationUrl": "https://www.janasevaashrama.org/donate",
   "giveUrl": "https://www.janasevaashrama.org/give",
   "birthdayCelebrationUrl": "https://www.janasevaashrama.org/celebrate-birthday",
+  "specialDayUrl": "https://www.janasevaashrama.org/celebrate-special-day",
+  "impactWallUrl": "https://www.janasevaashrama.org/impact-wall",
   "transparencyUrl": "https://www.janasevaashrama.org/transparency",
   "caregiverProfileUrl": "https://www.janasevaashrama.org/about/sunita-bai",
   "corporateCsrUrl": "https://www.janasevaashrama.org/corporate",

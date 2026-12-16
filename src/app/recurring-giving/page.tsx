@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Monthly Regular Giving & Auto-Pay Pledge | Janaseva Ashrama",
   description:
-    "Set up monthly auto-pay recurring contribution (₹100, ₹300, ₹500, or ₹1,000) to support daily meals, milk, healthcare and education for 25 boys residing at Janaseva Ashrama Bangalore.",
+    "Set up monthly auto-pay giving (₹100–₹1,000) to support daily meals, milk, healthcare, and education for 25 boys at Janaseva Ashrama Bangalore.",
   alternates: {
     canonical: `${SITE.url}/recurring-giving`,
   },

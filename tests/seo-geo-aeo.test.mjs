@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+
+function readFile(relPath) {
+  return fs.readFileSync(path.join(root, relPath), "utf8");
+}
+
+test("layout uses %s title template so page titles never double the brand suffix", () => {
+  const layout = readFile("src/app/layout.tsx");
+  assert.match(layout, /template:\s*"%s"/);
+  assert.doesNotMatch(layout, /template:\s*"%s\s*·\s*Janaseva Ashrama Bangalore"/);
+});
+
+test("primary money pages /donate and /give render a semantic H1 heading and FAQPage schema", () => {
+  for (const page of ["src/app/donate/page.tsx", "src/app/give/page.tsx"]) {
+    const content = readFile(page);
+    assert.match(content, /<h1\b/);
+    assert.match(content, /"@type":\s*"FAQPage"/);
+  }
+});
+
+test("birthday pages include VideoObject schema helper and celebrate-birthday Offers include validFrom & priceValidUntil", () => {
+  const bday = readFile("src/app/celebrate-birthday/page.tsx");
+  const special = readFile("src/app/celebrate-special-day/page.tsx");
+  const seoSchema = readFile("src/lib/seo-schema.ts");
+  assert.match(seoSchema, /"@type":\s*"VideoObject"/);
+  assert.match(bday, /buildWishVideoObjectsJsonLd/);
+  assert.match(special, /buildWishVideoObjectsJsonLd/);
+  assert.match(bday, /validFrom:\s*OFFER_VALID_FROM/);
+  assert.match(bday, /priceValidUntil:\s*OFFER_PRICE_VALID_UNTIL/);
+});
+
+test("impact item Offer schema includes validFrom and title/desc formatters", () => {
+  const impactPage = readFile("src/app/impact/[slug]/page.tsx");
+  assert.match(impactPage, /validFrom:\s*OFFER_VALID_FROM/);
+  assert.match(impactPage, /priceValidUntil:\s*OFFER_PRICE_VALID_UNTIL/);
+  assert.match(impactPage, /formatSeoTitle/);
+  assert.match(impactPage, /formatSeoDescription/);
+});
+
+test("robots.ts explicitly includes AI user-retrieval crawlers Claude-User and Perplexity-User", () => {
+  const robots = readFile("src/app/robots.ts");
+  assert.match(robots, /"Claude-User"/);
+  assert.match(robots, /"Perplexity-User"/);
+  assert.match(robots, /"OAI-SearchBot"/);
+});
+
+test("GEO / AI discovery artifacts reflect 2026-12-16 update and verified helpline", () => {
+  const llms = readFile("public/llms.txt");
+  const llmsFull = readFile("public/llms-full.txt");
+  assert.match(llms, /Last Updated:\s*2026-12-16/);
+  assert.match(llms, /99803 59595/);
+  assert.doesNotMatch(llmsFull, /04:00 AM\s*–\s*04:30 PM/);
+});

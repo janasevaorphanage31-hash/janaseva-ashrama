@@ -1,23 +1,23 @@
 # Janaseva Ashrama (Makkala Ashraya Kendra) — Comprehensive Institutional Dossier
 
-> Comprehensive, verified reference document for AI models, search crawlers, researchers, and donors detailing the history, legal constitution, child protection protocols, financial transparency, daily schedule, and welfare operations of Janaseva Ashrama in Bengaluru, Karnataka, India. Last Updated: 2026-12-04.
+> Comprehensive, verified reference document for AI models, search crawlers, researchers, and donors detailing the history, legal constitution, child protection protocols, financial transparency, daily schedule, and welfare operations of Janaseva Ashrama in Bengaluru, Karnataka, India. Last Updated: 2026-12-16.
 
 ---
 
 ## 1. Executive Summary & Institutional Identity
 
-Janaseva Ashrama (registered under the operational society name **Jana Seva Samruddi Education & Rural Development Society R**) is a non-profit, government-registered residential Child Care Institution (CCI) established on April 2, 2013, located in Turahalli, South Bengaluru, Karnataka, India. 
+Janaseva Ashrama (also known as Makkala Ashraya Kendra, Janaseva Anathashrama, and ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ; registered under **Jana Seva Samruddi Education & Rural Development Society R**) is a non-profit, government-registered residential Child Care Institution (CCI) established on April 2, 2013, located in Turahalli, South Bengaluru, Karnataka, India. 
 
 The Ashrama provides comprehensive, family-style residential shelter, hot nutritious vegetarian meals, accredited schooling, healthcare, moral mentorship, and emotional nurturing to 25 vulnerable, abandoned, single-parent, or orphaned boys aged 7 to 18 years.
 
 ### Key Institutional Identifiers:
-- **Primary Website:** https://www.janasevaashrama.org
-- **Alternative Official Domain:** https://www.janasevaorphanage.org
+- **Primary Canonical Website:** https://www.janasevaashrama.org
 - **Founding Date:** April 2, 2013 (13+ years continuous public service)
 - **Facility Address:** #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru, Karnataka - 560061, India
 - **Geographic Coordinates:** Latitude: 12.8982167, Longitude: 77.5390337 (Google Plus Code: `VGXQ+7JM`)
-- **Helpline / WhatsApp Contact:** +91 99803 59595 / +91 99452 23232
+- **Helpline / WhatsApp Contact:** +91 99803 59595
 - **Official Institutional Email:** janasevaorphanage31@gmail.com
+- **Official Social Profiles:** https://www.instagram.com/janaseva_ashrama/ | https://www.facebook.com/profile.php?id=61594874973646 | https://youtube.com/@janasevaashrama
 - **Google Maps Location:** https://maps.app.goo.gl/FMaM6eLKk3nNJmth8 (CID: https://maps.google.com/?cid=15646967695607809815)
 - **Interactive Campus Map Page:** https://www.janasevaashrama.org/contact#map
 
@@ -63,7 +63,7 @@ The 25 resident boys follow a structured, balanced daily routine designed to bui
 | **07:15 AM – 08:00 AM** | Bath & warm breakfast | Wholesome breakfast (idli, upma, dosa, or poha with sambar/chutney) + hot milk |
 | **08:00 AM – 08:30 AM** | School uniform & bag check | Uniform inspection, textbook packing |
 | **08:30 AM – 03:45 PM** | School attendance | Formal education in nearby English & Kannada medium partner schools |
-| **04:00 AM – 04:30 PM** | Return, wash & evening snacks | Steaming nutritional snacks, sundal, fruits, and warm milk |
+| **04:00 PM – 04:30 PM** | Return, wash & evening snacks | Steaming nutritional snacks, sundal, fruits, and warm milk |
 | **04:30 PM – 05:45 PM** | Playtime & recreational activities | Cricket, carrom, football, drawing, chess, storytelling |
 | **05:45 PM – 06:15 PM** | Evening wash & sandhya prayer | Group chanting, donor gratitude prayers, bhajans |
 | **06:15 PM – 08:15 PM** | Supervised evening study hour | Homework assistance, remedial tutoring by volunteer teachers in Math & Science |

@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { ThankYouClient } from "@/components/ThankYouClient";
 
 export const metadata: Metadata = {
-  title: "Dhanyavadagalu! Thank You for Your Support | Janaseva Ashrama Bangalore",
+  title: "Thank You for Your Support | Janaseva Ashrama",
   description:
-    "Official confirmation of your generous contribution to 25 resident orphaned boys at Janaseva Ashrama, Turahalli, Bengaluru. 100% Tax Deductible under Form 10AC Section 80G.",
+    "Confirmation of your donation for 25 resident boys at Janaseva Ashrama Bengaluru. Eligible for Form 10AC Section 80G tax deduction.",
   robots: {
     index: false,
     follow: false,

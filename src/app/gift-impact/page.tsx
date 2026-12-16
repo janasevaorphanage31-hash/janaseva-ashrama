@@ -7,7 +7,7 @@ import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Gift an Impact · Dedicate Contributions as Gifts · Janaseva Ashrama",
+  title: "Gift an Impact · Donate in Honor | Janaseva Ashrama",
   description:
     "Gift wholesome meals, education kits, or healthcare support to children in the name of a loved one with personalized digital impact cards.",
   alternates: {

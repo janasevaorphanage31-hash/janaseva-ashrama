@@ -8,9 +8,9 @@ import { JsonLdScript, SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Volunteer in Bangalore - Give 2.5 Hours a Week | Janaseva Ashrama",
+  title: "Volunteer in Bangalore | Teach 25 Boys | Janaseva Ashrama",
   description:
-    "Give 2.5 hours a week on weekends to teach, mentor, or coach 25 orphaned boys at Janaseva Ashrama in Turahalli, Bangalore South. Earn a verified NGO certificate.",
+    "Give 2.5 hours a week on weekends to teach or mentor 25 boys at Janaseva Ashrama in Turahalli, South Bangalore. Earn a verified NGO certificate.",
   keywords: [
     "volunteer bangalore",
     "volunteer in orphanage bangalore",

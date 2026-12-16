@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 import { getImpactItem, getImpactItems } from "@/lib/content";
 import { ImpactDetailClient } from "@/components/ImpactDetailClient";
 import { SITE, formatINR } from "@/lib/site";
+import {
+  formatSeoDescription,
+  formatSeoTitle,
+  OFFER_PRICE_VALID_UNTIL,
+  OFFER_VALID_FROM,
+} from "@/lib/seo-schema";
 
 export async function generateMetadata({
   params,
@@ -11,17 +17,27 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = await getImpactItem(slug);
-  if (!item) return { title: "Impact Area Not Found" };
+  if (!item) return { title: "Impact Area Not Found | Janaseva Ashrama" };
+
+  const priceSuffix = ` (${formatINR(item.unitPrice)})`;
+  const fullCandidate = `${item.name}${priceSuffix} | Janaseva Ashrama`;
+  const seoTitle =
+    fullCandidate.length <= 62
+      ? fullCandidate
+      : formatSeoTitle(`${item.name}${priceSuffix} | Janaseva`, 62);
+  const seoDesc = formatSeoDescription(
+    `${item.description} Sponsor via Janaseva Ashrama Bangalore with instant 80G tax receipt.`
+  );
 
   return {
-    title: `${item.name} (${formatINR(item.unitPrice)}) | Janaseva Ashrama`,
-    description: `${item.description} Transparent, server-verified giving for Janaseva Ashrama.`,
+    title: seoTitle,
+    description: seoDesc,
     alternates: {
       canonical: `${SITE.url}/impact/${item.slug}`,
     },
     openGraph: {
-      title: `${item.name} - Janaseva Ashrama`,
-      description: item.description,
+      title: seoTitle,
+      description: seoDesc,
       url: `${SITE.url}/impact/${item.slug}`,
       images: item.imageUrl
         ? [{ url: item.imageUrl.startsWith("http") ? item.imageUrl : `${SITE.url}${item.imageUrl}` }]
@@ -68,7 +84,8 @@ export default async function ImpactDetailPage({
           url: `${SITE.url}/impact/${item.slug}`,
           price: item.unitPrice,
           priceCurrency: "INR",
-          priceValidUntil: "2027-12-31",
+          validFrom: OFFER_VALID_FROM,
+          priceValidUntil: OFFER_PRICE_VALID_UNTIL,
           availability: "https://schema.org/InStock",
           hasMerchantReturnPolicy: {
             "@type": "MerchantReturnPolicy",

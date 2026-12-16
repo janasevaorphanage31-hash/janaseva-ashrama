@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Janaseva Ashrama & Active Campus (Turahalli, Bengaluru)",
+  title: "About Janaseva Ashrama & Active Campus | Turahalli",
   description:
-    "About Janaseva Ashrama in Turahalli, Subramanyapura, Bengaluru 560061: Govt JJ Act registered (KA18CH0242) home for 25 resident boys (ages 7–18), daily schedule, visiting hours (10 AM–6 PM), 80G tax benefit, and future campus plan.",
+    "Janaseva Ashrama in Turahalli, Bengaluru 560061: Govt JJ Act (KA18CH0242) home for 25 resident boys, daily routine, 10 AM–6 PM visits & 80G tax benefit.",
   alternates: {
     canonical: `${SITE.url}/campus`,
   },

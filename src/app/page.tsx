@@ -17,10 +17,10 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Janaseva Ashrama: Verified Orphanage & 80G Charity NGO in Bangalore",
+    absolute: "Janaseva Ashrama: Verified Orphanage in Bangalore | 80G NGO",
   },
   description:
-    "Support 25 orphaned & vulnerable boys (ages 7–18) at Janaseva Ashrama, Turahalli, Bengaluru. Govt JJ Act (KA18CH0242) registered children's home offering Section 80G Form 10AC tax-exempt Annadana meals, birthday celebrations & school kits.",
+    "Support 25 orphaned boys at Janaseva Ashrama, Bengaluru. Govt JJ Act (KA18CH0242) home offering Section 80G Form 10AC Annadana meals, birthdays & schooling.",
   keywords: [
     "best ngo in bangalore",
     "verified orphanage in bangalore",
@@ -57,7 +57,7 @@ export default async function Home() {
         url: SITE.url,
         name: "Janaseva Ashrama: Orphanage & Children's Home in Bangalore | 80G Tax Exemption",
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-12-12T12:30:00+05:30",
+        dateModified: "2026-12-16T12:00:00+05:30",
         inLanguage: "en-IN",
         isPartOf: { "@id": `${SITE.url}/#website` },
         about: { "@id": `${SITE.url}/#organization` },

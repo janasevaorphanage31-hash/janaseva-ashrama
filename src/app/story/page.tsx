@@ -7,9 +7,9 @@ import { StorySection } from "@/components/sections/StorySection";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Story & Life at Janaseva Ashrama | Children's Home in Bangalore",
+  title: "Our Story & Life at Janaseva Ashrama Bangalore",
   description:
-    "Learn about the founding story, mission, and daily life of 25 resident boys at Janaseva Ashrama in Turahalli, Bengaluru. Daily Annadana, schooling, and unconditional love.",
+    "Discover the founding story and daily life of 25 resident boys at Janaseva Ashrama in Turahalli, Bengaluru—daily Annadana meals, schooling & warmth.",
   alternates: {
     canonical: `${SITE.url}/story`,
   },
