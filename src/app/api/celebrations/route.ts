@@ -121,6 +121,31 @@ export async function POST(req: Request) {
         })
         .returning();
 
+  if (!existingPending) {
+    try {
+      const { sendMetaCapiEvents } = await import("@/lib/meta-capi");
+      await sendMetaCapiEvents([
+        {
+          eventName: "Lead",
+          eventId: `lead_${booking.reference}`,
+          amountInr: booking.amount,
+          orderId: booking.reference,
+          contentName: `${occasion} - ${packageName}`,
+          contentType: "celebration_booking",
+          email: donorEmail || null,
+          phone: donorPhone,
+          name: donorName,
+          externalId: booking.reference,
+          clientIp: clientIp(req),
+          userAgent: req.headers.get("user-agent"),
+          eventSourceUrl: "https://www.janasevaashrama.org/celebrate-birthday",
+        },
+      ]);
+    } catch {
+      // Never block celebration booking on external analytics errors
+    }
+  }
+
   return NextResponse.json({
     ok: true,
     reference: booking.reference,

@@ -79,7 +79,7 @@ export interface GeneratedCampaign {
 }
 
 export const DEFAULT_MARKETING_CONFIG: MarketingConfig = {
-  metaPixelId: "2627567804376774",
+  metaPixelId: "1048447887552556",
   metaCapiToken: "",
   metaCapiTestEventCode: "",
   googleAdsCustomerId: "152-030-0931",

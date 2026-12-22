@@ -336,6 +336,7 @@ export function CelebrateBirthdayClient({
         content_name: `${occasion} - ${activePackage.name}`,
         lead_type: "Birthday Celebration Reservation",
         value: activePackage.price,
+        eventId: data?.booking?.reference ? `lead_${data.booking.reference}` : undefined,
       });
     } catch (err: any) {
       setBookingError(err.message || "Failed to submit reservation.");

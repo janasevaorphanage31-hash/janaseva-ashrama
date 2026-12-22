@@ -72,7 +72,7 @@ export function TrackingScripts({
 }: TrackingScriptsProps) {
   // Resolve configuration from props or public environment variables (strictly validated)
   const metaPixelId =
-    (propPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "2627567804376774").trim();
+    (propPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "1048447887552556").trim();
   const googleAdsId = normalizeGoogleTagId(
     propGoogleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || process.env.NEXT_PUBLIC_GTAG_ID || "",
   );

@@ -29,11 +29,13 @@ function ThankYouClientInner() {
         amount,
         paymentId: paymentId || undefined,
         orderId: orderId || undefined,
+        subscriptionId: subscriptionId || undefined,
         callerRef: callerRef || undefined,
         receiptId: receiptId || undefined,
+        mode: isDemo ? "demo" : "live",
       });
     }
-  }, [amount, paymentId, orderId, callerRef, receiptId]);
+  }, [amount, paymentId, orderId, subscriptionId, callerRef, receiptId, isDemo]);
 
   const shareText = `I just made a donation of ${formatINR(
     amount,

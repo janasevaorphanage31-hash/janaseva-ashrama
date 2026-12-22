@@ -74,8 +74,8 @@ export function getClientTrackingConfig() {
   const rt = typeof window !== "undefined" ? window.__JANASEVA_TRACKING__ : undefined;
   const metaPixelId =
     typeof process !== "undefined"
-      ? process.env.NEXT_PUBLIC_META_PIXEL_ID || "2627567804376774"
-      : "2627567804376774";
+      ? process.env.NEXT_PUBLIC_META_PIXEL_ID || "1048447887552556"
+      : "1048447887552556";
   const googleAdsId = normalizeGoogleTagId(
     rt?.googleAdsId ||
       (typeof process !== "undefined"
@@ -110,20 +110,22 @@ export function getClientTrackingConfig() {
 }
 
 /**
- * Safely dispatch an event to Meta Pixel (fbq).
+ * Safely dispatch an event to Meta Pixel (fbq) with optional eventID for CAPI deduplication.
  */
-export function trackMetaEvent(eventName: string, params?: Record<string, any>) {
+export function trackMetaEvent(eventName: string, params?: Record<string, any>, eventId?: string) {
   if (typeof window === "undefined") return;
 
   try {
     if (typeof window.fbq === "function") {
-      if (params) {
+      if (eventId) {
+        window.fbq("track", eventName, params || {}, { eventID: eventId });
+      } else if (params) {
         window.fbq("track", eventName, params);
       } else {
         window.fbq("track", eventName);
       }
       if (process.env.NODE_ENV === "development") {
-        console.log(`[Tracking] Meta Pixel fbq('track', '${eventName}')`, params);
+        console.log(`[Tracking] Meta Pixel fbq('track', '${eventName}')`, params, eventId || "");
       }
     } else {
       if (process.env.NODE_ENV === "development") {
@@ -261,13 +263,18 @@ export function trackLead(params?: {
   content_name?: string;
   lead_type?: string;
   value?: number;
+  eventId?: string;
 }) {
-  trackMetaEvent("Lead", {
-    content_name: params?.content_name || "Janaseva Ashrama Enquiry",
-    content_category: params?.lead_type || "Donor Lead",
-    value: params?.value || undefined,
-    currency: "INR",
-  });
+  trackMetaEvent(
+    "Lead",
+    {
+      content_name: params?.content_name || "Janaseva Ashrama Enquiry",
+      content_category: params?.lead_type || "Donor Lead",
+      value: params?.value || undefined,
+      currency: "INR",
+    },
+    params?.eventId,
+  );
 
   trackGoogleEvent("generate_lead", {
     currency: "INR",
@@ -347,25 +354,36 @@ export function trackDonationSuccess(data: DonationTrackingPayload): {
     return { success: true, deduplicated: true };
   }
 
-  // 1. Meta Pixel: Fire 'Donate'
-  trackMetaEvent("Donate", {
-    value: donationAmount,
-    currency: "INR",
-    content_name: "Janaseva Ashrama Donation",
-    order_id: data.orderId || undefined,
-    transaction_id: data.paymentId || undefined,
-    caller_ref: data.callerRef || undefined,
-  });
+  const eventBaseId =
+    data.paymentId || data.subscriptionId || data.orderId || data.receiptId || undefined;
 
-  // 2. Meta Pixel: Fire 'Purchase' for Value Optimization & ROAS
-  trackMetaEvent("Purchase", {
-    value: donationAmount,
-    currency: "INR",
-    content_type: "donation",
-    content_name: "Janaseva Ashrama Resident Boys Welfare",
-    order_id: data.orderId || undefined,
-    transaction_id: data.paymentId || undefined,
-  });
+  // 1. Meta Pixel: Fire 'Donate' (with eventID matching server-side CAPI)
+  trackMetaEvent(
+    "Donate",
+    {
+      value: donationAmount,
+      currency: "INR",
+      content_name: "Janaseva Ashrama Donation",
+      order_id: data.orderId || undefined,
+      transaction_id: data.paymentId || undefined,
+      caller_ref: data.callerRef || undefined,
+    },
+    eventBaseId ? `donate_${eventBaseId}` : undefined,
+  );
+
+  // 2. Meta Pixel: Fire 'Purchase' for Value Optimization & ROAS (with eventID matching CAPI)
+  trackMetaEvent(
+    "Purchase",
+    {
+      value: donationAmount,
+      currency: "INR",
+      content_type: "donation",
+      content_name: "Janaseva Ashrama Resident Boys Welfare",
+      order_id: data.orderId || undefined,
+      transaction_id: data.paymentId || undefined,
+    },
+    eventBaseId ? `purchase_${eventBaseId}` : undefined,
+  );
 
   // Never send sandbox/demo donations into real Google Ads conversion bidding
   if (data.mode !== "demo") {

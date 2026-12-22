@@ -140,11 +140,19 @@ Return JSON with keys: primaryTexts (array of 3 strings), headlines (array of 5 
 
   // 4. Test Meta Conversions API (CAPI) Dispatch
   if (action === "test_capi") {
+    const { resolveMetaCapiConfig } = await import("@/lib/meta-capi");
+    const resolvedMeta = await resolveMetaCapiConfig();
     const currentConfig = await getMarketingConfig();
+    const pixelId = resolvedMeta.pixelId || currentConfig.metaPixelId;
+    const capiToken = resolvedMeta.accessToken || currentConfig.metaCapiToken;
+    const testEventCode = resolvedMeta.testEventCode ?? currentConfig.metaCapiTestEventCode;
+
     const testPayload = body.capiPayload || {
       event_name: "Donate",
       event_time: Math.floor(Date.now() / 1000),
+      event_id: `test_donate_${Date.now()}`,
       action_source: "website",
+      event_source_url: "https://www.janasevaashrama.org/give",
       user_data: {
         client_ip_address: "103.21.124.5",
         client_user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -154,21 +162,21 @@ Return JSON with keys: primaryTexts (array of 3 strings), headlines (array of 5 
         value: 3500.0,
         content_name: "Festive Birthday Lunch with Payasam",
       },
-      test_event_code: currentConfig.metaCapiTestEventCode || undefined,
+      ...(testEventCode ? { test_event_code: testEventCode } : {}),
     };
 
-    if (currentConfig.metaPixelId && currentConfig.metaCapiToken) {
+    if (pixelId && capiToken) {
       try {
-        const metaUrl = `https://graph.facebook.com/v19.0/${encodeURIComponent(
-          currentConfig.metaPixelId,
-        )}/events?access_token=${encodeURIComponent(currentConfig.metaCapiToken)}`;
+        const metaUrl = `https://graph.facebook.com/v21.0/${encodeURIComponent(
+          pixelId,
+        )}/events?access_token=${encodeURIComponent(capiToken)}`;
 
         const metaRes = await fetch(metaUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             data: [testPayload],
-            test_event_code: currentConfig.metaCapiTestEventCode || undefined,
+            ...(testEventCode ? { test_event_code: testEventCode } : {}),
           }),
         });
 
@@ -177,6 +185,7 @@ Return JSON with keys: primaryTexts (array of 3 strings), headlines (array of 5 
           ok: metaRes.ok,
           mode: "live_meta_graph_api",
           status: metaRes.status,
+          pixelId,
           result: metaResult,
           payloadSent: testPayload,
         });
@@ -185,6 +194,7 @@ Return JSON with keys: primaryTexts (array of 3 strings), headlines (array of 5 
         return NextResponse.json({
           ok: false,
           mode: "live_meta_graph_api",
+          pixelId,
           error: errorMessage,
           payloadSent: testPayload,
         });

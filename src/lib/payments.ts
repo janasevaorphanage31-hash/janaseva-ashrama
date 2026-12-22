@@ -183,6 +183,36 @@ export async function markPaid(donationId: number, paymentId: string): Promise<b
           .limit(1);
 
         if (updatedDonation) {
+          if (updatedDonation.mode !== "demo") {
+            const { sendMetaCapiEvents } = await import("./meta-capi");
+            await sendMetaCapiEvents([
+              {
+                eventName: "Donate",
+                eventId: `donate_${paymentId}`,
+                amountInr: updatedDonation.amount,
+                orderId: updatedDonation.razorpayOrderId || paymentId,
+                contentName: "Janaseva Ashrama Donation",
+                email: updatedDonation.donorEmail,
+                phone: updatedDonation.donorPhone,
+                name: updatedDonation.donorName,
+                externalId: updatedDonation.publicId,
+                mode: updatedDonation.mode,
+              },
+              {
+                eventName: "Purchase",
+                eventId: `purchase_${paymentId}`,
+                amountInr: updatedDonation.amount,
+                orderId: updatedDonation.razorpayOrderId || paymentId,
+                contentName: "Janaseva Ashrama Resident Boys Welfare",
+                contentType: "donation",
+                email: updatedDonation.donorEmail,
+                phone: updatedDonation.donorPhone,
+                name: updatedDonation.donorName,
+                externalId: updatedDonation.publicId,
+                mode: updatedDonation.mode,
+              },
+            ]).catch(() => {});
+          }
 
           if (updatedDonation.donorPhone && updatedDonation.receiptNo) {
             const { triggerDonationWhatsAppAutomation } = await import("./whatsapp-automation");
@@ -332,8 +362,41 @@ export async function recordSubscriptionCharge(params: {
     return finalDonation;
   });
 
-  // Dispatch automated WhatsApp 80G receipt for recurring debit
+  // Dispatch automated WhatsApp 80G receipt & Meta CAPI for recurring debit
   try {
+    if (result && sub.mode !== "demo") {
+      const { sendMetaCapiEvents } = await import("./meta-capi");
+      await sendMetaCapiEvents([
+        {
+          eventName: "Donate",
+          eventId: `donate_${paymentId}`,
+          amountInr: chargedAmountInr,
+          orderId: paymentId,
+          contentName: "Janaseva Ashrama Recurring Donation",
+          email: sub.donorEmail,
+          phone: sub.donorPhone,
+          name: sub.donorName,
+          externalId: result.publicId,
+          eventSourceUrl: "https://www.janasevaashrama.org/recurring-giving",
+          mode: sub.mode,
+        },
+        {
+          eventName: "Purchase",
+          eventId: `purchase_${paymentId}`,
+          amountInr: chargedAmountInr,
+          orderId: paymentId,
+          contentName: "Janaseva Ashrama Recurring Support",
+          contentType: "donation",
+          email: sub.donorEmail,
+          phone: sub.donorPhone,
+          name: sub.donorName,
+          externalId: result.publicId,
+          eventSourceUrl: "https://www.janasevaashrama.org/recurring-giving",
+          mode: sub.mode,
+        },
+      ]).catch(() => {});
+    }
+
     if (result && result.donorPhone && result.receiptNo) {
       const { triggerDonationWhatsAppAutomation } = await import("./whatsapp-automation");
       await triggerDonationWhatsAppAutomation({
