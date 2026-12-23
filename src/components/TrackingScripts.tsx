@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 
 import { normalizeGoogleTagId, normalizeGtmId } from "@/lib/tracking";
+import { normalizeClarityId } from "@/lib/visitor-tracker";
 
 export interface TrackingScriptsProps {
   metaPixelId?: string;
@@ -14,6 +15,7 @@ export interface TrackingScriptsProps {
   googleAdsCallLabel?: string;
   googleAdsDirectionsLabel?: string;
   googleTagManagerId?: string;
+  clarityProjectId?: string;
 }
 
 /**
@@ -69,6 +71,7 @@ export function TrackingScripts({
   googleAdsCallLabel: propCallLabel,
   googleAdsDirectionsLabel: propDirectionsLabel,
   googleTagManagerId: propGtmId,
+  clarityProjectId: propClarityId,
 }: TrackingScriptsProps) {
   // Resolve configuration from props or public environment variables (strictly validated)
   const metaPixelId =
@@ -93,6 +96,9 @@ export function TrackingScripts({
     googleAdsId && googleAnalyticsId && googleAdsId !== googleAnalyticsId ? googleAnalyticsId : "";
   const googleTagManagerId = normalizeGtmId(
     propGtmId || process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID || "",
+  );
+  const clarityProjectId = normalizeClarityId(
+    propClarityId || process.env.NEXT_PUBLIC_CLARITY_ID || "",
   );
   const runtimeTrackingPayload = JSON.stringify({
     googleAdsId,
@@ -227,6 +233,19 @@ export function TrackingScripts({
             />
           </noscript>
         </>
+      )}
+
+      {/* ── 4. Optional Microsoft Clarity Session Heatmaps ── */}
+      {clarityProjectId && (
+        <Script id="clarity-init" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${clarityProjectId}");
+          `}
+        </Script>
       )}
     </>
   );

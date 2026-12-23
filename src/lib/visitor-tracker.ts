@@ -12,6 +12,9 @@ export interface LiveVisitorSession {
   referrer: string;
   trafficSource: "Direct" | "WhatsApp" | "Meta Ads" | "Google Search" | "Google Ads" | "Instagram" | "Twitter" | "Referral";
   campaign?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
   device: "Mobile" | "Desktop" | "Tablet";
   browser: string;
   os: string;
@@ -63,42 +66,111 @@ function purgeStaleSessions() {
   }
 }
 
+export const CONVERSION_LANDING_PATHS = new Set([
+  "/",
+  "/donate",
+  "/give",
+  "/celebrate-birthday",
+  "/impact",
+  "/campus",
+]);
+
+const BOT_UA_PATTERN =
+  /bot|crawl|spider|slurp|headless|lighthouse|pingdom|uptime|vercel|curl|wget|python-requests|go-http-client|facebookexternalhit|petalbot|bytespider|ahrefs|semrush/i;
+
+/** Returns true when User-Agent appears to be an automated crawler or monitor rather than a human visitor. */
+export function isBotUserAgent(userAgent: string = ""): boolean {
+  if (!userAgent) return false;
+  return BOT_UA_PATTERN.test(userAgent);
+}
+
+/** Validates optional Microsoft Clarity project IDs before injecting analytics scripts. */
+export function normalizeClarityId(raw?: string | null): string {
+  if (typeof raw !== "string") return "";
+  const cleaned = raw.trim();
+  return /^[a-zA-Z0-9_-]{6,32}$/.test(cleaned) ? cleaned : "";
+}
+
+/** Determines whether a visitor ping should be persisted to PostgreSQL without bloating Neon on raw noise. */
+export function shouldPersistVisitorEvent(input: {
+  action?: string;
+  path: string;
+  hasAdAttribution: boolean;
+  source: string;
+  userAgent?: string;
+}): boolean {
+  if (isBotUserAgent(input.userAgent || "")) return false;
+  const cleanPath = (input.path || "/").split("?")[0];
+  if (
+    cleanPath.startsWith("/admin") ||
+    cleanPath.startsWith("/portal") ||
+    cleanPath.startsWith("/api") ||
+    cleanPath.startsWith("/_next")
+  ) {
+    return false;
+  }
+  const action = (input.action || "").trim();
+  const isMilestone = Boolean(
+    action && action !== "heartbeat" && action !== "page_view" && action !== "tab_focus",
+  );
+  if (isMilestone) return true;
+  if (input.hasAdAttribution) return true;
+  if (
+    input.source === "Meta Ads" ||
+    input.source === "Google Ads" ||
+    input.source === "WhatsApp" ||
+    input.source === "Instagram"
+  ) {
+    return true;
+  }
+  return CONVERSION_LANDING_PATHS.has(cleanPath);
+}
+
 /**
- * Determine traffic source from referrer and URL params
+ * Determine traffic source from referrer, UTM parameters, and ad click IDs.
  */
 export function parseTrafficSource(
   referrer: string = "",
   utmSource: string = "",
   utmMedium: string = "",
-  utmCampaign: string = ""
+  utmCampaign: string = "",
+  fbclid: string = "",
+  gclid: string = ""
 ): { source: LiveVisitorSession["trafficSource"]; campaign?: string } {
   const ref = (referrer || "").toLowerCase();
-  const utmSrc = (utmSource || "").toLowerCase();
-  const utmMed = (utmMedium || "").toLowerCase();
+  const utmSrc = (utmSource || "").toLowerCase().trim();
+  const utmMed = (utmMedium || "").toLowerCase().trim();
+  const campaign = (utmCampaign || "").trim() || undefined;
+  const hasPaidMedium =
+    utmMed.includes("paid") ||
+    utmMed.includes("cpc") ||
+    utmMed.includes("ppc") ||
+    utmMed.includes("ads") ||
+    utmMed.includes("reel");
 
   if (utmSrc.includes("whatsapp") || ref.includes("whatsapp") || ref.includes("wa.me")) {
-    return { source: "WhatsApp", campaign: utmCampaign || undefined };
+    return { source: "WhatsApp", campaign };
   }
-  if (utmSrc.includes("facebook") || utmSrc.includes("fb") || utmSrc.includes("meta") || ref.includes("facebook.com") || ref.includes("fb.me")) {
-    return { source: "Meta Ads", campaign: utmCampaign || undefined };
+  if (fbclid.trim() || utmSrc.includes("facebook") || utmSrc === "fb" || utmSrc.includes("fb_") || utmSrc.includes("meta") || ref.includes("facebook.com") || ref.includes("fb.me")) {
+    return { source: "Meta Ads", campaign };
   }
-  if (utmSrc.includes("instagram") || ref.includes("instagram.com")) {
-    return { source: "Instagram", campaign: utmCampaign || undefined };
+  if (utmSrc.includes("instagram") || utmSrc === "ig" || ref.includes("instagram.com")) {
+    return { source: hasPaidMedium || Boolean(campaign) ? "Meta Ads" : "Instagram", campaign };
   }
-  if (utmSrc.includes("google") && (utmMed.includes("cpc") || utmMed.includes("ads"))) {
-    return { source: "Google Ads", campaign: utmCampaign || undefined };
+  if (gclid.trim() || (utmSrc.includes("google") && hasPaidMedium)) {
+    return { source: "Google Ads", campaign };
   }
   if (ref.includes("google.") || utmSrc.includes("google")) {
-    return { source: "Google Search", campaign: utmCampaign || undefined };
+    return { source: "Google Search", campaign };
   }
   if (ref.includes("twitter.com") || ref.includes("x.com") || utmSrc.includes("twitter")) {
-    return { source: "Twitter", campaign: utmCampaign || undefined };
+    return { source: "Twitter", campaign };
   }
   if (ref && !ref.includes("janaseva") && !ref.includes("localhost")) {
-    return { source: "Referral", campaign: utmCampaign || undefined };
+    return { source: "Referral", campaign };
   }
 
-  return { source: "Direct", campaign: utmCampaign || undefined };
+  return { source: "Direct", campaign };
 }
 
 /**
@@ -162,6 +234,8 @@ export function recordVisitorPing(payload: {
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
+  fbclid?: string;
+  gclid?: string;
   ip?: string;
   userAgent?: string;
   city?: string;
@@ -177,7 +251,9 @@ export function recordVisitorPing(payload: {
     payload.referrer,
     payload.utmSource,
     payload.utmMedium,
-    payload.utmCampaign
+    payload.utmCampaign,
+    payload.fbclid,
+    payload.gclid
   );
 
   let session = sessions.get(id);
@@ -192,6 +268,9 @@ export function recordVisitorPing(payload: {
       referrer: payload.referrer || "",
       trafficSource: source,
       campaign: campaign,
+      utmSource: payload.utmSource || undefined,
+      utmMedium: payload.utmMedium || undefined,
+      utmCampaign: payload.utmCampaign || undefined,
       device,
       browser,
       os,
@@ -206,6 +285,11 @@ export function recordVisitorPing(payload: {
     session.lastSeenAt = now;
     if (payload.path) session.currentPath = payload.path;
     if (payload.pageTitle) session.pageTitle = payload.pageTitle;
+    if (source !== "Direct") session.trafficSource = source;
+    if (campaign) session.campaign = campaign;
+    if (payload.utmSource) session.utmSource = payload.utmSource;
+    if (payload.utmMedium) session.utmMedium = payload.utmMedium;
+    if (payload.utmCampaign) session.utmCampaign = payload.utmCampaign;
     session.eventCount += 1;
     session.status = "online";
 

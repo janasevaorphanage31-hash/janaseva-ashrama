@@ -78,7 +78,8 @@ export async function GET() {
       db.select({ count: count() }).from(volunteerApplications),
       db
         .select({
-          visits: sql<number>`count(case when ${analyticsEvents.event} = 'visit' then 1 else null end)::int`,
+          visits: sql<number>`count(case when ${analyticsEvents.event} in ('visit', 'ad_visit', 'page_view') then 1 else null end)::int`,
+          adVisits: sql<number>`count(case when ${analyticsEvents.event} = 'ad_visit' then 1 else null end)::int`,
           needViews: sql<number>`count(case when ${analyticsEvents.event} = 'need_view' then 1 else null end)::int`,
           checkouts: sql<number>`count(case when ${analyticsEvents.event} = 'checkout_start' then 1 else null end)::int`,
         })
@@ -117,6 +118,7 @@ export async function GET() {
       },
       funnel: {
         visits,
+        adVisits: eventsCount?.adVisits ?? 0,
         needViews,
         checkouts,
         conversions,

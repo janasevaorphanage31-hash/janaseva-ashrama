@@ -36,6 +36,10 @@ const AdminMarketingHub = dynamic(
   () => import("@/components/admin/AdminMarketingHub").then((m) => m.AdminMarketingHub),
   { ssr: false, loading: AdminTabSkeleton }
 );
+const AdVisitsFunnelBanner = dynamic(
+  () => import("@/components/admin/AdVisitsFunnelBanner").then((m) => m.AdVisitsFunnelBanner),
+  { ssr: false, loading: AdminTabSkeleton }
+);
 
 type Tab = "analytics" | "crm" | "subscriptions" | "marketing" | "celebrations" | "content" | "media" | "catalogs" | "documents" | "community" | "team";
 
@@ -2301,6 +2305,9 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                 </button>
               </div>
 
+              {/* ── META PIXEL & PAID AD WEBSITE VISITS FUNNEL ── */}
+              <AdVisitsFunnelBanner />
+
               {/* ── LIVE VISITOR RADAR HEADER & COMMAND BAR ── */}
               <div className="rounded-3xl bg-gradient-to-r from-teal-950 via-teal-900 to-emerald-950 p-6 text-white shadow-lg ring-1 ring-white/15">
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -3649,6 +3656,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
       {/* ==================== MARKETING & CAMPAIGNS HUB TAB ==================== */}
       {activeTab === "marketing" && (
         <div className="space-y-6">
+          <AdVisitsFunnelBanner />
           <AdminMarketingHub
             campaignsList={campaignsList}
             campaignsLoading={campaignsLoading}

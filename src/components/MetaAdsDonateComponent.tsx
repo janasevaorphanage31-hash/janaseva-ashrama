@@ -904,6 +904,12 @@ export function MetaAdsDonateComponent() {
         currency: "INR",
         num_items: 1,
       });
+      window.trackVisitorAction?.("checkout_start", {
+        amountInr: finalAmount,
+        utmSource,
+        utmMedium,
+        utmCampaign,
+      });
 
       if ((data.orderId || data.subscriptionId) && data.keyId) {
         await openRazorpayCheckout({

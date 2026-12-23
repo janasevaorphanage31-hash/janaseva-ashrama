@@ -138,6 +138,7 @@ export function BottomDonationDrawer() {
     setDedicatedAmount(currentAmount);
     closeBottomDonate();
     track("bottom_donate_proceed_online", { amount: currentAmount, frequency });
+    window.trackVisitorAction?.("checkout_start", { amountInr: currentAmount });
     trackInitiateCheckout({
       value: currentAmount,
       currency: "INR",

@@ -49,18 +49,50 @@ function sendVisitorPing(payload: Record<string, any>) {
   }
 }
 
+function readStoredAttribution() {
+  if (typeof window === "undefined") {
+    return { utmSource: "", utmMedium: "", utmCampaign: "", fbclid: "", gclid: "" };
+  }
+  try {
+    return {
+      utmSource: window.sessionStorage.getItem("jana_utm_source") || "",
+      utmMedium: window.sessionStorage.getItem("jana_utm_medium") || "",
+      utmCampaign: window.sessionStorage.getItem("jana_utm_campaign") || "",
+      fbclid: window.sessionStorage.getItem("jana_fbclid") || "",
+      gclid: window.sessionStorage.getItem("jana_gclid") || "",
+    };
+  } catch {
+    return { utmSource: "", utmMedium: "", utmCampaign: "", fbclid: "", gclid: "" };
+  }
+}
+
+const TRACKED_CONVERSION_PATHS = new Set([
+  "/",
+  "/donate",
+  "/give",
+  "/celebrate-birthday",
+  "/impact",
+  "/campus",
+]);
+
 function VisitorBeaconInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const heartbeatTimer = useRef<NodeJS.Timeout | null>(null);
   const lastPath = useRef<string>("");
 
   useEffect(() => {
-    // Expose global window helper for interactive click tracking
+    // Expose global window helper for interactive click / checkout tracking
     window.trackVisitorAction = (action: string, details?: Record<string, any>) => {
+      const stored = readStoredAttribution();
       sendVisitorPing({
         path: window.location.pathname,
         pageTitle: document.title,
+        referrer: document.referrer || "",
+        utmSource: stored.utmSource,
+        utmMedium: stored.utmMedium,
+        utmCampaign: stored.utmCampaign,
+        fbclid: stored.fbclid,
+        gclid: stored.gclid,
         action,
         ...details,
       });
@@ -69,31 +101,71 @@ function VisitorBeaconInner() {
 
   useEffect(() => {
     const currentPath = pathname || "/";
+    if (
+      currentPath.startsWith("/admin") ||
+      currentPath.startsWith("/portal") ||
+      currentPath.startsWith("/api") ||
+      currentPath.startsWith("/_next")
+    ) {
+      return;
+    }
+
     const title = typeof document !== "undefined" ? document.title : "";
     const referrer = typeof document !== "undefined" ? document.referrer : "";
 
-    const utmSource = searchParams?.get("utm_source") || "";
-    const utmMedium = searchParams?.get("utm_medium") || "";
-    const utmCampaign = searchParams?.get("utm_campaign") || "";
+    const rawUtmSource = (searchParams?.get("utm_source") || "").trim();
+    const rawUtmMedium = (searchParams?.get("utm_medium") || "").trim();
+    const rawUtmCampaign = (searchParams?.get("utm_campaign") || "").trim();
+    const rawFbclid = (searchParams?.get("fbclid") || "").trim();
+    const rawGclid = (searchParams?.get("gclid") || "").trim();
 
-    // In Zero-Resource Free Tier mode: skip waking serverless functions for raw page_views
-    // Milestone interactions (donations, forms, clicks) still track via trackVisitorAction
-    lastPath.current = currentPath;
+    try {
+      if (rawUtmSource) window.sessionStorage.setItem("jana_utm_source", rawUtmSource);
+      if (rawUtmMedium) window.sessionStorage.setItem("jana_utm_medium", rawUtmMedium);
+      if (rawUtmCampaign) window.sessionStorage.setItem("jana_utm_campaign", rawUtmCampaign);
+      if (rawFbclid) window.sessionStorage.setItem("jana_fbclid", rawFbclid);
+      if (rawGclid) window.sessionStorage.setItem("jana_gclid", rawGclid);
+    } catch {}
 
-    // In zero-resource mode: send 1 page view ping per navigation.
-    // Removed continuous 15s interval heartbeat to prevent Vercel Fluid CPU exhaustion
-    // and protect Neon database network transfer allowance on free tier.
-    if (heartbeatTimer.current) clearInterval(heartbeatTimer.current);
+    const stored = readStoredAttribution();
+    const utmSource = rawUtmSource || stored.utmSource;
+    const utmMedium = rawUtmMedium || stored.utmMedium;
+    const utmCampaign = rawUtmCampaign || stored.utmCampaign;
+    const fbclid = rawFbclid || stored.fbclid;
+    const gclid = rawGclid || stored.gclid;
 
-    return () => {
-      if (heartbeatTimer.current) clearInterval(heartbeatTimer.current);
-    };
+    const hasAdAttribution = Boolean(utmSource || utmMedium || utmCampaign || fbclid || gclid);
+    const hasExternalReferrer = Boolean(referrer && !referrer.toLowerCase().includes("janaseva"));
+    const shouldPing =
+      hasAdAttribution || hasExternalReferrer || TRACKED_CONVERSION_PATHS.has(currentPath);
+
+    const routeKey = `${currentPath}|${utmSource}|${utmCampaign}|${fbclid ? "fb" : ""}|${gclid ? "g" : ""}`;
+    if (!shouldPing || lastPath.current === routeKey) return;
+
+    try {
+      const seenRaw = window.sessionStorage.getItem("jana_pinged_routes") || "[]";
+      const seen = JSON.parse(seenRaw) as string[];
+      if (Array.isArray(seen) && seen.includes(routeKey)) {
+        lastPath.current = routeKey;
+        return;
+      }
+      const nextSeen = Array.isArray(seen) ? [...seen.slice(-19), routeKey] : [routeKey];
+      window.sessionStorage.setItem("jana_pinged_routes", JSON.stringify(nextSeen));
+    } catch {}
+
+    lastPath.current = routeKey;
+    sendVisitorPing({
+      path: currentPath,
+      pageTitle: title,
+      referrer,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      fbclid,
+      gclid,
+      action: "page_view",
+    });
   }, [pathname, searchParams]);
-
-  // Tab visibility: no extra network pings needed on tab switches
-  useEffect(() => {
-    return () => {};
-  }, []);
 
   return null;
 }

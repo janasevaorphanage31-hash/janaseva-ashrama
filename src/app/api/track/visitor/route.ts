@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { analyticsEvents } from "@/db/schema";
-import { recordVisitorPing } from "@/lib/visitor-tracker";
+import {
+  isBotUserAgent,
+  recordVisitorPing,
+  shouldPersistVisitorEvent,
+} from "@/lib/visitor-tracker";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +17,10 @@ export async function POST(req: Request) {
       headers.get("x-real-ip") ||
       "127.0.0.1";
     const userAgent = headers.get("user-agent") || "";
+    if (isBotUserAgent(userAgent)) {
+      return NextResponse.json({ ok: true, skippedBot: true }, { status: 200 });
+    }
+
     const city =
       headers.get("x-vercel-ip-city") ||
       headers.get("cf-ipcity") ||
@@ -22,21 +30,27 @@ export async function POST(req: Request) {
       headers.get("cf-ipcountry") ||
       "IN";
 
-    let body: any = {};
+    let body: Record<string, unknown> = {};
     try {
-      body = await req.json();
+      body = (await req.json()) as Record<string, unknown>;
     } catch {
       // Beacon may send form-urlencoded or empty body
     }
 
-    const sessionId = (body.sessionId || "").slice(0, 64);
-    const path = (body.path || "/").slice(0, 255);
-    const pageTitle = (body.pageTitle || "").slice(0, 255);
-    const referrer = (body.referrer || headers.get("referer") || "").slice(0, 500);
-    const utmSource = (body.utmSource || "").slice(0, 100);
-    const utmMedium = (body.utmMedium || "").slice(0, 100);
-    const utmCampaign = (body.utmCampaign || "").slice(0, 100);
-    const action = (body.action || (body.isHeartbeat ? "heartbeat" : "page_view")).slice(0, 50);
+    const cleanStr = (val: unknown, max: number) =>
+      typeof val === "string" ? val.trim().slice(0, max) : "";
+
+    const sessionId = cleanStr(body.sessionId, 64);
+    const path = cleanStr(body.path, 255) || "/";
+    const pageTitle = cleanStr(body.pageTitle, 255);
+    const referrer = (cleanStr(body.referrer, 500) || headers.get("referer") || "").slice(0, 500);
+    const utmSource = cleanStr(body.utmSource, 100);
+    const utmMedium = cleanStr(body.utmMedium, 100);
+    const utmCampaign = cleanStr(body.utmCampaign, 100);
+    const fbclid = cleanStr(body.fbclid, 120);
+    const gclid = cleanStr(body.gclid, 120);
+    const action = cleanStr(body.action || (body.isHeartbeat ? "heartbeat" : "page_view"), 50) || "page_view";
+    const hasAdAttribution = Boolean(utmSource || utmMedium || utmCampaign || fbclid || gclid);
 
     // 1. Record in real-time in-memory visitor engine
     const session = recordVisitorPing({
@@ -47,6 +61,8 @@ export async function POST(req: Request) {
       utmSource,
       utmMedium,
       utmCampaign,
+      fbclid,
+      gclid,
       ip,
       userAgent,
       city,
@@ -54,20 +70,38 @@ export async function POST(req: Request) {
       action: action === "heartbeat" ? undefined : action,
     });
 
-    // 2. In Zero-Resource Free Tier mode: only persist high-value milestone actions to PostgreSQL
-    // (e.g. donation_started, donation_success, form_submit), skipping raw anonymous page_view inserts.
-    // This preserves Neon 5 GiB monthly allowance and prevents database suspension.
-    const isHighValueMilestone = action !== "heartbeat" && action !== "page_view" && action !== "tab_focus";
-    if (isHighValueMilestone) {
-      db.insert(analyticsEvents)
+    // 2. Persist paid ad visits, attributed social visits, key landing pages, and checkout milestones to Neon
+    if (
+      shouldPersistVisitorEvent({
+        action,
+        path,
+        hasAdAttribution,
+        source: session.trafficSource,
+        userAgent,
+      })
+    ) {
+      const isMilestone = action !== "heartbeat" && action !== "page_view" && action !== "tab_focus";
+      const dbEvent = isMilestone
+        ? action
+        : hasAdAttribution || session.trafficSource === "Meta Ads" || session.trafficSource === "Google Ads"
+        ? "ad_visit"
+        : "visit";
+
+      await db
+        .insert(analyticsEvents)
         .values({
-          event: action,
+          event: dbEvent,
           sessionId: session.sessionId,
           meta: {
             path: session.currentPath,
             title: session.pageTitle,
             source: session.trafficSource,
             campaign: session.campaign,
+            utmSource: utmSource || undefined,
+            utmMedium: utmMedium || undefined,
+            utmCampaign: utmCampaign || undefined,
+            hasFbclid: Boolean(fbclid) || undefined,
+            hasGclid: Boolean(gclid) || undefined,
             device: session.device,
             browser: session.browser,
             os: session.os,
@@ -81,7 +115,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ ok: true, activeNow: true }, { status: 200 });
-  } catch (err) {
+  } catch {
     return NextResponse.json({ ok: false }, { status: 200 });
   }
 }
