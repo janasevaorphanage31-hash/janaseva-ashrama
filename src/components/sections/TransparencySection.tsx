@@ -553,6 +553,67 @@ export function TransparencySection({
             Download 80G Certificate PDF →
           </a>
         </div>
+
+        {/* WhatsApp Donor Brochures Download Pack */}
+        <div className="mt-4 rounded-3xl bg-white p-5 ring-1 ring-teal-900/10 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h4 className="font-display text-sm font-bold text-teal-950">
+                Download Official Donor &amp; Occasion Brochures (PDF · Ready for WhatsApp)
+              </h4>
+              <p className="text-xs text-teal-950/65">
+                Share separate brochures directly with family, birthday celebrants, food sponsors, or corporate CSR teams.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <a
+              href="/brochures/Janaseva-Birthday-Celebration-Brochure.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-cream px-3 py-2 font-bold text-teal-950 ring-1 ring-teal-900/15 hover:bg-gold/20 transition"
+            >
+              📥 Birthday &amp; Celebrations PDF
+            </a>
+            <a
+              href="/brochures/Janaseva-Annadana-Food-Sponsorship-Brochure.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-cream px-3 py-2 font-bold text-teal-950 ring-1 ring-teal-900/15 hover:bg-gold/20 transition"
+            >
+              📥 Daily Annadana &amp; Meals PDF
+            </a>
+            <a
+              href="/brochures/Janaseva-Education-Clothing-Care-Brochure.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-cream px-3 py-2 font-bold text-teal-950 ring-1 ring-teal-900/15 hover:bg-gold/20 transition"
+            >
+              📥 Education, Clothes &amp; Care PDF
+            </a>
+            <a
+              href="/brochures/Janaseva-CSR-80G-Transparency-Profile.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-cream px-3 py-2 font-bold text-teal-950 ring-1 ring-teal-900/15 hover:bg-gold/20 transition"
+            >
+              📥 Corporate CSR &amp; 80G Profile PDF
+            </a>
+            <a
+              href="/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-900 px-3 py-2 font-bold text-white hover:bg-teal-950 transition"
+            >
+              📥 Complete 2026 Donor Guide PDF
+            </a>
+          </div>
+        </div>
       </Container>
     </Section>
   );

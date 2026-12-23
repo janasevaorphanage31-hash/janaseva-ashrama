@@ -91,6 +91,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/brochures/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+          {
+            key: "CDN-Cache-Control",
+            value: "public, s-maxage=604800, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
         source: "/logo/:path*",
         headers: [
           {

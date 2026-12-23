@@ -46,10 +46,39 @@ interface LiveAdAnalyticsResponse {
 const LIVE_REEL_DONATE_URL =
   "https://www.janasevaashrama.org/donate?utm_source=instagram&utm_medium=paid_reel&utm_campaign=reel_dhnbk6db0gf";
 
+const WHATSAPP_BROCHURES = [
+  {
+    label: "1. Birthday & Celebrations",
+    size: "820 KB",
+    href: "/brochures/Janaseva-Birthday-Celebration-Brochure.pdf",
+  },
+  {
+    label: "2. Annadana & Meals",
+    size: "864 KB",
+    href: "/brochures/Janaseva-Annadana-Food-Sponsorship-Brochure.pdf",
+  },
+  {
+    label: "3. Education & Clothes",
+    size: "828 KB",
+    href: "/brochures/Janaseva-Education-Clothing-Care-Brochure.pdf",
+  },
+  {
+    label: "4. CSR & 80G Profile",
+    size: "1.1 MB",
+    href: "/brochures/Janaseva-CSR-80G-Transparency-Profile.pdf",
+  },
+  {
+    label: "5. Complete 2026 Master",
+    size: "1.3 MB",
+    href: "/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf",
+  },
+] as const;
+
 export function AdVisitsFunnelBanner() {
   const [data, setData] = useState<LiveAdAnalyticsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const [copiedBrochure, setCopiedBrochure] = useState<string | null>(null);
 
   async function refreshStats() {
     try {
@@ -93,6 +122,15 @@ export function AdVisitsFunnelBanner() {
       navigator.clipboard.writeText(LIVE_REEL_DONATE_URL).catch(() => {});
       setCopiedUrl(true);
       setTimeout(() => setCopiedUrl(false), 2500);
+    }
+  }
+
+  function handleCopyBrochureLink(href: string) {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      const fullUrl = `https://www.janasevaashrama.org${href}`;
+      navigator.clipboard.writeText(fullUrl).catch(() => {});
+      setCopiedBrochure(href);
+      setTimeout(() => setCopiedBrochure(null), 2500);
     }
   }
 
@@ -269,6 +307,49 @@ export function AdVisitsFunnelBanner() {
           PostgreSQL ad-visit tracking (`ad_visit`) starts recording new paid clicks automatically once live. Prior Dec 22–23 clicks before this update are recorded inside Meta Ads Manager (`act={metaAdAccountId}`) and GA4 (`{cfg?.googleAnalyticsId || "G-1NL1Q7RPNJ"}`).
         </div>
       )}
+
+      {/* WhatsApp Donor Brochures (5 PDFs) */}
+      <div className="rounded-2xl bg-cream/60 p-3.5 ring-1 ring-teal-900/10 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-bold text-teal-950">
+            WhatsApp Donor Brochures (5 Ready PDFs)
+          </span>
+          <span className="text-[11px] text-teal-950/60">
+            Download PDF to send in WhatsApp or copy direct link
+          </span>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {WHATSAPP_BROCHURES.map((b) => (
+            <div
+              key={b.href}
+              className="rounded-xl bg-white p-2.5 ring-1 ring-teal-900/10 flex flex-col justify-between gap-2"
+            >
+              <div>
+                <div className="text-xs font-bold text-teal-950">{b.label}</div>
+                <div className="text-[10px] font-mono text-teal-950/55">PDF · {b.size}</div>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <a
+                  href={b.href}
+                  download
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 text-center rounded-lg bg-teal-900 px-2 py-1 text-[10px] font-bold text-white hover:bg-teal-800 transition"
+                >
+                  Download
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopyBrochureLink(b.href)}
+                  className="rounded-lg bg-cream px-2 py-1 text-[10px] font-bold text-teal-950 ring-1 ring-teal-900/15 hover:bg-sand/50 cursor-pointer"
+                >
+                  {copiedBrochure === b.href ? "✓" : "Copy"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

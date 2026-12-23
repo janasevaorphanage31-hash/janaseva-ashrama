@@ -209,6 +209,26 @@ export default function CorporatePage() {
                   <span>📄 Society PAN Card</span>
                   <span>↗</span>
                 </a>
+                <a
+                  href="/brochures/Janaseva-CSR-80G-Transparency-Profile.pdf"
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-saffron px-3.5 py-2 font-bold text-teal-950 hover:bg-amber-400 transition shadow-xs"
+                >
+                  <span>📥 Download CSR &amp; 80G Brochure PDF</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href="/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf"
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-teal-900/20 bg-cream px-3.5 py-2 font-bold text-teal-900 hover:bg-gold/20 transition shadow-xs"
+                >
+                  <span>📥 Complete 2026 Donor Brochure PDF</span>
+                  <span>↗</span>
+                </a>
               </div>
             </div>
           </div>
