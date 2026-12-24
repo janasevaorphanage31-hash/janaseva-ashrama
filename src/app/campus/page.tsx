@@ -56,8 +56,12 @@ export default function CampusPage() {
           cssSelector: ["h1", ".speakable-summary"],
         },
         mainEntity: {
-          "@type": "Place",
+          "@type": ["NGO", "ChildCare", "LocalBusiness"],
+          "@id": `${SITE.url}/campus#localbusiness`,
           name: `${SITE.name} Campus (Turahalli, Bengaluru)`,
+          url: `${SITE.url}/campus`,
+          telephone: SITE.phoneIntl,
+          image: `${SITE.url}/media/hero-star-hearts.jpg`,
           hasMap: {
             "@type": "Map",
             url: SITE.mapsPlaceUrl,

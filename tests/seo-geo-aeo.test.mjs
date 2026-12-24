@@ -81,6 +81,7 @@ test("entity consistency, schema hygiene, permanent redirects, IndexNow wiring, 
   const form = readFile("src/components/OfficialPrintableSupporterForm.tsx");
   const gallery = readFile("src/components/sections/RealBoysGallerySection.tsx");
   const indexNowHelper = readFile("src/lib/indexnow.ts");
+  const campusPage = readFile("src/app/campus/page.tsx");
 
   assert.match(site, /youtubeUrl:\s*"https:\/\/www\.youtube\.com\/@JanasevaAshramaNGO"/);
   assert.match(layout, /sameAs:\s*SITE\.verifiedSocialSameAs/);
@@ -99,6 +100,8 @@ test("entity consistency, schema hygiene, permanent redirects, IndexNow wiring, 
   assert.doesNotMatch(form, /janasevaorphanage@gmail\.com/);
   assert.doesNotMatch(gallery, /Samruddhi/);
   assert.match(indexNowHelper, /8f4e2a91c3d74b6892e15a04f7c2b3d9/);
+  assert.match(campusPage, /"LocalBusiness"/);
+  assert.doesNotMatch(campusPage, /"@type":\s*"Place",\s*name:/);
 });
 
 test("published Section 80G, Corporate CSR guides, and IndexNow verification file are wired cleanly", () => {
