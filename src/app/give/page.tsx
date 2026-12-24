@@ -7,7 +7,7 @@ import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Quick Shagun & Instant Micro-Seva (₹11+) | Janaseva Ashrama",
+  title: "Quick Shagun & Micro-Seva (₹11+) | Janaseva Ashrama",
   description:
     "Give auspicious daily Shagun starting ₹11 cow milk, ₹21 fruit, ₹51 breakfast, or ₹101 lunch for 25 boys in Bengaluru via 1-tap UPI & 80G receipt.",
   keywords: [

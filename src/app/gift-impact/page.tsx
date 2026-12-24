@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, Section, Container } from "@/components/ui";
 import { GiftImpactWizard } from "@/components/GiftImpactWizard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
@@ -57,6 +58,14 @@ export default function GiftImpactPage() {
           <div className="mx-auto max-w-2xl">
             <GiftImpactWizard />
           </div>
+          <AioAnswerCapsule
+            id="gift-impact-answer"
+            eyebrow="Gift an Impact Card · Verified 80G Seva"
+            question="How do personalized Gift an Impact cards work at Janaseva Ashrama?"
+            answer={`Dedicate hot Annadana meals (₹101–₹4,500), school Vidya kits (₹251), or birthday celebrations (₹700–₹7,501) in honour of friends, colleagues, or family milestones. Once payment settles with ${SITE.legalName}, your personalized digital gift card unlocks with an instant 50% Section 80G receipt.`}
+            primaryCta={{ label: "Book Birthday Video Wish →", href: "/celebrate-birthday" }}
+            secondaryCta={{ label: "Donate Direct Meals →", href: "/donate" }}
+          />
           <SevaComparisonTable variant="birthday" id="gift-options" />
         </Container>
       </Section>

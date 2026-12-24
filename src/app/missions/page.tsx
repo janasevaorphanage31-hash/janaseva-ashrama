@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHero, Section, Container } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { getMissions } from "@/lib/content";
 import { formatINR, SITE } from "@/lib/site";
@@ -85,6 +86,7 @@ export default async function MissionsPage() {
               })}
             </ul>
           )}
+          <SevaComparisonTable variant="sponsorship" id="missions-sponsorship-matrix" />
         </Container>
       </Section>
     </>

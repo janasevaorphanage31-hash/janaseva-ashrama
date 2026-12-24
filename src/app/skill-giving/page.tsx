@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
@@ -85,6 +86,14 @@ export default function SkillGivingPage() {
               Tell us your skill →
             </Link>
           </div>
+          <AioAnswerCapsule
+            id="skill-giving-answer"
+            eyebrow="Skill Volunteering · Turahalli Campus"
+            question="What teaching and professional skills can volunteers contribute at Janaseva Ashrama?"
+            answer={`Software engineers, teachers, doctors, artists, and photographers mentor 25 resident boys (ages 7–18) at ${SITE.locality}, Bengaluru through weekend tuition (Maths, Science, Spoken English), coding labs, health camps, and sports under JJ Act (${SITE.jjActNumber}) child safeguarding guidelines.`}
+            primaryCta={{ label: "Apply via Janaseva Crew →", href: "/janaseva-crew" }}
+            secondaryCta={{ label: "Explore CSR Team Days →", href: "/corporate" }}
+          />
           <SevaComparisonTable variant="volunteer" id="skill-tracks" />
         </Container>
       </Section>

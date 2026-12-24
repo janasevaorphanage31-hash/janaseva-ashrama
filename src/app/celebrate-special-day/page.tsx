@@ -7,7 +7,7 @@ import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { buildWishVideoObjectsJsonLd, SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Anniversary, Pitru Smarane & Memorial Seva | Janaseva Ashrama",
+  title: "Anniversary & Memorial Seva | Janaseva Ashrama",
   description:
     "Honor wedding anniversaries, parents' Pitru Smarane, or memorial days by sponsoring Annadana feasts for 25 boys in Bengaluru with 80G tax receipts.",
   keywords: [
