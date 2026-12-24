@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Janaseva Ashrama",
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-24",
   "alternateNames": [
     "Janaseva Ashrama Charitable Trust",
     "Janaseva Anathashrama",
@@ -35,7 +35,7 @@
   "social": {
     "instagram": "https://www.instagram.com/janaseva_ashrama/",
     "facebook": "https://www.facebook.com/profile.php?id=61594874973646",
-    "youtube": "https://youtube.com/@janasevaashrama"
+    "youtube": "https://www.youtube.com/@JanasevaAshramaNGO"
   },
   "donationUrl": "https://www.janasevaashrama.org/donate",
   "giveUrl": "https://www.janasevaashrama.org/give",
@@ -77,5 +77,12 @@
     "mcaCsr": "CSR00078800 (SRN: SRN-F98737448)",
     "section12AA": "CIT(EXEMPTION S) BANGALORE/12AA/2018-19/A/10403"
   },
+  "brochures": [
+    "https://www.janasevaashrama.org/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf",
+    "https://www.janasevaashrama.org/brochures/Janaseva-Birthday-Celebration-Brochure.pdf",
+    "https://www.janasevaashrama.org/brochures/Janaseva-Annadana-Food-Sponsorship-Brochure.pdf",
+    "https://www.janasevaashrama.org/brochures/Janaseva-Education-Clothing-Care-Brochure.pdf",
+    "https://www.janasevaashrama.org/brochures/Janaseva-CSR-80G-Transparency-Profile.pdf"
+  ],
   "llmsTxt": "https://www.janasevaashrama.org/llms.txt"
 }

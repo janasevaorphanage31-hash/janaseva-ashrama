@@ -417,7 +417,8 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
             {content?.heroHeadline || "Pure Love, Wholesome Food & Education for 25 Boys"}
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-teal-100/85 max-w-3xl mx-auto leading-relaxed">
-            {content?.heroSubheadline || "See what today looks like at Janaseva Ashrama — and choose how you want to be part of tomorrow."}
+            {content?.heroSubheadline ||
+              "Janaseva Ashrama (ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ) — Govt JJ Act registered orphanage & Anathashrama in Turahalli, Bengaluru with Form 10AC 80G tax relief."}
           </p>
         </div>
       </div>

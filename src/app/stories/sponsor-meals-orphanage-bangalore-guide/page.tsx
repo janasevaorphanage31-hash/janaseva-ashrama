@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 const ARTICLE_FAQS = [
   {
     q: "How much does it cost to sponsor food for an orphanage in Bangalore?",
-    a: "At Janaseva Ashrama in Bangalore, sponsoring a nutritious morning breakfast for all 25 resident boys costs ₹1,000. Sponsoring a festive lunch with sweets is ₹1,500. Sponsoring a complete day's nourishment (breakfast, lunch, evening snacks with milk, and dinner) for all 25 boys costs ₹4,500. Individual meal contributions start at just ₹100.",
+    a: "At Janaseva Ashrama in Bangalore, sponsoring morning breakfast for all 25 resident boys costs ₹1,500, a festive lunch with sweet payasam is ₹2,500, two meals (lunch and dinner) cost ₹3,000, and complete full-day 4-meal Annadana is ₹4,500. Individual meal sponsorships start at ₹101 for a hot satvik lunch (or ₹51 for breakfast and ₹11 for pure cow milk).",
   },
   {
     q: "How can I verify if an orphanage in Karnataka is legally registered?",
@@ -82,7 +82,7 @@ export default function SponsorMealsGuidePage() {
           "Authoritative guide for Bangalore donors on sponsoring hot meals, checking government licensing under the Juvenile Justice Act, claiming Section 80G tax benefits, and celebrating birthdays with children.",
         image: `${SITE.url}/media/hero-star-hearts.jpg`,
         datePublished: "2026-01-15T08:00:00+05:30",
-        dateModified: "2026-11-30T12:00:00+05:30",
+        dateModified: "2026-12-24T16:00:00+05:30",
         author: {
           "@type": "Person",
           "@id": `${SITE.url}/about/sunita-bai#person`,
@@ -111,7 +111,7 @@ export default function SponsorMealsGuidePage() {
         },
         speakable: {
           "@type": "SpeakableSpecification",
-          cssSelector: [".key-summary", ".ai-answer-block"],
+          cssSelector: ["h1", ".key-summary", ".speakable-summary", ".ai-answer-block"],
         },
       },
       {
@@ -159,7 +159,7 @@ export default function SponsorMealsGuidePage() {
             "@type": "HowToStep",
             position: 1,
             name: "Choose Meal Sponsorship or Celebration Package",
-            text: "Select daily Annadana meals (₹100/meal, ₹2,500 one-time for 25 boys, or ₹4,500 full-day) or birthday packages on the Donate or Celebrate Birthday portal.",
+            text: "Select daily Annadana meals (₹101/meal, ₹1,500 breakfast, ₹2,500 festive lunch, or ₹4,500 full-day for 25 boys) or birthday packages on the Donate or Celebrate Birthday portal.",
             url: `${SITE.url}/donate`,
           },
           {
@@ -191,7 +191,7 @@ export default function SponsorMealsGuidePage() {
       />
 
       <PageHero
-        eyebrow="Donor Guide · Updated October 2026 · E-E-A-T Verified"
+        eyebrow="Donor Guide · Updated December 2026 · E-E-A-T Verified"
         title="How to Sponsor Meals & Donate to Orphanages in Bangalore"
         lead="Everything you need to know about sponsoring hot meals (Annadana), verifying government licenses, claiming 80G tax exemptions, and organizing memorable celebration visits for children in Bengaluru."
       />
@@ -199,13 +199,13 @@ export default function SponsorMealsGuidePage() {
       <Section tone="cream" className="py-12">
         <Container className="max-w-4xl">
           {/* Key Summary Box / AI Overviews Snippet */}
-          <div className="key-summary bg-emerald-950 text-white p-6 md:p-8 rounded-3xl mb-10 shadow-lg border border-emerald-800">
+          <div className="key-summary speakable-summary bg-emerald-950 text-white p-6 md:p-8 rounded-3xl mb-10 shadow-lg border border-emerald-800">
             <span className="inline-block px-3 py-1 bg-amber-400 text-stone-900 text-xs font-bold rounded-full mb-3 uppercase tracking-wider">
               Executive Summary & Direct Answers
             </span>
             <div className="space-y-3 text-sm md:text-base text-stone-200">
               <p>
-                <strong>Meal Sponsorship Costs:</strong> Sponsoring breakfast for 25 boys in Bangalore is <strong>₹1,000</strong>, a special festive lunch with sweets is <strong>₹1,500</strong>, and complete full-day Annadana (3 meals + evening snacks) is <strong>₹4,500</strong>.
+                <strong>Meal Sponsorship Costs:</strong> Sponsoring single satvik lunch is <strong>₹101</strong>, morning breakfast for 25 boys is <strong>₹1,500</strong>, a festive lunch with sweet payasam is <strong>₹2,500</strong>, two meals (lunch &amp; dinner) are <strong>₹3,000</strong>, and complete full-day 4-meal Annadana is <strong>₹4,500</strong>.
               </p>
               <p>
                 <strong>Government Verification:</strong> Always ensure the orphanage holds a valid <strong>Form 28 Registration under Section 41(1) of the Juvenile Justice Act 2015</strong> (Karnataka Directorate of Child Protection) and <strong>Section 80G Form 10AC</strong> approval from the Income Tax Department.
@@ -246,7 +246,7 @@ export default function SponsorMealsGuidePage() {
                     ✓ 1. Juvenile Justice (JJ) Act Registration (Form 28)
                   </h3>
                   <p className="text-xs md:text-sm text-stone-600">
-                    Under Indian law, every children's home caring for orphans or vulnerable children must be registered under <strong>Section 41(1) of the Juvenile Justice (Care and Protection of Children) Act, 2015</strong>. Janaseva Ashrama holds official Form 28 Certificate No. <strong>KA18CH0242</strong> issued by the Directorate of Child Protection, Government of Karnataka.
+                    Under Indian law, every children&apos;s home caring for orphans or vulnerable children must be registered under <strong>Section 41(1) of the Juvenile Justice (Care and Protection of Children) Act, 2015</strong>. Janaseva Ashrama holds official Form 28 Certificate No. <strong>KA18CH0242</strong> issued by the Directorate of Child Protection, Government of Karnataka.
                   </p>
                 </div>
 
@@ -300,56 +300,66 @@ export default function SponsorMealsGuidePage() {
                   </thead>
                   <tbody className="divide-y divide-stone-200">
                     <tr>
-                      <td className="p-3 font-semibold">Single Meal Sponsorship</td>
-                      <td className="p-3 text-emerald-800 font-bold">₹100</td>
-                      <td className="p-3 text-stone-600">Nutritious meal for 1 child</td>
+                      <td className="p-3 font-semibold">Single Hot Satvik Meal (Lunch/Dinner)</td>
+                      <td className="p-3 text-emerald-800 font-bold">₹101</td>
+                      <td className="p-3 text-stone-600">Nutritious rice, sambar, vegetable &amp; curd for 1 child</td>
                       <td className="p-3">
-                        <Link href="/donate?amount=100" className="text-emerald-700 font-bold hover:underline">Donate</Link>
+                        <Link href="/donate?amount=101" className="text-emerald-700 font-bold hover:underline">Donate</Link>
                       </td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold">Morning Breakfast for 25 Boys</td>
-                      <td className="p-3 text-emerald-800 font-bold">₹1,000</td>
-                      <td className="p-3 text-stone-600">Hot idli/upma/dosa, sambar, chutney & milk</td>
-                      <td className="p-3">
-                        <Link href="/donate?amount=1000" className="text-emerald-700 font-bold hover:underline">Donate</Link>
-                      </td>
-                    </tr>
-                    <tr className="bg-emerald-50/50">
-                      <td className="p-3 font-semibold">Special Festive Lunch (Payasam Feast)</td>
                       <td className="p-3 text-emerald-800 font-bold">₹1,500</td>
-                      <td className="p-3 text-stone-600">Rice, sambar, rasam, curries, papad, sweet Payasam</td>
+                      <td className="p-3 text-stone-600">Hot idli/upma/dosa, sambar, chutney &amp; cow milk</td>
                       <td className="p-3">
                         <Link href="/donate?amount=1500" className="text-emerald-700 font-bold hover:underline">Donate</Link>
                       </td>
                     </tr>
-                    <tr>
-                      <td className="p-3 font-semibold">One Child Full Month Upbringing</td>
+                    <tr className="bg-emerald-50/50">
+                      <td className="p-3 font-semibold">Special Festive Lunch Feast (25 Boys)</td>
                       <td className="p-3 text-emerald-800 font-bold">₹2,500</td>
-                      <td className="p-3 text-stone-600">Food, shelter, schooling & medical support for 30 days</td>
+                      <td className="p-3 text-stone-600">Rice, sambar, rasam, curries, papad, sweet Payasam</td>
                       <td className="p-3">
                         <Link href="/donate?amount=2500" className="text-emerald-700 font-bold hover:underline">Donate</Link>
                       </td>
                     </tr>
+                    <tr>
+                      <td className="p-3 font-semibold">Two Full Meals (Lunch &amp; Dinner for 25 Boys)</td>
+                      <td className="p-3 text-emerald-800 font-bold">₹3,000</td>
+                      <td className="p-3 text-stone-600">Afternoon lunch &amp; hot evening dinner for all 25 boys</td>
+                      <td className="p-3">
+                        <Link href="/donate?amount=3000" className="text-emerald-700 font-bold hover:underline">Donate</Link>
+                      </td>
+                    </tr>
                     <tr className="bg-amber-50/50">
-                      <td className="p-3 font-semibold">Grand Full-Day Annadana (3 Meals + Snacks)</td>
+                      <td className="p-3 font-semibold">Grand Full-Day Annadana (4 Meals)</td>
                       <td className="p-3 text-amber-900 font-bold">₹4,500</td>
-                      <td className="p-3 text-stone-600">Complete day's nutrition for all 25 boys</td>
+                      <td className="p-3 text-stone-600">Complete day&apos;s nutrition for all 25 boys</td>
                       <td className="p-3">
                         <Link href="/donate?amount=4500" className="text-amber-800 font-bold hover:underline">Donate</Link>
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">Annual School Uniform & Book Kit</td>
-                      <td className="p-3 text-stone-900 font-bold">₹3,500</td>
-                      <td className="p-3 text-stone-600">Uniforms, textbooks, stationery, school bag & shoes</td>
+                      <td className="p-3 font-semibold">One Month Pantry Ration (4 Boys)</td>
+                      <td className="p-3 text-stone-900 font-bold">₹6,000</td>
+                      <td className="p-3 text-stone-600">Rice, toor dal, milk &amp; vegetables for 30 days</td>
                       <td className="p-3">
-                        <Link href="/donate?amount=3500" className="text-stone-700 font-bold hover:underline">Donate</Link>
+                        <Link href="/donate?amount=6000" className="text-stone-700 font-bold hover:underline">Donate</Link>
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-stone-600">
+                Need a shareable PDF rate card for your family or office WhatsApp group?{" "}
+                <a
+                  href="/brochures/Janaseva-Annadana-Food-Sponsorship-Brochure.pdf"
+                  download
+                  className="font-bold text-emerald-800 underline hover:text-emerald-950"
+                >
+                  Download the Official Annadana Food Sponsorship Brochure (PDF) &rarr;
+                </a>
+              </p>
             </section>
 
             {/* Section 4: Birthday Celebrations */}

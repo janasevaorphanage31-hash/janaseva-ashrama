@@ -143,9 +143,9 @@ export default function OrphanageBangaloreIndexPage() {
     <>
       <Breadcrumbs items={[{ label: "Orphanage in Bangalore Localities" }]} />
       <PageHero
-        eyebrow="Government-Registered Child Care Institution · JJ Act KA18CH0242"
-        title="Orphanage & Children's Home in Bangalore"
-        lead="Located in the tranquil surroundings of Turahalli, Bangalore South, Janaseva Ashrama provides loving residential care, hot daily Annadana meals, and quality schooling for 25 orphaned boys. Discover how to visit, celebrate milestones, and sponsor meals from your neighborhood."
+        eyebrow="Govt-Registered Child Care Institution · JJ Act KA18CH0242"
+        title="Orphanage & Anathashrama in Bangalore (Turahalli)"
+        lead="Located in the tranquil surroundings of Turahalli, South Bengaluru, Janaseva Ashrama (ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ) provides loving residential shelter, hot daily Annadana meals, and schooling for 25 orphaned boys. Discover visiting directions, 80G meal sponsorship, and neighborhood guides."
       />
 
       <Section tone="cream" className="py-12">
@@ -175,7 +175,7 @@ export default function OrphanageBangaloreIndexPage() {
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-2">
               Browse by Bangalore Neighborhood
             </h2>
-            <p className="locality-summary text-stone-600 text-sm max-w-2xl mb-8">
+            <p className="locality-summary speakable-summary text-stone-600 text-sm max-w-2xl mb-8">
               Find travel directions, BMTC bus routes, metro connectivity, and localized seva opportunities from your part of Bengaluru to Janaseva Ashrama.
             </p>
 
@@ -243,7 +243,7 @@ export default function OrphanageBangaloreIndexPage() {
                 href="/donate"
                 className="px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-stone-900 font-bold rounded-xl transition text-center shadow-lg"
               >
-                Sponsor a Meal (₹100)
+                Sponsor a Meal (₹101)
               </Link>
               <Link
                 href="/celebrate-birthday"

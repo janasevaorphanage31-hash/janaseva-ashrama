@@ -398,7 +398,7 @@ export function RealBoysGallerySection({ customMedia }: { customMedia?: any[] } 
                     <span>📍</span> Location: Thurahalli, South Bengaluru
                   </p>
                   <p className="text-[11px] text-teal-900/70">
-                    Direct beneficiary: 25 resident boys at Janaseva Samruddhi Education &amp; Rural Development Society.
+                    Direct beneficiary: 25 resident boys at Jana Seva Samruddi Education &amp; Rural Development Society.
                   </p>
                 </div>
               </div>

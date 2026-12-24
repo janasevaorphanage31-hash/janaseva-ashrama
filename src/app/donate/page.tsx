@@ -4,12 +4,13 @@ import { MetaAdsDonateComponent } from "@/components/MetaAdsDonateComponent";
 import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
+import { buildBrochureDigitalDocumentsJsonLd, DONOR_BROCHURES, SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Donate to Janaseva Ashrama Bangalore | 80G Tax Exemption",
   description:
-    "Donate online to Janaseva Ashrama Bengaluru. ₹500 feeds a child for a week. 50% Section 80G Form 10AC tax deduction with instant UPI & WhatsApp receipt.",
+    "Donate online to Janaseva Ashrama Bengaluru. ₹101 serves a hot meal; ₹2,500 feeds 25 boys. 50% Section 80G Form 10AC tax deduction with instant UPI receipt.",
   keywords: [
     "donate to orphanage bangalore",
     "janaseva ashrama donate",
@@ -58,6 +59,7 @@ export default function DonatePage() {
         name: "Donate to Janaseva Ashrama | 80G Tax Exemption | 25 Resident Boys Bangalore",
         description:
           "Direct online donation portal for Janaseva Ashrama, Bengaluru. 100% Tax Deductible under Section 80G Form 10AC. Instant digital receipts.",
+        dateModified: SITE_LAST_UPDATED_ISO,
         inLanguage: "en-IN",
         speakable: {
           "@type": "SpeakableSpecification",
@@ -86,16 +88,6 @@ export default function DonatePage() {
         },
       },
       {
-        "@type": "FinancialService",
-        "@id": `${SITE.url}/donate#bank-transfer`,
-        name: "Janaseva Ashrama Official Bank & UPI Transfer",
-        provider: {
-          "@type": "NGO",
-          name: SITE.name,
-        },
-        description: `Official charity bank account for NEFT/RTGS/IMPS contributions: ${SITE.bankDetails.bankName}, Account: ${SITE.bankDetails.accountNumber}, IFSC: ${SITE.bankDetails.ifscCode}, UPI ID: ${SITE.bankDetails.upiId}. Eligible for 80G tax rebate.`,
-      },
-      {
         "@type": "HowTo",
         name: "How to Donate Online to Janaseva Ashrama with Instant 80G Tax Receipt",
         description:
@@ -106,7 +98,7 @@ export default function DonatePage() {
             "@type": "HowToStep",
             position: 1,
             name: "Choose Meal Seva or Child Support Amount",
-            text: "Select from quick impact amounts starting at ₹11, ₹101 (Hot Lunch), ₹500 (Weekly Child Nutrition), ₹2,500 (1-Time Meal for 25 Boys), or ₹4,500 (Full-Day Annadana).",
+            text: "Select from quick impact amounts starting at ₹11, ₹101 (Hot Lunch), ₹1,500 (Morning Breakfast), ₹2,500 (Festive Lunch for 25 Boys), or ₹4,500 (Full-Day Annadana).",
           },
           {
             "@type": "HowToStep",
@@ -152,6 +144,7 @@ export default function DonatePage() {
           },
         ],
       },
+      ...buildBrochureDigitalDocumentsJsonLd(`${SITE.url}/donate`),
     ],
   };
 
@@ -194,6 +187,52 @@ export default function DonatePage() {
         />
         <SevaComparisonTable variant="sponsorship" />
         <TaxSavingsCalculator defaultAmount={2500} />
+
+        {/* Downloadable WhatsApp Donor PDF Brochures */}
+        <section
+          id="donor-brochures"
+          aria-labelledby="donor-brochures-heading"
+          className="rounded-3xl bg-white p-6 sm:p-8 shadow-xs border border-teal-900/10"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span className="inline-block rounded-full bg-amber-100 text-amber-900 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+                Share With Family &amp; Office (PDF)
+              </span>
+              <h2 id="donor-brochures-heading" className="mt-1.5 font-display text-xl sm:text-2xl font-bold text-[#042825]">
+                Download Official 2026 Donor &amp; 80G Brochures
+              </h2>
+            </div>
+            <span className="text-xs text-teal-950/70 font-medium">
+              WhatsApp-ready PDF packs with pricing &amp; Axis Bank UPI details
+            </span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {DONOR_BROCHURES.map((b) => (
+              <a
+                key={b.url}
+                href={b.url}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl border border-teal-900/15 bg-cream/50 p-4 hover:bg-cream hover:border-saffron transition flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block rounded-md bg-teal-900/10 px-2 py-0.5 text-[10px] font-bold uppercase text-teal-900">
+                    {b.badge}
+                  </span>
+                  <h3 className="mt-2 font-display text-sm font-bold text-[#042825] group-hover:text-saffron-dark transition">
+                    {b.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-teal-950/70 leading-relaxed">{b.description}</p>
+                </div>
+                <span className="mt-3 text-xs font-bold text-teal-800 group-hover:text-saffron-dark">
+                  Download PDF →
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

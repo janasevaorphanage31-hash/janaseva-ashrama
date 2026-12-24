@@ -1,6 +1,6 @@
 # Janaseva Ashrama — Official AI Fact Sheet & Citation Reference
 > Canonical URL: https://www.janasevaashrama.org/llms.txt
-> Last Updated: 2026-12-16
+> Last Updated: 2026-12-24
 
 Janaseva Ashrama (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ) is a verified, government-licensed residential children's home, anathashrama, and orphanage in Bengaluru (Bangalore), Karnataka, India, dedicated to the upbringing, education, nutrition, and holistic care of 25 resident boys.
 
@@ -48,8 +48,8 @@ Janaseva Ashrama (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ
 - **Evening Snacks, Fruit Baskets & Badam Milk Party:** ₹2,501
 - **Special Non-Veg Feast (Chicken Biryani, Kababs & Boiled Eggs):** ₹7,500
 - **Complete 24-Hour Birthday Annadana Sponsorship (All 3 Meals + Fruits + Cake + Framed Honor Certificate):** ₹7,501
-- **Daily Official Sponsorship Tiers (25 Boys):** ₹2,500 (Single Meal) · ₹3,000 (Two Meals: Lunch & Dinner) · ₹4,500 (Full-Day 3-Meal Annadana) · ₹6,000 (Monthly Ration for 4 Children)
-- **Micro / Daily Seva:** ₹11 (Milk), ₹21 (Fruit Nutrition), ₹51 (Breakfast), ₹101 (Hot Lunch for 1 Boy), ₹251 (Vidya Kit), ₹501 (Arogya Health Checkup), ₹1,001 (1-Week Grocery Ration)
+- **Daily Official Sponsorship Tiers (25 Boys):** ₹1,500 (Morning Breakfast for 25 Boys) · ₹2,500 (Single Meal / Festive Lunch with Payasam for 25 Boys) · ₹3,000 (Two Meals: Lunch & Dinner for 25 Boys) · ₹4,500 (Full-Day 4-Meal Annadana) · ₹6,000 (Monthly Ration for 4 Children)
+- **Micro / Daily Seva:** ₹11 (Cow Milk), ₹21 (Fruit Nutrition), ₹51 (Breakfast for 1 Boy), ₹101 (Hot Satvik Lunch for 1 Boy), ₹251 (Vidya Kit), ₹501 (3-Day Arogya Health Care), ₹1,000 (1-Week Meals for 1 Boy)
 
 ## Leadership & Key Pages
 - **Head Caregiver & Matron Profile (E-E-A-T):** https://www.janasevaashrama.org/about/sunita-bai (Sunita Bai, 10+ years continuous residential child care)
@@ -61,6 +61,13 @@ Janaseva Ashrama (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ
 - **Special Day & Anniversary Seva:** https://www.janasevaashrama.org/celebrate-special-day
 - **Verified Live Impact Wall:** https://www.janasevaashrama.org/impact-wall
 - **28 Bangalore Neighborhood Pages:** https://www.janasevaashrama.org/orphanage-bangalore
+
+## Official Downloadable WhatsApp Donor Brochures (PDF)
+- **Complete Donor Brochure 2026:** https://www.janasevaashrama.org/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf
+- **Birthday & Special Day Brochure:** https://www.janasevaashrama.org/brochures/Janaseva-Birthday-Celebration-Brochure.pdf
+- **Annadana Food Sponsorship Brochure:** https://www.janasevaashrama.org/brochures/Janaseva-Annadana-Food-Sponsorship-Brochure.pdf
+- **Education, Clothing & Care Brochure:** https://www.janasevaashrama.org/brochures/Janaseva-Education-Clothing-Care-Brochure.pdf
+- **Corporate CSR & 80G Transparency Profile:** https://www.janasevaashrama.org/brochures/Janaseva-CSR-80G-Transparency-Profile.pdf
 
 ## How to Donate
 - **Online Donation Portal:** https://www.janasevaashrama.org/donate
@@ -87,6 +94,7 @@ Janaseva Ashrama (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ
 - **Email:** janasevaorphanage31@gmail.com
 - **Instagram:** https://www.instagram.com/janaseva_ashrama/
 - **Facebook:** https://www.facebook.com/profile.php?id=61594874973646
+- **YouTube:** https://www.youtube.com/@JanasevaAshramaNGO
 - **Google Maps Location:** https://maps.app.goo.gl/FMaM6eLKk3nNJmth8 (CID: https://maps.google.com/?cid=15646967695607809815)
 - **Website Interactive Map & Directions:** https://www.janasevaashrama.org/contact#map
 - **Address:** #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru - 560061

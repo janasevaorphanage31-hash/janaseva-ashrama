@@ -278,7 +278,7 @@ const FAQS = [
   },
   {
     q: "Can I visit Janaseva Ashrama in Bengaluru to meet the boys?",
-    a: "Yes, visitors are warmly welcome 7 days a week between 9:00 AM and 7:00 PM. We are located in Turahalli, Bengaluru South 560061. You can celebrate your birthday or family anniversary directly with the 25 boys.",
+    a: "Yes, visitors are warmly welcome 7 days a week between 10:00 AM and 6:00 PM. We are located in Turahalli, Bengaluru South 560061. You can celebrate your birthday or family anniversary directly with the 25 boys.",
   },
   {
     q: "What payment methods are supported?",
@@ -799,21 +799,22 @@ export function MetaAdsDonateComponent() {
       return false;
     }
 
-    // 2. Mandatory Full Name validation (Required for 80G Tax Exemption & Satsang Prayer)
-    if (!donorName.trim() || donorName.trim().length < 2) {
-      errors.name = "Please enter your Full Name for your 80G tax receipt & prayer blessings.";
-    }
-
-    // 3. Mandatory WhatsApp Mobile validation (Required for 80G instant receipt delivery)
-    const cleanPhone = donorPhone.replace(/\D/g, "");
-    if (!cleanPhone || cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
-      errors.phone = "Please enter a valid 10-digit Indian WhatsApp mobile number (e.g. 9876543210).";
-    }
-
-    // If Name or Phone is missing, display high-visibility popup and focus field
-    if (errors.name || errors.phone) {
+    // 2. Frictionless Quick Checkout: only validate format if donor typed Name or Phone;
+    // blank Name/Phone smoothly falls back to Razorpay Express Checkout where UPI collects it in 1 tap.
+    if (donorName.trim() && donorName.trim().length < 2) {
+      errors.name = "Please enter at least 2 characters for your name, or leave it blank for quick UPI pay.";
       setFormErrors(errors);
-      setShowMissingDetailsModal(true);
+      detailsCardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => nameInputRef.current?.focus(), 200);
+      return false;
+    }
+
+    const cleanPhone = donorPhone.replace(/\D/g, "");
+    if (cleanPhone && (cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone))) {
+      errors.phone = "Please enter a valid 10-digit Indian WhatsApp mobile number (e.g. 9876543210) or leave blank.";
+      setFormErrors(errors);
+      detailsCardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => phoneInputRef.current?.focus(), 200);
       return false;
     }
 
@@ -1507,17 +1508,17 @@ export function MetaAdsDonateComponent() {
                 2
               </span>
               <h2 className="text-xs font-black uppercase tracking-wider text-[#042825]">
-                Donor Details (80G Tax Receipt &amp; Blessings):
+                Donor Details (For 80G Certificate &amp; Prayers):
               </h2>
             </div>
-            <span className="text-[9px] font-bold text-rose-600">* Required</span>
+            <span className="text-[9px] font-bold text-emerald-800">Optional for 1-Tap UPI</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {/* Full Name */}
             <div>
               <label htmlFor="donor-full-name" className="text-[11px] font-bold text-[#042825] flex items-center justify-between mb-1">
-                <span>Full Name <span className="text-rose-600 font-black">*</span></span>
+                <span>Full Name <span className="text-teal-950/55 font-normal">(for 80G)</span></span>
                 <span className="text-[9px] text-teal-950/60 font-medium">Chanted in morning prayer</span>
               </label>
               <input
@@ -1547,7 +1548,7 @@ export function MetaAdsDonateComponent() {
             {/* WhatsApp Mobile */}
             <div>
               <label htmlFor="donor-whatsapp-phone" className="text-[11px] font-bold text-[#042825] flex items-center justify-between mb-1">
-                <span>WhatsApp Mobile <span className="text-rose-600 font-black">*</span></span>
+                <span>WhatsApp Mobile <span className="text-teal-950/55 font-normal">(optional)</span></span>
                 <span className="text-[9px] text-emerald-700 font-bold">Instant 80G receipt</span>
               </label>
               <div className="relative">
@@ -1808,6 +1809,16 @@ export function MetaAdsDonateComponent() {
               <span>🏦</span>
               <span>{showBankTransfer ? "Hide Bank Wire" : "Axis Bank Wire Details"}</span>
             </button>
+            <a
+              href="/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-black px-3 py-1.5 rounded-xl border border-teal-900/20 bg-cream/60 text-teal-950 hover:bg-cream transition inline-flex items-center gap-1.5 text-xs shadow-2xs"
+            >
+              <span>📥</span>
+              <span>Download PDF Brochure</span>
+            </a>
           </div>
 
           {/* Quick Mobile UPI App Direct Launch: 1-Tap Universal Launcher + Dedicated App Buttons */}
@@ -2252,7 +2263,7 @@ export function MetaAdsDonateComponent() {
                     Janaseva Ashrama Bangalore
                   </h2>
                   <p className="text-[10px] sm:text-[11px] font-semibold text-amber-300">
-                    Registered Orphanage &amp; Children&apos;s Home · Est. 2000
+                    Registered Orphanage &amp; Children&apos;s Home · Est. 2013
                   </p>
                 </div>
               </div>
@@ -2296,7 +2307,7 @@ export function MetaAdsDonateComponent() {
             Life at Janaseva Ashrama (25 Resident Boys)
           </h3>
           <p className="text-xs text-teal-950/70 mb-3.5">
-            Turahalli, Bengaluru · Wholesome satvik meals, school education &amp; loving shelter since 2000.
+            Turahalli, Bengaluru · Wholesome satvik meals, school education &amp; loving shelter since 2013.
           </p>
 
           <div className="grid grid-cols-3 gap-2">

@@ -5,9 +5,13 @@ import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Start a Fundraising Campaign · Janaseva Ashrama Bangalore",
+  title: "Start a Fundraising Campaign · Janaseva Ashrama",
   description:
     "Launch your own verified campaign for meals, education, or healthcare support for 25 boys at Janaseva Ashrama with custom QR code and tracking.",
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: `${SITE.url}/campaigns/new`,
   },

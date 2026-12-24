@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Official Supporter Form | Sponsor Food, Clothes & Education",
+  title: "Official Supporter Form | Food, Clothes & Education",
   description:
     "Official Supporter Form for Janaseva Ashrama Bengaluru. Sponsor daily food, clothing sets, or schooling for 25 boys with Form 10AC 80G tax exemption.",
   keywords: [

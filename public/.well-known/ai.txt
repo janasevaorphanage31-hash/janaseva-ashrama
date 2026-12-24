@@ -5,7 +5,8 @@ Disallow: /admin/
 Disallow: /portal/
 Disallow: /api/
 
-Contact: contact@janasevaashrama.org
+Contact: janasevaorphanage31@gmail.com
 Canonical: https://www.janasevaashrama.org
+Sitemap: https://www.janasevaashrama.org/sitemap.xml
 LLMs-Txt: https://www.janasevaashrama.org/llms.txt
 LLMs-Full-Txt: https://www.janasevaashrama.org/llms-full.txt

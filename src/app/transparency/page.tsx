@@ -6,6 +6,7 @@ import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { getDocuments } from "@/lib/content";
+import { buildBrochureDigitalDocumentsJsonLd, SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ export default async function TransparencyPage() {
         name: "Transparency & Financial Governance · Janaseva Ashrama Bangalore",
         description:
           "Official statutory certificates, Form 10AC Section 80G tax approvals, Juvenile Justice Act registration, and financial governance documents for Janaseva Ashrama.",
+        dateModified: SITE_LAST_UPDATED_ISO,
         inLanguage: "en-IN",
         speakable: {
           "@type": "SpeakableSpecification",
@@ -105,6 +107,7 @@ export default async function TransparencyPage() {
           { "@type": "ListItem", position: 2, name: "Transparency & Governance", item: `${SITE.url}/transparency` },
         ],
       },
+      ...buildBrochureDigitalDocumentsJsonLd(`${SITE.url}/transparency`),
     ],
   };
 

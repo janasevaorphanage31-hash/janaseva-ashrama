@@ -207,12 +207,19 @@ export const SITE = {
   phoneIntl: "+919980359595",
   whatsapp: "919980359595",
   email: "janasevaorphanage31@gmail.com",
-  /** Replace once official handles are confirmed. */
+  /** Verified official profiles returning HTTP 200/301; update handle constants before adding to schema sameAs. */
   instagramUrl: "https://www.instagram.com/janaseva_ashrama/",
   facebookUrl: "https://www.facebook.com/profile.php?id=61594874973646",
   twitterUrl: "https://x.com/janasevaashrama",
   linkedinUrl: "https://linkedin.com/company/janaseva-ashrama",
-  youtubeUrl: "https://youtube.com/@janasevaashrama",
+  youtubeUrl: "https://www.youtube.com/@JanasevaAshramaNGO",
+  verifiedSocialSameAs: [
+    "https://maps.app.goo.gl/FMaM6eLKk3nNJmth8",
+    "https://maps.google.com/?cid=15646967695607809815",
+    "https://www.instagram.com/janaseva_ashrama/",
+    "https://www.facebook.com/profile.php?id=61594874973646",
+    "https://www.youtube.com/@JanasevaAshramaNGO",
+  ],
   // Operational Bangalore Ashrama Facility
   address: "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar housing Society Layout, Subramanyapura, Bangalore - 560061",
   registeredOffice: FORM_10AC.registeredAddress.full,

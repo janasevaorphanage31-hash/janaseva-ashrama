@@ -7,9 +7,11 @@ import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 import {
+  buildBrochureDigitalDocumentsJsonLd,
   buildWishVideoObjectsJsonLd,
   OFFER_PRICE_VALID_UNTIL,
   OFFER_VALID_FROM,
+  SITE_LAST_UPDATED_ISO,
 } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
@@ -102,9 +104,10 @@ export default async function CelebrateBirthdayPage() {
         "@id": `${SITE.url}/celebrate-birthday#webpage`,
         url: `${SITE.url}/celebrate-birthday`,
         name: "Celebrate Birthday at Orphanage in Bangalore · Janaseva Ashrama",
+        dateModified: SITE_LAST_UPDATED_ISO,
         speakable: {
           "@type": "SpeakableSpecification",
-          cssSelector: ["h1", "h2", ".birthday-answer-summary"],
+          cssSelector: ["h1", ".speakable-summary", ".birthday-answer-summary"],
         },
       },
       {
@@ -235,6 +238,7 @@ export default async function CelebrateBirthdayPage() {
         `${SITE.url}/celebrate-birthday`,
         `${SITE.url}/celebrate-birthday#webpage`
       ),
+      ...buildBrochureDigitalDocumentsJsonLd(`${SITE.url}/celebrate-birthday`),
     ],
   };
 
@@ -260,8 +264,27 @@ export default async function CelebrateBirthdayPage() {
             question="How much does it cost to celebrate a birthday with 25 children at Janaseva Ashrama?"
             answer={`Packages start at ₹700 for a Personalized WhatsApp Birthday Song & Ayu Suktam blessing video held by all 25 boys (delivered within 3 hours). In-person or remote options include 1kg Eggless Cake & Song (₹1,500), Vidya Daan School Kits (₹2,100), Badam Milk & Fruit Party (₹2,501), Non-Veg Dum Biryani Feast (₹7,500), and Complete 24-Hour Birthday Seva (₹7,501) with 80G receipts.`}
             primaryCta={{ label: "Choose Package Below ↓", href: "#packages" }}
-            secondaryCta={{ label: "Visit Campus & Timings →", href: "/campus" }}
+            secondaryCta={{ label: "Download Birthday Brochure PDF →", href: "/brochures/Janaseva-Birthday-Celebration-Brochure.pdf" }}
           />
+          <div className="rounded-2xl bg-white px-5 py-4 border border-teal-900/10 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold text-[#042825]">
+                Planning a family birthday visit? Share our 1-page WhatsApp PDF rate card:
+              </p>
+              <p className="text-[11px] text-teal-950/70">
+                Includes ₹700 WhatsApp video song, ₹1,500 cake cutting, ₹2,100 Vidya kits, ₹2,501 party &amp; ₹7,501 full-day Annadana.
+              </p>
+            </div>
+            <a
+              href="/brochures/Janaseva-Birthday-Celebration-Brochure.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-[#042825] px-4 py-2 text-xs font-bold text-amber-300 hover:bg-teal-950 transition shrink-0"
+            >
+              📥 Download Birthday Brochure PDF
+            </a>
+          </div>
           <div id="packages">
             <CelebrateBirthdayClient content={siteContent} wishVideos={siteContent.wishVideos} />
           </div>

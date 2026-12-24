@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/site";
+import { SITE_LAST_UPDATED_DATE } from "@/lib/seo-schema";
 
 export function JsonLdScript({ data }: { data: Record<string, unknown> }) {
   return (
@@ -62,7 +63,7 @@ export function SubpageJsonLd({
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}/#organization` },
             inLanguage: "en-IN",
-            dateModified: "2026-12-01",
+            dateModified: SITE_LAST_UPDATED_DATE,
             speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: ["h1", ".speakable-summary"],

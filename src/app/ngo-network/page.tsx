@@ -6,9 +6,10 @@ import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "NGO & Institutional Collaboration Network | Janaseva Ashrama",
+  title: "NGO Collaboration Network | Janaseva Ashrama",
   description:
     "Collaborate with Janaseva Ashrama on resource sharing, skill volunteering, and joint grassroots community welfare initiatives across Karnataka.",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${SITE.url}/ngo-network`,
   },

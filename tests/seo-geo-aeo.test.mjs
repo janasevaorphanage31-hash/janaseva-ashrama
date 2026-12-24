@@ -38,7 +38,7 @@ test("impact item Offer schema includes validFrom and title/desc formatters", ()
   const impactPage = readFile("src/app/impact/[slug]/page.tsx");
   assert.match(impactPage, /validFrom:\s*OFFER_VALID_FROM/);
   assert.match(impactPage, /priceValidUntil:\s*OFFER_PRICE_VALID_UNTIL/);
-  assert.match(impactPage, /formatSeoTitle/);
+  assert.match(impactPage, /formatItemSeoTitle/);
   assert.match(impactPage, /formatSeoDescription/);
 });
 
@@ -49,12 +49,56 @@ test("robots.ts explicitly includes AI user-retrieval crawlers Claude-User and P
   assert.match(robots, /"OAI-SearchBot"/);
 });
 
-test("GEO / AI discovery artifacts reflect 2026-12-16 update and verified helpline", () => {
+test("GEO / AI discovery artifacts reflect 2026-12-24 update, verified helpline, real YouTube handle, and brochures", () => {
   const llms = readFile("public/llms.txt");
   const llmsFull = readFile("public/llms-full.txt");
-  assert.match(llms, /Last Updated:\s*2026-12-16/);
+  const aiTxt = readFile("public/.well-known/ai.txt");
+  const faqJson = readFile("public/ai/faq.json");
+  const summaryJson = readFile("public/ai/summary.json");
+  assert.match(llms, /Last Updated:\s*2026-12-24/);
+  assert.match(llms, /@JanasevaAshramaNGO/);
   assert.match(llms, /99803 59595/);
   assert.doesNotMatch(llmsFull, /04:00 AM\s*–\s*04:30 PM/);
+  assert.doesNotMatch(llmsFull, /youtube\.com\/@janasevaashrama/);
+  assert.match(aiTxt, /janasevaorphanage31@gmail\.com/);
+  assert.match(faqJson, /"lastUpdated":\s*"2026-12-24"/);
+  assert.match(summaryJson, /Janaseva-Ashrama-Complete-Donor-Brochure-2026\.pdf/);
+});
+
+test("entity consistency, schema hygiene, permanent redirects, IndexNow wiring, and noindex gates hold", () => {
+  const site = readFile("src/lib/site.ts");
+  const layout = readFile("src/app/layout.tsx");
+  const capsule = readFile("src/components/sxo/AioAnswerCapsule.tsx");
+  const donateComp = readFile("src/components/MetaAdsDonateComponent.tsx");
+  const donatePage = readFile("src/app/donate/page.tsx");
+  const givePage = readFile("src/app/give/page.tsx");
+  const blogPage = readFile("src/app/blog/page.tsx");
+  const privacyPage = readFile("src/app/privacy/page.tsx");
+  const termsPage = readFile("src/app/terms/page.tsx");
+  const sitemap = readFile("src/app/sitemap.ts");
+  const guide = readFile("src/app/stories/sponsor-meals-orphanage-bangalore-guide/page.tsx");
+  const locs = readFile("src/lib/locations-data.ts");
+  const form = readFile("src/components/OfficialPrintableSupporterForm.tsx");
+  const gallery = readFile("src/components/sections/RealBoysGallerySection.tsx");
+  const indexNowHelper = readFile("src/lib/indexnow.ts");
+
+  assert.match(site, /youtubeUrl:\s*"https:\/\/www\.youtube\.com\/@JanasevaAshramaNGO"/);
+  assert.match(layout, /sameAs:\s*SITE\.verifiedSocialSameAs/);
+  assert.match(layout, /<link rel="author" href="\/about\/sunita-bai"/);
+  assert.match(capsule, /className="speakable-summary/);
+  assert.doesNotMatch(donateComp, /Est\.\s*2000|since 2000/i);
+  assert.doesNotMatch(donatePage, /"@type":\s*"FinancialService"/);
+  assert.match(donatePage, /DONOR_BROCHURES/);
+  assert.match(givePage, /Micro-Seva/);
+  assert.match(blogPage, /openGraph[\s\S]*?images:/);
+  assert.match(privacyPage, /permanentRedirect\("\/privacy-policy"\)/);
+  assert.match(termsPage, /permanentRedirect\("\/terms-and-conditions"\)/);
+  assert.doesNotMatch(sitemap, /\/ngo-network|\/team-impact|\/creators/);
+  assert.doesNotMatch(guide, /morning breakfast for all 25 resident boys costs ₹1,000/);
+  assert.doesNotMatch(locs, /janasevaorphanage\.org\/donate/);
+  assert.doesNotMatch(form, /janasevaorphanage@gmail\.com/);
+  assert.doesNotMatch(gallery, /Samruddhi/);
+  assert.match(indexNowHelper, /8f4e2a91c3d74b6892e15a04f7c2b3d9/);
 });
 
 test("published Section 80G, Corporate CSR guides, and IndexNow verification file are wired cleanly", () => {

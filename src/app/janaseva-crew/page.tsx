@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { VolunteerForm } from "@/components/forms";
 import { Container, PageHero, Section } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { INTERESTS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -46,6 +49,11 @@ export default function CrewPage() {
         name: "Janaseva Crew · Volunteer Your Skills · Janaseva Ashrama Bangalore",
         description:
           "Apply to volunteer in Bengaluru with Janaseva Ashrama for weekend tutoring, English coaching, IT literacy, sports, arts, and healthcare camps for 25 resident boys.",
+        dateModified: SITE_LAST_UPDATED_ISO,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         potentialAction: {
           "@type": "JoinAction",
           name: "Join Janaseva Crew Volunteer Program",
@@ -80,8 +88,19 @@ export default function CrewPage() {
         lead="Teaching, technology, design, photography, events, marketing and many other skills can help. Applications are reviewed before participation."
       />
       <Section tone="cream">
-        <Container className="max-w-xl">
-          <VolunteerForm interests={INTERESTS.map((i) => ({ key: i.key, t: i.t }))} initial="Teaching" />
+        <Container className="max-w-5xl space-y-8">
+          <div className="max-w-xl mx-auto">
+            <VolunteerForm interests={INTERESTS.map((i) => ({ key: i.key, t: i.t }))} initial="Teaching" />
+          </div>
+          <AioAnswerCapsule
+            id="crew-volunteer-answer"
+            eyebrow="Weekend Mentoring & JJ Act Safeguarding"
+            question="How can volunteers join Janaseva Crew to mentor boys in Turahalli, Bengaluru?"
+            answer={`Bengaluru volunteers join our weekend teaching (Maths, Science, Spoken English), coding literacy, art, and sports sessions in Turahalli (10 AM–6 PM) under Head Caregiver supervision. Every volunteer completes basic ID verification in compliance with Govt. of Karnataka JJ Act (${SITE.jjActNumber}) child protection norms before participating.`}
+            primaryCta={{ label: "See Active Campus Directions →", href: "/campus" }}
+            secondaryCta={{ label: "Explore Corporate Team Days →", href: "/corporate" }}
+          />
+          <SevaComparisonTable variant="volunteer" id="crew-volunteer-tracks" />
         </Container>
       </Section>
     </>

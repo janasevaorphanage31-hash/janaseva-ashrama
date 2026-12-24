@@ -6,9 +6,10 @@ import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Team Impact Campaigns · Group Giving · Janaseva Ashrama",
+  title: "Team Impact Campaigns | Janaseva Ashrama",
   description:
     "Rally your friends, colleagues, college alumni, or community around a shared goal to sponsor education, meals, or shelter for resident boys.",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${SITE.url}/team-impact`,
   },

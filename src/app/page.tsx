@@ -13,6 +13,7 @@ import {
 } from "@/lib/content";
 import { getSiteContentMap } from "@/lib/site-content";
 import { FAQ_ITEMS } from "@/lib/faq";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -57,7 +58,7 @@ export default async function Home() {
         url: SITE.url,
         name: "Janaseva Ashrama: Orphanage & Children's Home in Bangalore | 80G Tax Exemption",
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-12-16T12:00:00+05:30",
+        dateModified: SITE_LAST_UPDATED_ISO,
         inLanguage: "en-IN",
         isPartOf: { "@id": `${SITE.url}/#website` },
         about: { "@id": `${SITE.url}/#organization` },

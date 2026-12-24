@@ -10,7 +10,7 @@ export const revalidate = 86400; // 24 hours
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE.url; // "https://www.janasevaashrama.org"
-  const stableLastModified = new Date("2026-12-12T12:30:00+05:30");
+  const stableLastModified = new Date("2026-12-24T16:00:00+05:30");
 
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "daily" as const },
@@ -39,9 +39,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/janaseva-crew", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/skill-giving", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/corporate", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/team-impact", priority: 0.8, changeFrequency: "weekly" as const },
-    { path: "/creators", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/ngo-network", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/campus", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/company-impact", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/future", priority: 0.75, changeFrequency: "monthly" as const },

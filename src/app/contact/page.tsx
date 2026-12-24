@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { getSiteContentMap } from "@/lib/site-content";
 import { SITE } from "@/lib/site";
 
@@ -50,6 +52,11 @@ export default async function ContactPage() {
         name: "Contact Us · Janaseva Ashrama Bangalore",
         description:
           "Official contact channels, visiting hours, telephone, WhatsApp, and Google Maps directions for Janaseva Ashrama in Turahalli, Bengaluru.",
+        dateModified: SITE_LAST_UPDATED_ISO,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         mainEntity: {
           "@type": "NGO",
           name: SITE.name,
@@ -127,6 +134,19 @@ export default async function ContactPage() {
       <Breadcrumbs items={[{ label: "Contact Us" }]} />
       <PageHero eyebrow="Contact" title="Reach Janaseva" lead="Call, message or write - we will get back to you." />
       <ContactSection content={siteContent} />
+      <section className="bg-sand px-5 py-10">
+        <div className="mx-auto max-w-5xl">
+          <AioAnswerCapsule
+            id="contact-visit-answer"
+            tone="sand"
+            eyebrow="Turahalli Location, Timings & Phone Verification"
+            question="What is the verified address, phone number, and Metro route to visit Janaseva Ashrama?"
+            answer={`Janaseva Ashrama is at ${SITE.address} (Plus Code ${SITE.mapsPlusCode}). Helpline & WhatsApp: +91 ${SITE.phone}; Email: ${SITE.email}. Open daily 10:00 AM–6:00 PM IST (3.5 km from Thalaghattapura Green Line Metro, near Turahalli Govt Primary School).`}
+            primaryCta={{ label: "Donate Online With 80G →", href: "/donate" }}
+            secondaryCta={{ label: "See 28 Locality Routes →", href: "/orphanage-bangalore" }}
+          />
+        </div>
+      </section>
     </>
   );
 }

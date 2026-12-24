@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Container, PageHero, Section } from "@/components/ui";
 import { RecurringGivingClient } from "@/components/RecurringGivingClient";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Monthly Regular Giving & Auto-Pay Pledge | Janaseva Ashrama",
+  title: "Monthly Regular Giving & Auto-Pay | Janaseva Ashrama",
   description:
     "Set up monthly auto-pay giving (₹100–₹1,000) to support daily meals, milk, healthcare, and education for 25 boys at Janaseva Ashrama Bangalore.",
   alternates: {
@@ -44,9 +45,14 @@ export default function RecurringGivingPage() {
         "@type": "WebPage",
         "@id": `${SITE.url}/recurring-giving#webpage`,
         url: `${SITE.url}/recurring-giving`,
-        name: "Monthly Regular Giving & Auto-Pay Pledge | Janaseva Ashrama",
+        name: "Monthly Regular Giving & Auto-Pay | Janaseva Ashrama",
         description:
           "Set up monthly auto-pay recurring contribution (₹100, ₹300, ₹500, or ₹1,000) to support daily meals, milk, healthcare and education for 25 boys residing at Janaseva Ashrama Bangalore.",
+        dateModified: SITE_LAST_UPDATED_ISO,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         potentialAction: {
           "@type": "DonateAction",
           target: {
@@ -84,8 +90,18 @@ export default function RecurringGivingPage() {
         lead="Choose a monthly amount and set up automatic recurring payment via Razorpay UPI AutoPay, Cards, or NetBanking with instant Section 80G tax deduction receipts."
       />
       <Section tone="cream">
-        <Container className="max-w-xl">
-          <RecurringGivingClient />
+        <Container className="max-w-4xl space-y-8">
+          <div className="max-w-xl mx-auto">
+            <RecurringGivingClient />
+          </div>
+          <AioAnswerCapsule
+            id="recurring-answer"
+            eyebrow="Monthly UPI AutoPay & 80G Form 10BE"
+            question="How does monthly recurring giving via UPI AutoPay work at Janaseva Ashrama?"
+            answer={`Monthly pledges starting ₹100 or ₹500 debit automatically via NPCI UPI AutoPay (GPay, PhonePe, Paytm, BHIM) with 24-hour pre-debit SMS alerts per RBI rules. Donors receive instant WhatsApp receipts on every debit plus annual Form 10BE Section 80G tax reporting under ${SITE.legalName} (PAN: ${SITE.pan}), and can pause or cancel anytime via WhatsApp (+91 99803 59595) or the donor impact portal.`}
+            primaryCta={{ label: "Try 1-Tap Shagun or Custom UPI →", href: "/give" }}
+            secondaryCta={{ label: "Verify 80G Form 10AC →", href: "/transparency" }}
+          />
         </Container>
       </Section>
     </>

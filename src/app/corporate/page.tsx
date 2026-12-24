@@ -6,9 +6,10 @@ import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { SevaComparisonTable } from "@/components/sxo/SevaComparisonTable";
 import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Corporate & CSR Partnerships · Janaseva Ashrama Bangalore",
+  title: "Corporate & CSR Partnerships | Janaseva Ashrama",
   description:
     "CSR partnerships, employee volunteering days, payroll giving, and verified impact reporting with Janaseva Ashrama. Form 10AC 80G tax benefit.",
   alternates: {
@@ -49,6 +50,11 @@ export default function CorporatePage() {
         name: "Corporate & CSR Partnerships · Janaseva Ashrama Bangalore",
         description:
           "MCA Form CSR-1 approved (CSR00078800) child welfare grants, employee volunteering days, and payroll giving under Section 135 of the Companies Act, 2013.",
+        dateModified: SITE_LAST_UPDATED_ISO,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         mainEntity: {
           "@type": "NGO",
           "@id": `${SITE.url}/#organization`,

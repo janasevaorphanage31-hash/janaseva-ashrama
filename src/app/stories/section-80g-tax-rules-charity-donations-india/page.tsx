@@ -129,7 +129,7 @@ export default function Section80gRulesPage() {
           "Learn how Section 80G tax deductions work for charity donations in India, covering the Old Regime, ₹2,000 cash cap, Form 10AC, and Form 10BE.",
         image: `${SITE.url}${HERO_IMAGE}`,
         datePublished: "2026-12-16T09:00:00+05:30",
-        dateModified: "2026-12-16T09:00:00+05:30",
+        dateModified: "2026-12-24T16:00:00+05:30",
         inLanguage: "en-IN",
         author: {
           "@type": "Person",

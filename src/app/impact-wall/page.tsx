@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Section, Container } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
 import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { getImpactWall } from "@/lib/content";
 import { formatINR, SITE } from "@/lib/site";
@@ -136,6 +137,17 @@ export default async function ImpactWallPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="mt-10">
+            <AioAnswerCapsule
+              id="impact-wall-answer"
+              eyebrow="Verified Real-Time Accounting & Donor Privacy"
+              question="How does Janaseva Ashrama track verified donations and protect donor privacy?"
+              answer={`Our Live Impact Wall aggregates only settled, non-refunded Razorpay and bank-verified contributions supporting the 25 boys at Turahalli, Bengaluru. No personal phone numbers, emails, or PAN data are ever exposed publicly, and every verified payment qualifies for 50% Section 80G deduction under Form 10AC (${SITE.urn}).`}
+              primaryCta={{ label: "Sponsor Meals Now →", href: "/donate" }}
+              secondaryCta={{ label: "Inspect Official PDFs →", href: "/transparency" }}
+            />
           </div>
         </Container>
       </Section>

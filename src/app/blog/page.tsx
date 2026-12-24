@@ -18,6 +18,20 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: `${SITE.url}/media/hero-star-hearts.jpg`,
+        width: 1200,
+        height: 675,
+        alt: "Janaseva Ashrama Blog & Donor Guides Bengaluru",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog & Donor Insights · Janaseva Ashrama Bangalore",
+    description: "Verified guides on Section 80G tax exemptions, Annadana meals, and CSR in Bangalore.",
+    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
 };
 

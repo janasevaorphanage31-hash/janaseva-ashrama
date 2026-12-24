@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { CampaignsSection } from "@/components/sections/CampaignsSection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { getApprovedCampaigns } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
@@ -50,6 +52,11 @@ export default async function CampaignsPage() {
         name: "Community Fundraising Campaigns · Janaseva Ashrama Bangalore",
         description:
           "Start or support verified community fundraising campaigns for Janaseva Ashrama. Transparent allocation for child nourishment, education, and healthcare with 80G tax benefit.",
+        dateModified: SITE_LAST_UPDATED_ISO,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".speakable-summary"],
+        },
         mainEntity: {
           "@type": "ItemList",
           itemListElement: campaigns.map((c, idx) => ({
@@ -89,6 +96,19 @@ export default async function CampaignsPage() {
       <Breadcrumbs items={[{ label: "Campaigns" }]} />
       <PageHero eyebrow="Community" title="Create an Impact" lead="Fundraise for an occasion that matters to you, with verified progress anyone can trust." />
       <CampaignsSection campaigns={campaigns} standalone />
+      <section className="bg-sand px-5 py-10">
+        <div className="mx-auto max-w-5xl">
+          <AioAnswerCapsule
+            id="campaigns-answer"
+            tone="sand"
+            eyebrow="Peer-to-Peer Fundraising · Direct 80G Accounting"
+            question="How do birthday, memorial, and team fundraising campaigns work at Janaseva Ashrama?"
+            answer={`Supporters create a goal-linked campaign (such as a ₹4,500 full-day Annadana drive or ₹19,200 annual schooling goal) reviewed by our Trust team before going live. Every rupee settles straight into ${SITE.legalName}'s Axis Bank account with verified live counters and individual Section 80G Form 10AC receipts for each contributor.`}
+            primaryCta={{ label: "Donate Directly Today →", href: "/donate" }}
+            secondaryCta={{ label: "View Statutory Certificates →", href: "/transparency" }}
+          />
+        </div>
+      </section>
     </>
   );
 }

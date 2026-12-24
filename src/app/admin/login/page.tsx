@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAdminSession, loginAdmin } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Admin Sign In · Janaseva Ashrama",
+  robots: { index: false, follow: false },
+};
 
 async function submit(formData: FormData) {
   "use server";

@@ -193,7 +193,7 @@ export const BANGALORE_LOCALITIES: LocalityData[] = [
       },
       {
         q: "Can Jayanagar donors sponsor meals online?",
-        a: "Yes, you can make instant contributions via UPI (Google Pay, PhonePe, Paytm) at https://www.janasevaorphanage.org/donate and receive an instant 80G tax receipt.",
+        a: "Yes, you can make instant contributions via UPI (Google Pay, PhonePe, Paytm) at https://www.janasevaashrama.org/donate and receive an instant 80G tax receipt.",
       },
     ],
   },

@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 import { TrackingScripts } from "@/components/TrackingScripts";
 import { LiveVisitorTracker } from "@/components/LiveVisitorTracker";
 import { getMarketingConfig } from "@/lib/marketing-agent";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 
 export const revalidate = 300;
 
@@ -109,8 +110,6 @@ export const metadata: Metadata = {
     title: "Janaseva Ashrama: Bangalore Orphanage & Children's Home",
     description:
       "Support 25 resident boys at Janaseva Ashrama Bangalore. Sponsor hot meals, education kits, and birthday celebrations. 80G tax-exempt & JJ Act registered.",
-    site: "@janasevaashrama",
-    creator: "@janasevaashrama",
     images: [`${SITE.url}/media/hero-star-hearts.jpg`],
   },
   alternates: {
@@ -119,6 +118,9 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google40ecaabef6839658",
     other: {
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+        : {}),
       "facebook-domain-verification": [
         "n1isx3zr9txq42ao1jv60szinn07pk",
         "t5wvmn4n09kme9jxpki97hd09ywtq3",
@@ -176,16 +178,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name: "Bengaluru, Karnataka, India",
         },
         datePublished: "2013-04-02T00:00:00+05:30",
-        dateModified: "2026-12-16T12:00:00+05:30",
-        sameAs: [
-          SITE.mapsUrl,
-          SITE.mapsCidUrl,
-          SITE.instagramUrl,
-          SITE.facebookUrl,
-          SITE.twitterUrl,
-          SITE.linkedinUrl,
-          "https://www.youtube.com/@janasevaashrama",
-        ],
+        dateModified: SITE_LAST_UPDATED_ISO,
+        sameAs: SITE.verifiedSocialSameAs,
         hasMap: {
           "@type": "Map",
           url: SITE.mapsPlaceUrl,
@@ -349,7 +343,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         name: SITE.name,
         alternateName: ["Janaseva Orphanage", "Janaseva Ashrama Bangalore"],
         image: `${SITE.url}/media/hero-star-hearts.jpg`,
-        dateModified: "2026-12-16T12:00:00+05:30",
+        dateModified: SITE_LAST_UPDATED_ISO,
         publisher: { "@id": `${SITE.url}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
@@ -395,8 +389,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <meta name="target" content="all" />
         <meta name="audience" content="all" />
 
-        {/* Machine-Readable AI Discovery Links */}
-        <link rel="author" href="/llms.txt" type="text/plain" />
+        {/* Machine-Readable AI & Authorship Discovery Links */}
+        <link rel="author" href="/about/sunita-bai" type="text/html" />
+        <link rel="alternate" href="/llms.txt" type="text/plain" title="Janaseva Ashrama AI Fact Sheet" />
         <link rel="help" href="/ai/faq.json" type="application/json" />
         <link rel="describedby" href="/ai/summary.json" type="application/json" />
 

@@ -4,46 +4,45 @@ import { CelebrateBirthdayClient } from "@/components/CelebrateBirthdayClient";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE } from "@/lib/site";
 import { AioAnswerCapsule } from "@/components/sxo/AioAnswerCapsule";
-import { buildWishVideoObjectsJsonLd } from "@/lib/seo-schema";
+import { buildWishVideoObjectsJsonLd, SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title: "Birthday, Anniversary & Memorial Seva | Janaseva Ashrama",
+  title: "Anniversary, Pitru Smarane & Memorial Seva | Janaseva Ashrama",
   description:
-    "Celebrate birthdays, anniversaries, or memorial days with 25 boys at Janaseva Ashrama in Bengaluru. Book visits or Annadana meals with 80G tax benefit.",
+    "Honor wedding anniversaries, parents' Pitru Smarane, or memorial days by sponsoring Annadana feasts for 25 boys in Bengaluru with 80G tax receipts.",
   keywords: [
-    "special day celebration in ashrama bangalore",
-    "celebrate birthday in ashrama bangalore",
-    "celebrate wedding anniversary at orphanage bangalore",
     "memorial meal seva bangalore orphanage",
     "shraddha punyatithi annadana bangalore",
-    "sponsor meal on birthday bangalore",
-    "janaseva ashrama celebration booking",
+    "celebrate wedding anniversary at orphanage bangalore",
+    "pitru smarane food donation bangalore",
+    "special day celebration in ashrama bangalore",
+    "janaseva ashrama memorial seva",
   ],
   alternates: {
     canonical: `${SITE.url}/celebrate-special-day`,
   },
   openGraph: {
-    title: "Special Day Celebration at Janaseva Ashrama Bangalore",
+    title: "Anniversary & Memorial Annadana Seva | Janaseva Ashrama Bangalore",
     description:
-      "Share your joyful milestones or sacred memories by feeding 25 resident children. Sponsor an Annadana feast or book an in-person visit slot today.",
+      "Honour wedding anniversaries, milestones, or Pitru Smarane memories by feeding 25 boys in Turahalli, Bengaluru with peace prayers and 80G receipts.",
     url: `${SITE.url}/celebrate-special-day`,
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/hero-star-hearts.jpg`,
+        url: `${SITE.url}/media/real-prayer-closeup.jpg`,
         width: 1200,
         height: 675,
-        alt: "Special Day Celebration at Janaseva Ashrama Bangalore",
+        alt: "Anniversary and Memorial Annadana Prayer at Janaseva Ashrama",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Special Day Celebration at Janaseva Ashrama Bangalore",
-    description: "Sponsor meals or visit Janaseva Ashrama on your special day.",
-    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
+    title: "Anniversary & Memorial Annadana Seva | Janaseva Ashrama",
+    description: "Sponsor memorial meals or anniversary Annadana for 25 boys in Bengaluru.",
+    images: [`${SITE.url}/media/real-prayer-closeup.jpg`],
   },
 };
 
@@ -59,9 +58,10 @@ export default async function CelebrateSpecialDayPage() {
         "@type": "WebPage",
         "@id": `${SITE.url}/celebrate-special-day#webpage`,
         url: `${SITE.url}/celebrate-special-day`,
-        name: "Birthday, Anniversary & Memorial Seva | Janaseva Ashrama",
+        name: "Anniversary, Pitru Smarane & Memorial Seva | Janaseva Ashrama",
         description:
-          "Celebrate birthdays, wedding anniversaries, or memorial days with 25 boys at Janaseva Ashrama in Bengaluru with Form 10AC 80G tax exemption.",
+          "Honor wedding anniversaries, family milestones, or Pitru Smarane / memorial days by sponsoring Annadana feasts for 25 boys in Bengaluru.",
+        dateModified: SITE_LAST_UPDATED_ISO,
         inLanguage: "en-IN",
         speakable: {
           "@type": "SpeakableSpecification",
@@ -86,10 +86,10 @@ export default async function CelebrateSpecialDayPage() {
         mainEntity: [
           {
             "@type": "Question",
-            name: "How can I sponsor a birthday, anniversary, or memorial feast at Janaseva Ashrama?",
+            name: "Can I sponsor Pitru Smarane (memorial) or wedding anniversary meals for 25 children?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Choose a celebration package starting at ₹700 for a personalized 25-boy prayer and song video or ₹1,500–₹7,501 for cake cutting, school kits, or full-day Annadana meals. You can visit daily between 10:00 AM and 6:00 PM or celebrate remotely with instant Form 10AC 80G tax receipts.",
+              text: "Yes. Families offer sacred Annadana feasts (₹2,500 festive lunch, ₹3,000 lunch & dinner, or ₹4,500 full-day meals) and prayer recitations (₹700 blessing video) on wedding anniversaries and departed elders' remembrance days. Every gift includes an instant 50% Section 80G receipt.",
             },
           },
         ],
@@ -108,22 +108,22 @@ export default async function CelebrateSpecialDayPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Breadcrumbs items={[{ label: "Special Day Seva" }]} />
+      <Breadcrumbs items={[{ label: "Anniversary & Memorial Seva" }]} />
       <PageHero
-        eyebrow="Special Day Seva"
-        title="Celebrate Your Special Day with 25 Children"
-        lead="Turn your Birthday, Wedding Anniversary, Memorial Day, or Family Milestone into an unforgettable day of nourishment and blessings at Janaseva Ashrama, Bengaluru."
+        eyebrow="Anniversaries · Pitru Smarane · Family Milestones"
+        title="Honour Anniversaries & Sacred Memories With Annadana"
+        lead="Dedicate a nourishing meal or full-day feast for 25 resident boys in honour of wedding anniversaries, elders' Pitru Tithi remembrance, or career milestones in Bengaluru."
       />
 
       <Section className="py-10">
         <Container className="space-y-8">
           <AioAnswerCapsule
             id="special-day-quick-answer"
-            eyebrow="Special Day Seva · Turahalli, Bengaluru"
-            question="How can I sponsor a birthday, anniversary, or memorial feast at Janaseva Ashrama?"
-            answer="Choose a celebration package starting at ₹700 for a personalized 25-boy prayer and song video or ₹1,500–₹7,501 for cake cutting, school kits, or full-day Annadana meals. You can visit daily between 10:00 AM and 6:00 PM or celebrate remotely with instant Form 10AC 80G tax receipts."
-            primaryCta={{ label: "Select Celebration Option ↓", href: "#special-day-packages" }}
-            secondaryCta={{ label: "Donate General Annadana →", href: "/donate" }}
+            eyebrow="Anniversary & Memorial Seva · Turahalli, Bengaluru"
+            question="How do families dedicate wedding anniversary or memorial (Pitru Smarane) meals at Janaseva Ashrama?"
+            answer="Families dedicate a festive satvik lunch (₹2,500), two full meals (₹3,000), or full-day 4-meal Annadana (₹4,500) in honour of their anniversary or departed elders. The 25 boys offer sacred peace prayers mentioning your family's names, and an instant 50% Section 80G tax receipt is sent to your WhatsApp."
+            primaryCta={{ label: "Select Seva Package ↓", href: "#special-day-packages" }}
+            secondaryCta={{ label: "Birthday Celebrations Hub →", href: "/celebrate-birthday" }}
           />
           <div id="special-day-packages">
             <CelebrateBirthdayClient content={siteContent} wishVideos={siteContent.wishVideos} />

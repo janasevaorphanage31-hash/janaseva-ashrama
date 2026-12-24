@@ -9,7 +9,7 @@ import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Direct Giving & Impact Areas · Janaseva Ashrama Bangalore",
+  title: "Direct Giving & Impact Basket | Janaseva Ashrama",
   description:
     "Select essential meal kits, nutritious milk, school books, or medical support for 25 resident boys at Janaseva Ashrama. Form 10AC 80G tax benefit.",
   alternates: {

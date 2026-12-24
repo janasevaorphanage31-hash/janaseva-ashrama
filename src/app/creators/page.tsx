@@ -6,9 +6,10 @@ import { SubpageJsonLd } from "@/components/sxo/PageSchema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Creator & Influencer Impact Campaigns | Janaseva Ashrama",
+  title: "Creator Impact Campaigns | Janaseva Ashrama",
   description:
     "Launch an approved Janaseva fundraising campaign for your audience with one shareable page, UPI QR code, and transparent contribution progress.",
+  robots: { index: false, follow: true },
   alternates: {
     canonical: `${SITE.url}/creators`,
   },

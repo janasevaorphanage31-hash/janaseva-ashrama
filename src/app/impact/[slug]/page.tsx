@@ -4,8 +4,8 @@ import { getImpactItem, getImpactItems } from "@/lib/content";
 import { ImpactDetailClient } from "@/components/ImpactDetailClient";
 import { SITE, formatINR } from "@/lib/site";
 import {
+  formatItemSeoTitle,
   formatSeoDescription,
-  formatSeoTitle,
   OFFER_PRICE_VALID_UNTIL,
   OFFER_VALID_FROM,
 } from "@/lib/seo-schema";
@@ -19,12 +19,7 @@ export async function generateMetadata({
   const item = await getImpactItem(slug);
   if (!item) return { title: "Impact Area Not Found | Janaseva Ashrama" };
 
-  const priceSuffix = ` (${formatINR(item.unitPrice)})`;
-  const fullCandidate = `${item.name}${priceSuffix} | Janaseva Ashrama`;
-  const seoTitle =
-    fullCandidate.length <= 62
-      ? fullCandidate
-      : formatSeoTitle(`${item.name}${priceSuffix} | Janaseva`, 62);
+  const seoTitle = formatItemSeoTitle(item.name, formatINR(item.unitPrice), 58);
   const seoDesc = formatSeoDescription(
     `${item.description} Sponsor via Janaseva Ashrama Bangalore with instant 80G tax receipt.`
   );

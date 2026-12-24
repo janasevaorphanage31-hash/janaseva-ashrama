@@ -123,7 +123,7 @@ export default function CorporateCsrPartnershipsPage() {
           "How Indian companies fund verified child welfare NGOs in Bangalore under Section 135, Schedule VII, MCA Form CSR-1, and Section 80G compliance.",
         image: `${SITE.url}${HERO_IMAGE}`,
         datePublished: "2026-12-16T11:30:00+05:30",
-        dateModified: "2026-12-16T11:30:00+05:30",
+        dateModified: "2026-12-24T16:00:00+05:30",
         inLanguage: "en-IN",
         author: {
           "@type": "Person",

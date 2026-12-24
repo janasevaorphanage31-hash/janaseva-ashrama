@@ -169,24 +169,24 @@ export function FloatingSocials() {
               </div>
             </a>
 
-            {/* 5. X (Twitter) */}
+            {/* 5. Official YouTube Channel */}
             <a
-              href={SITE.twitterUrl}
+              href={SITE.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
-                track("floating_social_click", { channel: "twitter" });
+                track("floating_social_click", { channel: "youtube" });
                 setOpen(false);
               }}
-              title="Official X Handle"
+              title="Official YouTube Channel"
               className="group flex items-center gap-2 tap-scale"
             >
               <span className="rounded-xl bg-teal-950/95 text-white px-2.5 py-1 text-[11px] font-bold shadow-md ring-1 ring-white/10 backdrop-blur-xs whitespace-nowrap opacity-95 group-hover:opacity-100 transition">
-                X (Twitter)
+                YouTube
               </span>
-              <div className="focus-ring flex h-11 w-11 items-center justify-center rounded-2xl bg-[#000000] text-white shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition hover:scale-110 active:scale-95 ring-2 ring-white border border-white/20">
-                <svg className="h-4.5 w-4.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              <div className="focus-ring flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FF0000] text-white shadow-[0_4px_16px_rgba(255,0,0,0.35)] transition hover:scale-110 active:scale-95 ring-2 ring-white border border-white/20">
+                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                 </svg>
               </div>
             </a>

@@ -48,7 +48,7 @@ export function AioAnswerCapsule({
           {eyebrow}
         </span>
         <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5">
-          ✓ Verified Nov 2026 · JJ Act {SITE.jjActNumber}
+          ✓ Verified Dec 2026 · JJ Act {SITE.jjActNumber}
         </span>
       </div>
 
@@ -59,7 +59,7 @@ export function AioAnswerCapsule({
         {question}
       </h2>
 
-      <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-teal-950/85">
+      <p className="speakable-summary mt-2.5 text-sm sm:text-base leading-relaxed text-teal-950/85">
         {answer}
       </p>
 

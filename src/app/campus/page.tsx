@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container, PageHero, Section } from "@/components/ui";
 import { CampusAboutSection } from "@/components/sxo/CampusAboutSection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ export default function CampusPage() {
         name: "About Janaseva Ashrama & Active Campus (Turahalli, Bengaluru)",
         description:
           "About Janaseva Ashrama's active Turahalli residential home caring for 25 boys in South Bengaluru, visiting hours, daily care schedule, statutory credentials, and future campus expansion roadmap.",
-        dateModified: "2026-12-04",
+        dateModified: SITE_LAST_UPDATED_ISO,
         inLanguage: "en-IN",
         speakable: {
           "@type": "SpeakableSpecification",

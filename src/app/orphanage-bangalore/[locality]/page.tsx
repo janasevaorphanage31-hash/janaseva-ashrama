@@ -6,7 +6,7 @@ import { AshramaMapEmbed } from "@/components/AshramaMapEmbed";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BANGALORE_LOCALITIES } from "@/lib/locations-data";
 import { SITE } from "@/lib/site";
-import { formatSeoDescription, formatSeoTitle } from "@/lib/seo-schema";
+import { formatSeoDescription, formatSeoTitle, SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 
 interface PageProps {
   params: Promise<{ locality: string }>;
@@ -30,9 +30,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const locationPhrase = /bangalore|bengaluru/i.test(loc.name) ? loc.name : `${loc.name}, Bangalore`;
-  const title = formatSeoTitle(`Orphanage Near ${locationPhrase} | Janaseva Ashrama`, 62);
+  const title = formatSeoTitle(`Orphanage Near ${locationPhrase} | Janaseva Ashrama`, 58);
   const description = formatSeoDescription(
-    `Orphanage near ${locationPhrase} (${loc.distanceKm} from Turahalli). Sponsor Annadana meals, celebrate birthdays with 25 boys & claim 80G tax benefit.`
+    `Orphanage near ${locationPhrase} (${loc.distanceKm} from Turahalli). Sponsor Annadana meals, celebrate birthdays with 25 boys & claim 80G tax benefit.`,
+    154
   );
 
   return {
@@ -200,9 +201,10 @@ export default async function LocalityPage({ params }: PageProps) {
         "@id": `${SITE.url}/orphanage-bangalore/${loc.slug}#webpage`,
         url: `${SITE.url}/orphanage-bangalore/${loc.slug}`,
         name: `Orphanage near ${loc.name}, Bangalore (${loc.distanceKm}) · Janaseva Ashrama`,
+        dateModified: SITE_LAST_UPDATED_ISO,
         speakable: {
           "@type": "SpeakableSpecification",
-          cssSelector: ["h1", "h2", ".locality-answer-block"],
+          cssSelector: ["h1", ".speakable-summary", ".locality-answer-block"],
         },
       },
       {
@@ -262,7 +264,7 @@ export default async function LocalityPage({ params }: PageProps) {
               <h2 className="text-2xl font-serif font-bold text-stone-900 mb-3">
                 Serving the Community of {loc.name} ({loc.kannadaName})
               </h2>
-              <p className="locality-answer-block text-stone-700 text-base leading-relaxed mb-4">
+              <p className="locality-answer-block speakable-summary text-stone-700 text-base leading-relaxed mb-4">
                 {loc.description}
               </p>
               <p className="text-stone-700 text-base leading-relaxed">

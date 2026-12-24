@@ -17,44 +17,48 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     "/gift/*",
     "/my-impact",
     "/thank-you",
+    "/campaigns/new",
   ];
 
-  const aiAndSearchCrawlers = [
-    "*",
+  const searchAndAiSearchBots = [
     "Googlebot",
-    "Google-Extended",
     "Bingbot",
+    "Applebot",
     "OAI-SearchBot",
     "ChatGPT-User",
-    "GPTBot",
-    "PerplexityBot",
-    "ClaudeBot",
     "Claude-SearchBot",
     "Claude-User",
+    "PerplexityBot",
     "Perplexity-User",
-    "Applebot",
-    "Applebot-Extended",
-    "Amazonbot",
-    "CCBot",
-    "FacebookBot",
-    "facebookexternalhit",
-    "Meta-ExternalAgent",
-    "Bytespider",
-    "cohere-ai",
     "DuckAssistBot",
-    "YouBot",
-    "Diffbot",
   ];
 
   return {
-    rules: aiAndSearchCrawlers.map((userAgent) => ({
-      userAgent,
-      allow: "/",
-      disallow: protectedRoutes,
-    })),
-    sitemap: [
-      `${ashramaUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: protectedRoutes,
+      },
+      {
+        userAgent: searchAndAiSearchBots,
+        allow: "/",
+        disallow: protectedRoutes,
+      },
+      {
+        userAgent: [
+          "GPTBot",
+          "ClaudeBot",
+          "Google-Extended",
+          "Applebot-Extended",
+          "CCBot",
+          "Bytespider",
+          "Meta-ExternalAgent",
+        ],
+        allow: "/",
+        disallow: protectedRoutes,
+      },
     ],
-    host: ashramaUrl,
+    sitemap: [`${ashramaUrl}/sitemap.xml`],
   };
 }

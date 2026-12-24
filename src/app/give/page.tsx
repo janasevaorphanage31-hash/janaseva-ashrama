@@ -7,43 +7,42 @@ import { TaxSavingsCalculator } from "@/components/sxo/TaxSavingsCalculator";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Quick Annadana Meals & Seva | Janaseva Ashrama Bangalore",
+  title: "Quick Shagun & Instant Micro-Seva (₹11+) | Janaseva Ashrama",
   description:
-    "Sponsor breakfast (₹1,500), lunch (₹2,500), full-day Annadana (₹4,500), or milk from ₹11 for 25 boys in Bengaluru with 80G Form 10AC tax receipts.",
+    "Give auspicious daily Shagun starting ₹11 cow milk, ₹21 fruit, ₹51 breakfast, or ₹101 lunch for 25 boys in Bengaluru via 1-tap UPI & 80G receipt.",
   keywords: [
-    "donate to orphanage bangalore",
-    "janaseva ashrama donate",
-    "sponsor child food bangalore",
-    "annadana donation bangalore",
-    "80g donation bangalore",
-    "children home donation bangalore",
+    "shagun micro giving bangalore",
+    "₹11 milk donation orphanage",
+    "₹101 meal donation bangalore",
+    "upi autopay charity bangalore",
+    "instant upi seva janaseva ashrama",
   ],
   alternates: {
     canonical: `${SITE.url}/give`,
   },
   openGraph: {
-    title: "Quick Annadana & Tier Seva | Janaseva Ashrama Bangalore",
+    title: "Quick Shagun & Micro-Seva (₹11–₹501) | Janaseva Ashrama",
     description:
-      "Sponsor immediate daily meals, milk, school kits, and shelter for 25 resident boys in Bengaluru with instant Form 10AC Section 80G tax receipts.",
+      "Immediate 1-tap micro-seva from ₹11 cow milk to ₹101 hot lunch and ₹251 Vidya kits for 25 resident boys in Bengaluru with 80G Form 10AC receipts.",
     url: `${SITE.url}/give`,
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/real-warm-milk-mugs.jpg`,
+        url: `${SITE.url}/media/real-milk-banana-boy.jpg`,
         width: 1200,
         height: 675,
-        alt: "Janaseva Ashrama Resident Children Bangalore",
+        alt: "Morning Cow Milk & Fruit Seva for Boys at Janaseva Ashrama",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Quick Annadana & Tier Seva | Janaseva Ashrama Bangalore",
+    title: "Quick Shagun & Micro-Seva (₹11+) | Janaseva Ashrama",
     description:
-      "Sponsor immediate meals from ₹11 to ₹4,500 for 25 resident boys in Bengaluru. Instant Form 10AC 80G tax receipt.",
-    images: [`${SITE.url}/media/real-warm-milk-mugs.jpg`],
+      "Give ₹11 cow milk, ₹51 breakfast, or ₹101 hot lunch via 1-tap UPI for 25 resident boys in Bengaluru.",
+    images: [`${SITE.url}/media/real-milk-banana-boy.jpg`],
   },
 };
 
@@ -107,10 +106,10 @@ export default function GivePage() {
         mainEntity: [
           {
             "@type": "Question",
-            name: "What can my online donation sponsor for Janaseva Ashrama boys today?",
+            name: "Can I make a quick ₹11, ₹51, or ₹101 micro-donation or UPI AutoPay pledge?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Even ₹51 serves warm breakfast or ₹101 serves a full satvik lunch; ₹700 books a 25-boy personalized WhatsApp birthday song; ₹1,500 feeds all 25 boys breakfast; ₹4,500 covers all 4 meals for a full day. Every verified payment earns an instant Form 10AC Section 80G tax deduction receipt.",
+              text: "Yes. Choose sacred Shagun amounts like ₹11 (morning cow milk), ₹21 (fresh orchard fruit), ₹51 (hot breakfast), ₹101 (full satvik lunch), or ₹251 (school Vidya kit) one-time or via pause-anytime UPI AutoPay with instant Form 10AC Section 80G receipts.",
             },
           },
         ],
@@ -126,13 +125,13 @@ export default function GivePage() {
       />
       <header className="mx-auto max-w-5xl text-center mb-4 sm:mb-6 px-2">
         <p className="inline-flex items-center gap-1.5 rounded-full bg-teal-900/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-900">
-          Direct Kitchen &amp; Child Welfare Seva · 80G Exempt
+          Sacred Shagun &amp; Instant Micro-Seva · ₹11 Upwards
         </p>
         <h1 className="mt-2 font-display text-2xl sm:text-4xl font-black text-[#042825] tracking-tight">
-          Quick Annadana &amp; Tier Seva for 25 Resident Boys
+          Quick Shagun &amp; 1-Tap Micro-Seva (₹11–₹501)
         </h1>
         <p className="speakable-summary mt-1.5 max-w-2xl mx-auto text-xs sm:text-sm text-teal-950/80 font-medium">
-          Choose direct daily meals, milk, or Vidya kits from ₹11 to ₹4,500 at Janaseva Ashrama Bengaluru with instant 80G receipt.
+          Share sacred everyday blessings from ₹11 cow milk to ₹101 hot lunch or set a pause-anytime UPI AutoPay for 25 boys in Turahalli.
         </p>
       </header>
       <Suspense
@@ -149,14 +148,14 @@ export default function GivePage() {
       <div className="mx-auto max-w-5xl mt-10 space-y-8 pb-8">
         <AioAnswerCapsule
           id="give-quick-answer"
-          eyebrow="Quick Donation & 80G Summary"
-          question="What can my online donation sponsor for Janaseva Ashrama boys today?"
-          answer={`Even ₹51 serves warm breakfast or ₹101 serves a full satvik lunch; ₹700 books a 25-boy personalized WhatsApp birthday song; ₹1,500 feeds all 25 boys breakfast; ₹4,500 covers all 4 meals for a full day. Every verified payment earns an instant Form 10AC Section 80G tax deduction receipt.`}
-          primaryCta={{ label: "Book Birthday Blessing (₹700+) →", href: "/celebrate-birthday" }}
-          secondaryCta={{ label: "Verify 80G & JJ Act →", href: "/transparency" }}
+          eyebrow="Micro-Giving & Nitya Seva Summary"
+          question="Can I give small daily Shagun amounts like ₹11, ₹51, or ₹101 via UPI?"
+          answer={`Yes. Every small act adds up for our 25 boys in Turahalli: ₹11 buys fresh morning cow milk, ₹51 serves idli breakfast, ₹101 feeds a hot satvik lunch, and ₹251 funds school notebooks. Looking to sponsor full-day 25-boy meals (₹2,500–₹4,500)? Use our main Annadana portal with full 80G Form 10AC tax receipts.`}
+          primaryCta={{ label: "Sponsor Full 25-Boy Meals →", href: "/donate" }}
+          secondaryCta={{ label: "Book Birthday Video (₹700) →", href: "/celebrate-birthday" }}
         />
         <SevaComparisonTable variant="sponsorship" />
-        <TaxSavingsCalculator defaultAmount={2500} />
+        <TaxSavingsCalculator defaultAmount={501} />
       </div>
     </div>
   );
