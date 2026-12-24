@@ -74,8 +74,11 @@ export function TrackingScripts({
   clarityProjectId: propClarityId,
 }: TrackingScriptsProps) {
   // Resolve configuration from props or public environment variables (strictly validated)
-  const metaPixelId =
-    (propPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "1048447887552556").trim();
+  const metaPixelId = (
+    propPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || "1048447887552556"
+  )
+    .replace(/\D/g, "")
+    .trim();
   const googleAdsId = normalizeGoogleTagId(
     propGoogleAdsId || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || process.env.NEXT_PUBLIC_GTAG_ID || "",
   );
@@ -130,20 +133,6 @@ export function TrackingScripts({
             'ad_personalization': 'granted',
             'analytics_storage': 'granted'
           });
-          if (typeof window.fbq !== 'function') {
-            var n = function() {
-              if (n.callMethod) {
-                n.callMethod.apply(n, arguments);
-              } else {
-                n.queue.push(arguments);
-              }
-            };
-            n.queue = [];
-            n.loaded = true;
-            n.version = '2.0';
-            window.fbq = n;
-            window._fbq = n;
-          }
         `}
       </Script>
 
@@ -153,15 +142,18 @@ export function TrackingScripts({
           <Script id="meta-pixel-init" strategy="afterInteractive">
             {`
               !function(f,b,e,v,n,t,s)
-              {if(f.fbq && f.fbq.callMethod)return;n=f.fbq=function(){n.callMethod?
+              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
               n.callMethod.apply(n,arguments):n.queue.push(arguments)};
               if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
               n.queue=[];t=b.createElement(e);t.async=!0;
               t.src=v;s=b.getElementsByTagName(e)[0];
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '${metaPixelId}');
-              fbq('track', 'PageView');
+              if (window.__JANASEVA_FBQ_PIXEL__ !== '${metaPixelId}') {
+                window.__JANASEVA_FBQ_PIXEL__ = '${metaPixelId}';
+                fbq('init', '${metaPixelId}');
+                fbq('track', 'PageView');
+              }
             `}
           </Script>
           <noscript>

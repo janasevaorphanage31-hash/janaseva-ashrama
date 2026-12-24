@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { createHash } from "node:crypto";
 import {
   buildMetaCapiEventPayload,
@@ -92,5 +94,16 @@ test("Meta Conversions API (CAPI) Payload, Hashing & Deduplication", async (t) =
     ]);
     assert.strictEqual(res.ok, true);
     assert.strictEqual(res.skipped, true);
+  });
+
+  await t.test("TrackingScripts bootstraps single unified fbq/_fbq stub without conflicting duplicate versions", () => {
+    const src = fs.readFileSync(
+      path.join(process.cwd(), "src/components/TrackingScripts.tsx"),
+      "utf8",
+    );
+    const fbqAssignments = src.match(/window\._fbq\s*=/g) || [];
+    assert.strictEqual(fbqAssignments.length, 0);
+    assert.match(src, /if\(f\.fbq\)return;/);
+    assert.match(src, /window\.__JANASEVA_FBQ_PIXEL__/);
   });
 });
