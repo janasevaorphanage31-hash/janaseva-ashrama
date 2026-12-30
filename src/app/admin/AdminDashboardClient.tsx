@@ -121,26 +121,29 @@ export default function AdminDashboardClient({ initialSession }: AdminDashboardP
   // Sync tab with URL search parameter on mount & updates
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const tabParam = params.get("tab") as Tab | null;
-    const validTabs: Tab[] = [
-      "analytics",
-      "crm",
-      "subscriptions",
-      "marketing",
-      "celebrations",
-      "content",
-      "media",
-      "catalogs",
-      "documents",
-      "community",
-      "team",
-    ];
-    if (tabParam && validTabs.includes(tabParam)) {
-      setActiveTab(tabParam);
-    } else if (params.get("tab") === "whatsapp") {
-      setActiveTab("analytics");
-    }
+    const t = setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab") as Tab | null;
+      const validTabs: Tab[] = [
+        "analytics",
+        "crm",
+        "subscriptions",
+        "marketing",
+        "celebrations",
+        "content",
+        "media",
+        "catalogs",
+        "documents",
+        "community",
+        "team",
+      ];
+      if (tabParam && validTabs.includes(tabParam)) {
+        setActiveTab(tabParam);
+      } else if (params.get("tab") === "whatsapp") {
+        setActiveTab("analytics");
+      }
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
 
   function handleTabChange(tab: Tab) {
@@ -1978,13 +1981,18 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
   // Real-time 60-second live visitor polling loop when on analytics tab (paused when tab is hidden)
   useEffect(() => {
     if (activeTab !== "analytics") return;
-    void fetchLiveTelemetry();
-    if (!liveAutoRefresh) return;
+    const t = setTimeout(() => {
+      void fetchLiveTelemetry();
+    }, 0);
+    if (!liveAutoRefresh) return () => clearTimeout(t);
     const interval = setInterval(() => {
       if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       void fetchLiveTelemetry();
     }, 60000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(t);
+      clearInterval(interval);
+    };
   }, [activeTab, liveAutoRefresh]);
 
   return (
@@ -2383,7 +2391,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   </div>
 
                   <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-xs">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">Today's Visitors</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">Today&apos;s Visitors</p>
                     <p className="mt-2 font-display text-3xl font-bold text-white">
                       {liveTelemetry?.today?.uniqueVisitors || analyticsData?.funnel?.visits || 0}
                     </p>
@@ -2391,7 +2399,7 @@ May Lord Shiva and the children's prayers bring lasting happiness and peace to y
                   </div>
 
                   <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-xs">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">Today's Page Views</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">Today&apos;s Page Views</p>
                     <p className="mt-2 font-display text-3xl font-bold text-white">
                       {liveTelemetry?.today?.pageViews || 0}
                     </p>

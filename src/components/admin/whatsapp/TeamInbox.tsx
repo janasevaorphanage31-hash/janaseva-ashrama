@@ -135,13 +135,18 @@ export function TeamInbox({ currentUserId }: { currentUserId?: number }) {
   }
 
   useEffect(() => {
-    loadConversations();
+    const t = setTimeout(() => {
+      void loadConversations();
+    }, 0);
+    return () => clearTimeout(t);
   }, [activeFilter, search]);
 
   useEffect(() => {
-    if (selectedConvId) {
-      loadConversationThread(selectedConvId);
-    }
+    if (!selectedConvId) return;
+    const t = setTimeout(() => {
+      void loadConversationThread(selectedConvId);
+    }, 0);
+    return () => clearTimeout(t);
   }, [selectedConvId]);
 
   useEffect(() => {
