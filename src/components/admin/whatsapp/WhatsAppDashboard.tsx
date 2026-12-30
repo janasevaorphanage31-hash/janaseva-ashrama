@@ -285,15 +285,21 @@ export function WhatsAppDashboard({ initialSession, initialTab = "inbox" }: What
   }
 
   useEffect(() => {
-    loadHealth();
+    const t = setTimeout(() => {
+      void loadHealth();
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
-    if (activeTab === "contacts") loadContacts();
-    if (activeTab === "templates") loadTemplates();
-    if (activeTab === "campaigns") loadCampaigns();
-    if (activeTab === "automations") loadAutomations();
-    if (activeTab === "ai") loadKnowledge();
+    const t = setTimeout(() => {
+      if (activeTab === "contacts") void loadContacts();
+      if (activeTab === "templates") void loadTemplates();
+      if (activeTab === "campaigns") void loadCampaigns();
+      if (activeTab === "automations") void loadAutomations();
+      if (activeTab === "ai") void loadKnowledge();
+    }, 0);
+    return () => clearTimeout(t);
   }, [activeTab]);
 
   return (
@@ -511,7 +517,7 @@ export function WhatsAppDashboard({ initialSession, initialTab = "inbox" }: What
               </div>
             ) : templates.length === 0 ? (
               <div className="col-span-2 p-6 text-center text-teal-950/40 text-xs">
-                No templates synced yet. Click "Sync from Meta" to fetch approved templates.
+                No templates synced yet. Click &quot;Sync from Meta&quot; to fetch approved templates.
               </div>
             ) : (
               templates.map((tpl) => (
@@ -568,7 +574,7 @@ export function WhatsAppDashboard({ initialSession, initialTab = "inbox" }: What
               </div>
             ) : campaigns.length === 0 ? (
               <div className="col-span-2 p-6 text-center text-teal-950/40 text-xs">
-                No campaigns created yet. Click "+ Create Campaign" to launch a broadcast.
+                No campaigns created yet. Click &quot;+ Create Campaign&quot; to launch a broadcast.
               </div>
             ) : (
               campaigns.map((camp) => (
@@ -967,7 +973,7 @@ export function WhatsAppDashboard({ initialSession, initialTab = "inbox" }: What
               <div className="flex-1 rounded-2xl border border-teal-900/10 bg-cream/20 p-4 text-xs font-sans whitespace-pre-wrap leading-relaxed shadow-inner">
                 {copilotGenerated || (
                   <span className="text-teal-950/40 italic">
-                    Generated broadcast message with Meta WhatsApp tags will appear here. Click "Generate" to create.
+                    Generated broadcast message with Meta WhatsApp tags will appear here. Click &quot;Generate&quot; to create.
                   </span>
                 )}
               </div>

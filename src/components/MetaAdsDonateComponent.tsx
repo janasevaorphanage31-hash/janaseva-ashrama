@@ -565,56 +565,61 @@ export function MetaAdsDonateComponent() {
   // Synchronize amount state ONCE on mount from searchParams or cart
   useEffect(() => {
     if (initializedFromCartRef.current) return;
+    const t = setTimeout(() => {
+      if (initializedFromCartRef.current) return;
 
-    const urlAmt = searchParams.get("amount");
-    if (urlAmt) {
-      const parsed = parseFloat(urlAmt);
-      if (parsed >= 10 && parsed <= 1000000) {
+      const urlAmt = searchParams.get("amount");
+      if (urlAmt) {
+        const parsed = parseFloat(urlAmt);
+        if (parsed >= 10 && parsed <= 1000000) {
+          initializedFromCartRef.current = true;
+          setAmount(parsed);
+          const standardPills = [51, 101, 251, 501, 1000, 1800, 2500, 3000, 4500, 5000, 6000, 9600];
+          if (!standardPills.includes(parsed)) {
+            setCustomAmount(String(parsed));
+            setShowCustomInputInline(true);
+          } else {
+            setCustomAmount("");
+            setShowCustomInputInline(false);
+            if (OFFICIAL_TIERS.some((t) => t.amt === parsed)) setSevaTab("official");
+            if (BIRTHDAY_CELEBRATIONS.some((t) => t.amt === parsed)) setSevaTab("birthday");
+          }
+          if (cart.setDedicatedAmount) cart.setDedicatedAmount(parsed);
+          return;
+        }
+      }
+
+      if (cart.hydrated) {
         initializedFromCartRef.current = true;
-        setAmount(parsed);
-        const standardPills = [51, 101, 251, 501, 1000, 1800, 2500, 3000, 4500, 5000, 6000, 9600];
-        if (!standardPills.includes(parsed)) {
-          setCustomAmount(String(parsed));
-          setShowCustomInputInline(true);
-        } else {
-          setCustomAmount("");
-          setShowCustomInputInline(false);
-          if (OFFICIAL_TIERS.some((t) => t.amt === parsed)) setSevaTab("official");
-          if (BIRTHDAY_CELEBRATIONS.some((t) => t.amt === parsed)) setSevaTab("birthday");
-        }
-        if (cart.setDedicatedAmount) cart.setDedicatedAmount(parsed);
-        return;
-      }
-    }
-
-    if (cart.hydrated) {
-      initializedFromCartRef.current = true;
-      if (cart.total >= 10) {
-        setAmount(cart.total);
-        const standardPills = [51, 101, 251, 501, 1000, 1800, 2500, 3000, 4500, 5000, 6000, 9600];
-        if (!standardPills.includes(cart.total)) {
-          setCustomAmount(String(cart.total));
-          setShowCustomInputInline(true);
-        } else {
-          setCustomAmount("");
-          setShowCustomInputInline(false);
+        if (cart.total >= 10) {
+          setAmount(cart.total);
+          const standardPills = [51, 101, 251, 501, 1000, 1800, 2500, 3000, 4500, 5000, 6000, 9600];
+          if (!standardPills.includes(cart.total)) {
+            setCustomAmount(String(cart.total));
+            setShowCustomInputInline(true);
+          } else {
+            setCustomAmount("");
+            setShowCustomInputInline(false);
+          }
         }
       }
-    }
+    }, 0);
+    return () => clearTimeout(t);
   }, [cart.hydrated, searchParams, cart.setDedicatedAmount, cart.total]);
 
   // Sync occasion from searchParams
   useEffect(() => {
     const urlOccasion = searchParams.get("occasion");
-    if (urlOccasion) {
-      const matchingOcc = OCCASIONS.find(
-        (o) => o.id === urlOccasion.toLowerCase() || o.label.toLowerCase() === urlOccasion.toLowerCase()
-      );
-      if (matchingOcc) {
-        setOccasion(matchingOcc.id);
-        setShowOccasionSelect(true);
-      }
-    }
+    if (!urlOccasion) return;
+    const matchingOcc = OCCASIONS.find(
+      (o) => o.id === urlOccasion.toLowerCase() || o.label.toLowerCase() === urlOccasion.toLowerCase()
+    );
+    if (!matchingOcc) return;
+    const t = setTimeout(() => {
+      setOccasion(matchingOcc.id);
+      setShowOccasionSelect(true);
+    }, 0);
+    return () => clearTimeout(t);
   }, [searchParams]);
 
   // Derived effective donation amount
