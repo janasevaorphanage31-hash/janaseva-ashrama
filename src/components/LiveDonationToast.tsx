@@ -16,69 +16,90 @@ interface RecentDonation {
   cause: string;
 }
 
-const RECENT_DONATIONS: RecentDonation[] = [
-  { id: "1", donorName: "Pooja Gowda", amount: 251, timeAgo: "9 minutes ago", cause: "Annadana Meals" },
-  { id: "2", donorName: "Rajesh & Sunita", amount: 4500, timeAgo: "14 minutes ago", cause: "Full Day Food (25 Boys)" },
-  { id: "3", donorName: "Karthik K.", amount: 3500, timeAgo: "22 minutes ago", cause: "Birthday Feast" },
-  { id: "4", donorName: "Suresh Kumar", amount: 1500, timeAgo: "35 minutes ago", cause: "Morning Breakfast" },
-  { id: "5", donorName: "Dr. Sandhya Rao", amount: 9600, timeAgo: "48 minutes ago", cause: "1 Year Education" },
-  { id: "6", donorName: "Sneha Reddy", amount: 6000, timeAgo: "1 hour ago", cause: "Monthly Ration Kit" },
-  { id: "7", donorName: "Anand B.", amount: 501, timeAgo: "2 hours ago", cause: "School Books & Kit" },
-  { id: "8", donorName: "Venkatesh Prasad", amount: 2501, timeAgo: "3 hours ago", cause: "Annadana Seva" },
-];
-
+/**
+ * Displays real, verified, anonymized donations fetched from /api/donations/recent-public.
+ * Never fabricates donor names; hides gracefully when empty or while viewing the footer.
+ */
 export function LiveDonationToast() {
   const { openBottomDonate, isBottomDonateOpen, total } = useCart();
+  const pathname = usePathname();
+  const [items, setItems] = useState<RecentDonation[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  const suppressedRoute =
+    Boolean(pathname?.startsWith("/admin")) ||
+    pathname === "/checkout" ||
+    pathname === "/donate" ||
+    pathname === "/give";
+
+  // Fetch only real verified paid donations
+  useEffect(() => {
+    if (dismissed || suppressedRoute) return;
+    let cancelled = false;
+    fetch("/api/donations/recent-public")
+      .then((res) => (res.ok ? res.json() : { donations: [] }))
+      .then((data) => {
+        if (cancelled) return;
+        const list = Array.isArray(data?.donations) ? data.donations : [];
+        setItems(list);
+      })
+      .catch(() => {
+        if (!cancelled) setItems([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [dismissed, suppressedRoute]);
+
+  // Hide toast cleanly whenever footer intersects the viewport (zero overlap)
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setFooterVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    obs.observe(footer);
+    return () => obs.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
-    if (dismissed) return;
+    if (dismissed || items.length === 0) return;
 
-    // Delay first appearance so page load is calm & uncluttered
-    const initialTimer = setTimeout(() => {
-      setVisible(true);
-    }, 4500);
-
+    const initialTimer = setTimeout(() => setVisible(true), 4500);
     const interval = setInterval(() => {
-      // Fade out
       setVisible(false);
       setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % RECENT_DONATIONS.length);
+        setCurrentIndex((prev) => (prev + 1) % items.length);
         setVisible(true);
-      }, 800);
-    }, 9000);
+      }, 650);
+    }, 9500);
 
     return () => {
       clearTimeout(initialTimer);
       clearInterval(interval);
     };
-  }, [dismissed]);
+  }, [dismissed, items.length]);
 
-  const pathname = usePathname();
-  if (
-    dismissed ||
-    isBottomDonateOpen ||
-    pathname?.startsWith("/admin") ||
-    pathname === "/checkout" ||
-    pathname === "/donate" ||
-    pathname === "/give"
-  ) {
+  if (dismissed || isBottomDonateOpen || suppressedRoute || items.length === 0 || footerVisible) {
     return null;
   }
 
-  const current = RECENT_DONATIONS[currentIndex];
+  const current = items[currentIndex % items.length];
 
   const handleClick = () => {
-    track("live_donation_toast_click", { donor: current.donorName, amount: current.amount });
+    track("live_donation_toast_click", { amount: current.amount });
     openBottomDonate(current.amount);
   };
 
   const handleDismiss = (e: React.MouseEvent) => {
     e.stopPropagation();
     setDismissed(true);
-    track("live_donation_toast_dismiss", { donor: current.donorName });
+    track("live_donation_toast_dismiss");
   };
 
   return (
@@ -102,24 +123,19 @@ export function LiveDonationToast() {
             onClick={handleClick}
             className="glass-toast pointer-events-auto group flex items-center gap-2.5 rounded-2xl px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs text-teal-950 cursor-pointer"
           >
-            {/* Heart Icon Badge */}
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-saffron/15 text-saffron-dark">
               <Heart className="h-3.5 w-3.5 fill-saffron/80 text-saffron-dark" strokeWidth={2} aria-hidden="true" />
             </span>
-
-            {/* Donor Text */}
             <div className="min-w-0 pr-1">
               <p className="font-bold leading-tight truncate text-teal-950">
                 <span>{current.donorName}</span>{" "}
-                <span className="text-teal-950/65 font-normal">donated</span>{" "}
+                <span className="text-teal-950/65 font-normal">supported</span>{" "}
                 <span className="tabular-nums font-extrabold text-saffron-dark">{formatINR(current.amount)}</span>
               </p>
               <p className="text-[10px] text-teal-950/60 leading-tight truncate mt-0.5">
                 {current.timeAgo} · <span className="text-teal-900 font-semibold">{current.cause}</span>
               </p>
             </div>
-
-            {/* Close Button */}
             <button
               type="button"
               onClick={handleDismiss}
