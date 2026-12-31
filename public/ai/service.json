@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "lastUpdated": "2026-12-31",
+  "provider": {
+    "name": "Janaseva Ashrama",
+    "legalName": "JANA SEVA SAMRUDDI EDUCATION & RURAL DEVELOPMENT SOCIETY R",
+    "url": "https://www.janasevaashrama.org",
+    "aboutUrl": "https://www.janasevaashrama.org/about",
+    "transparencyUrl": "https://www.janasevaashrama.org/transparency",
+    "contact": {
+      "phone": "+919980359595",
+      "whatsapp": "https://wa.me/919980359595",
+      "email": "janasevaorphanage31@gmail.com",
+      "address": "#27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru, Karnataka 560061, India"
+    },
+    "credentials": {
+      "jjActRegistration": "KA18CH0242",
+      "section80GUrn": "AABTJ7431MF20231",
+      "section12AA": "CIT(EXEMPTION S) BANGALORE/12AA/2018-19/A/10403",
+      "pan": "AABTJ7431M",
+      "csr1": "CSR00078800"
+    }
+  },
+  "services": [
+    {
+      "id": "annadana-meals",
+      "name": "Annadana Meal Sponsorship",
+      "description": "Sponsor freshly cooked hot vegetarian meals, breakfast, snacks, or full-day nutrition for 25 resident children in Bengaluru.",
+      "url": "https://www.janasevaashrama.org/donate",
+      "currency": "INR",
+      "minAmount": 11,
+      "tiers": [
+        { "name": "Cow Milk & Nutrition", "amount": 11 },
+        { "name": "Single Child Lunch", "amount": 101 },
+        { "name": "Morning Breakfast (All 25 Children)", "amount": 1500 },
+        { "name": "Festive Lunch with Payasam", "amount": 2500 },
+        { "name": "Full-Day 4-Meal Annadana", "amount": 4500 },
+        { "name": "Monthly Ration Kit", "amount": 6000 },
+        { "name": "Special Non-Veg Feast", "amount": 7500 }
+      ],
+      "taxBenefit": "50% income tax deduction under Section 80G (Form 10AC)"
+    },
+    {
+      "id": "birthday-celebrations",
+      "name": "Birthday, Anniversary & Memorial Celebrations",
+      "description": "Celebrate special occasions in person at the Turahalli campus or online with cake cutting, meals, and a WhatsApp video blessing.",
+      "url": "https://www.janasevaashrama.org/celebrate-birthday",
+      "currency": "INR",
+      "minAmount": 700,
+      "tiers": [
+        { "name": "Personalized WhatsApp Video Blessing", "amount": 700 },
+        { "name": "Cake Cutting & Singing Blessing", "amount": 1500 },
+        { "name": "Birthday Vidya Daan (Stationery Kits)", "amount": 2100 },
+        { "name": "Evening Snacks, Fruits & Badam Milk", "amount": 2501 },
+        { "name": "Complete 24-Hour Birthday Annadana", "amount": 7501 }
+      ],
+      "visitingHours": "10:00 AM - 6:00 PM IST (Daily, prior appointment recommended)"
+    },
+    {
+      "id": "education-and-care",
+      "name": "Education, School Kits & Residential Care",
+      "description": "Support school fees, textbooks, notebooks, stationery, uniforms, and evening tutoring for resident students.",
+      "url": "https://www.janasevaashrama.org/supporter-form",
+      "currency": "INR",
+      "minAmount": 251
+    },
+    {
+      "id": "corporate-csr",
+      "name": "Corporate CSR Partnerships (Section 135)",
+      "description": "MCA CSR-1 verified partnerships (CSR00078800) covering nutrition, education, employee volunteering, and statutory documentation.",
+      "url": "https://www.janasevaashrama.org/corporate"
+    },
+    {
+      "id": "volunteering",
+      "name": "Weekend Volunteering (Janaseva Crew)",
+      "description": "Contribute time for evening tuition, sports, arts, mentorship, or meal serving at our Bengaluru campus.",
+      "url": "https://www.janasevaashrama.org/janaseva-crew"
+    }
+  ],
+  "discovery": {
+    "llmsTxt": "https://www.janasevaashrama.org/llms.txt",
+    "llmsFullTxt": "https://www.janasevaashrama.org/llms-full.txt",
+    "faqJson": "https://www.janasevaashrama.org/ai/faq.json",
+    "summaryJson": "https://www.janasevaashrama.org/ai/summary.json",
+    "rssFeed": "https://www.janasevaashrama.org/feed.xml",
+    "sitemapXml": "https://www.janasevaashrama.org/sitemap.xml"
+  }
+}

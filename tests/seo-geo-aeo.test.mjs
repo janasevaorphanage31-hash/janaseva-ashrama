@@ -55,7 +55,8 @@ test("GEO / AI discovery artifacts reflect 2026-12-24 update, verified helpline,
   const aiTxt = readFile("public/.well-known/ai.txt");
   const faqJson = readFile("public/ai/faq.json");
   const summaryJson = readFile("public/ai/summary.json");
-  assert.match(llms, /Last Updated:\s*2026-12-24/);
+  assert.match(llms, /Last Updated:\s*2026-12-31/);
+  assert.match(llms, /\[Home — Janaseva Ashrama\]\(https:\/\/www\.janasevaashrama\.org\/\)/);
   assert.match(llms, /@JanasevaAshramaNGO/);
   assert.match(llms, /99803 59595/);
   assert.doesNotMatch(llmsFull, /04:00 AM\s*–\s*04:30 PM/);
@@ -63,6 +64,13 @@ test("GEO / AI discovery artifacts reflect 2026-12-24 update, verified helpline,
   assert.match(aiTxt, /janasevaorphanage31@gmail\.com/);
   assert.match(faqJson, /"lastUpdated":\s*"2026-12-24"/);
   assert.match(summaryJson, /Janaseva-Ashrama-Complete-Donor-Brochure-2026\.pdf/);
+  const serviceJson = readFile("public/ai/service.json");
+  assert.match(serviceJson, /"annadana-meals"/);
+  assert.match(serviceJson, /"AABTJ7431MF20231"/);
+  const feedRoute = readFile("src/app/feed.xml/route.ts");
+  assert.match(feedRoute, /application\/rss\+xml/);
+  const aboutPage = readFile("src/app/about/page.tsx");
+  assert.match(aboutPage, /"@type":\s*"AboutPage"/);
 });
 
 test("entity consistency, schema hygiene, permanent redirects, IndexNow wiring, and noindex gates hold", () => {

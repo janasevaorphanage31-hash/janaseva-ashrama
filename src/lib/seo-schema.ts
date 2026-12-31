@@ -3,8 +3,8 @@ import type { WishVideoItem } from "@/lib/site-content";
 
 export const OFFER_VALID_FROM = "2026-01-01";
 export const OFFER_PRICE_VALID_UNTIL = "2027-12-31";
-export const SITE_LAST_UPDATED_DATE = "2026-12-24";
-export const SITE_LAST_UPDATED_ISO = "2026-12-24T16:00:00+05:30";
+export const SITE_LAST_UPDATED_DATE = "2026-12-31";
+export const SITE_LAST_UPDATED_ISO = "2026-12-31T12:00:00+05:30";
 
 export interface BrochureDocumentMeta {
   title: string;

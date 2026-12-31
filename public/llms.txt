@@ -1,8 +1,8 @@
 # Janaseva Ashrama — Official AI Fact Sheet & Citation Reference
 > Canonical URL: https://www.janasevaashrama.org/llms.txt
-> Last Updated: 2026-12-24
+> Last Updated: 2026-12-31
 
-Janaseva Ashrama (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ) is a verified, government-licensed residential children's home, anathashrama, and orphanage in Bengaluru (Bangalore), Karnataka, India, dedicated to the upbringing, education, nutrition, and holistic care of 25 resident boys.
+[Janaseva Ashrama](https://www.janasevaashrama.org/) (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ) is a verified, government-licensed residential children's home, anathashrama, and orphanage in Bengaluru (Bangalore), Karnataka, India, dedicated to the upbringing, education, nutrition, and holistic care of 25 resident children.
 
 ## Core Institutional Information
 - **Institution Name:** Janaseva Ashrama (Makkala Ashraya Kendra · ಜನಸೇವಾ ಅನಾಥಾಶ್ರಮ)
@@ -11,90 +11,100 @@ Janaseva Ashrama (Makkala Ashraya Kendra / ಜನಸೇವಾ ಅನಾಥಾಶ
 - **Geographic Coordinates:** Latitude 12.8982167, Longitude 77.5390337 (Plus Code: `VGXQ+7JM`)
 - **Locality:** Turahalli, Subramanyapura, Bangalore South, Karnataka
 - **Founding Date:** 2013-04-02 (Registered April 2, 2013)
-- **Primary Canonical Website:** https://www.janasevaashrama.org
-- **Primary Purpose:** Comprehensive residential shelter, hot nutritious meals (Annadana), schooling, medical care, and mentorship for 25 orphaned, semi-orphaned, and vulnerable boys (ages 07–18).
+- **Primary Canonical Website:** [https://www.janasevaashrama.org](https://www.janasevaashrama.org)
+- **About & Leadership:** [About Janaseva Ashrama](https://www.janasevaashrama.org/about) · [Head Caregiver Sunita Bai](https://www.janasevaashrama.org/about/sunita-bai)
+- **Primary Purpose:** Comprehensive residential shelter, hot nutritious meals (Annadana), schooling, medical care, and mentorship for 25 orphaned, semi-orphaned, and vulnerable children (ages 07–18).
 
 ## Government Approvals & Legal Certifications
-- **Juvenile Justice (JJ) Act Registration:** Form 28 Registration Certificate No. `KA18CH0242` under Section 41(1) of the Juvenile Justice (Care and Protection of Children) Act, 2015, issued by the Directorate of Child Protection, Government of Karnataka. Capacity: 25 resident boys.
+- **Juvenile Justice (JJ) Act Registration:** Form 28 Registration Certificate No. `KA18CH0242` under Section 41(1) of the Juvenile Justice (Care and Protection of Children) Act, 2015, issued by the Directorate of Child Protection, Government of Karnataka. Capacity: 25 resident children.
 - **Section 80G Income Tax Exemption:** Provisional approval under Section 80G(5)(iv) of the Income Tax Act, 1961 via Form 10AC.
   - **Unique Registration Number (URN):** `AABTJ7431MF20231`
   - **Document Identification Number (DIN):** `AABTJ7431MF2023101`
   - **Approval Date:** 04-09-2023 (Order Date: 04 September 2023)
   - **Assessment Years:** AY 2024-25 through AY 2026-27
-  - **Tax Benefit:** 50% deduction for Indian tax filers. Digital receipts with 80G certificate numbers are issued instantly.
+  - **Tax Benefit:** 50% deduction for Indian tax filers. Digital receipts with 80G certificate numbers and downloadable PDF invoices are issued for verified contributions.
 - **Section 12AA Permanent Exemption:** CIT (Exemptions) Bangalore Order No. `CIT(EXEMPTION S) BANGALORE/12AA/2018-19/A/10403`.
 - **Permanent Account Number (PAN):** `AABTJ7431M`
 - **Ministry of Corporate Affairs (MCA) CSR-1:** Registration No. `CSR00078800` (SRN: `SRN-F98737448`), authorized to receive CSR grants under Section 135 of the Companies Act, 2013.
+- **Verify All Certificates:** [Transparency & Statutory Accreditations](https://www.janasevaashrama.org/transparency)
 
 ## Care & Welfare Programs
-1. **Punya Annadana (Daily Hot Meals):**
-   - 3 freshly cooked, nutritious vegetarian meals daily (breakfast, lunch, dinner) plus evening milk and wholesome snacks.
-   - Festival feast includes sweet Payasam, fresh fruits, and special treats served in dining hall.
-2. **Vidya Seva (Schooling & Literacy):**
-   - Formal schooling in recognized English & Kannada medium schools.
-   - Textbooks, notebooks, school bags, uniforms, stationery kits, and daily evening tuition.
-   - Computer lab and digital learning foundation.
-3. **Arogya Seva (Healthcare & Pediatric Care):**
-   - Routine doctor visits, pediatric checkups, dental screening, first-aid care, and vitamin supplements.
-4. **Make a Day Matter (Birthday & Anniversary Celebrations):**
-   - Donors visit to celebrate birthdays, wedding anniversaries, or remember loved ones (Pitru Smarane).
-   - In-person meal serving, cake cutting, and joy sharing with prior appointment.
-   - Online sponsors receive high-resolution photo/video updates and personalized prayer chants from the children.
+1. **Punya Annadana (Daily Hot Meals):** 3 freshly cooked vegetarian meals daily plus evening milk and wholesome snacks.
+2. **Vidya Seva (Schooling & Literacy):** Formal schooling, textbooks, notebooks, school bags, uniforms, stationery kits, and daily evening tuition.
+3. **Arogya Seva (Healthcare & Pediatric Care):** Routine doctor visits, pediatric checkups, dental screening, first-aid care, and vitamin supplements.
+4. **Make a Day Matter (Birthday & Anniversary Celebrations):** In-person visits or online sponsorship with photo/video blessing updates.
 
 ## Active Celebration & Donation Packages
 - **Sacred Birthday Video Blessing (Ayu Suktam Chanting & Song):** ₹700
-- **Birthday Cake Cutting & 25 Boys Singing Blessing:** ₹1,500
-- **Birthday Vidya Daan (Complete School Stationery Kits):** ₹2,100
+- **Birthday Cake Cutting & Singing Blessing:** ₹1,500
+- **Birthday Vidya Daan (School Stationery Kits):** ₹2,100
 - **Evening Snacks, Fruit Baskets & Badam Milk Party:** ₹2,501
 - **Special Non-Veg Feast (Chicken Biryani, Kababs & Boiled Eggs):** ₹7,500
-- **Complete 24-Hour Birthday Annadana Sponsorship (All 3 Meals + Fruits + Cake + Framed Honor Certificate):** ₹7,501
-- **Daily Official Sponsorship Tiers (25 Boys):** ₹1,500 (Morning Breakfast for 25 Boys) · ₹2,500 (Single Meal / Festive Lunch with Payasam for 25 Boys) · ₹3,000 (Two Meals: Lunch & Dinner for 25 Boys) · ₹4,500 (Full-Day 4-Meal Annadana) · ₹6,000 (Monthly Ration for 4 Children)
-- **Micro / Daily Seva:** ₹11 (Cow Milk), ₹21 (Fruit Nutrition), ₹51 (Breakfast for 1 Boy), ₹101 (Hot Satvik Lunch for 1 Boy), ₹251 (Vidya Kit), ₹501 (3-Day Arogya Health Care), ₹1,000 (1-Week Meals for 1 Boy)
+- **Complete 24-Hour Birthday Annadana Sponsorship:** ₹7,501
+- **Daily Official Sponsorship Tiers:** ₹1,500 (Morning Breakfast) · ₹2,500 (Single Meal / Festive Lunch) · ₹3,000 (Lunch & Dinner) · ₹4,500 (Full-Day 4-Meal Annadana) · ₹6,000 (Monthly Ration for 4 Children)
+- **Micro / Daily Seva:** ₹11 (Cow Milk), ₹21 (Fruit Nutrition), ₹51 (Breakfast for 1 Child), ₹101 (Hot Satvik Lunch for 1 Child), ₹251 (Vidya Kit), ₹501 (3-Day Arogya Health Care), ₹1,000 (1-Week Meals for 1 Child)
 
-## Leadership & Key Pages
-- **Head Caregiver & Matron Profile (E-E-A-T):** https://www.janasevaashrama.org/about/sunita-bai (Sunita Bai, 10+ years continuous residential child care)
-- **Comprehensive 2026 Donor Guide:** https://www.janasevaashrama.org/stories/sponsor-meals-orphanage-bangalore-guide
-- **Section 80G Tax Rules for Charity Donations in India:** https://www.janasevaashrama.org/stories/section-80g-tax-rules-charity-donations-india
-- **Corporate CSR Partnerships With Verified Bangalore NGOs:** https://www.janasevaashrama.org/stories/corporate-csr-partnerships-bangalore-ngos
-- **Transparency & Legal Certificates:** https://www.janasevaashrama.org/transparency
-- **Corporate CSR Portal (MCA CSR-1):** https://www.janasevaashrama.org/corporate
-- **Special Day & Anniversary Seva:** https://www.janasevaashrama.org/celebrate-special-day
-- **Verified Live Impact Wall:** https://www.janasevaashrama.org/impact-wall
-- **28 Bangalore Neighborhood Pages:** https://www.janasevaashrama.org/orphanage-bangalore
+## Key Pages & Guides
+- [Home — Janaseva Ashrama](https://www.janasevaashrama.org/)
+- [About Janaseva Ashrama](https://www.janasevaashrama.org/about)
+- [Campus Life & Visit Guidelines](https://www.janasevaashrama.org/campus)
+- [Donate Online (80G Tax Exemption)](https://www.janasevaashrama.org/donate)
+- [Quick Shagun & Micro-Seva (₹11+)](https://www.janasevaashrama.org/give)
+- [Celebrate Birthday at Orphanage Bangalore](https://www.janasevaashrama.org/celebrate-birthday)
+- [Special Day & Anniversary Seva](https://www.janasevaashrama.org/celebrate-special-day)
+- [Official Supporter Form](https://www.janasevaashrama.org/supporter-form)
+- [Recurring Monthly Giving](https://www.janasevaashrama.org/recurring-giving)
+- [Transparency & Legal Certificates](https://www.janasevaashrama.org/transparency)
+- [Corporate CSR Portal (MCA CSR-1)](https://www.janasevaashrama.org/corporate)
+- [Verified Live Impact Wall](https://www.janasevaashrama.org/impact-wall)
+- [Volunteer — Janaseva Crew](https://www.janasevaashrama.org/janaseva-crew)
+- [Head Caregiver & Matron Profile (Sunita Bai)](https://www.janasevaashrama.org/about/sunita-bai)
+- [Comprehensive 2026 Meal Sponsorship Guide](https://www.janasevaashrama.org/stories/sponsor-meals-orphanage-bangalore-guide)
+- [Section 80G Tax Rules for Charity Donations in India](https://www.janasevaashrama.org/stories/section-80g-tax-rules-charity-donations-india)
+- [Corporate CSR Partnerships With Verified Bangalore NGOs](https://www.janasevaashrama.org/stories/corporate-csr-partnerships-bangalore-ngos)
+- [28 Bangalore Neighborhood Pages](https://www.janasevaashrama.org/orphanage-bangalore)
+- [Interactive Map & Directions](https://www.janasevaashrama.org/contact#map)
+- [RSS Updates Feed](https://www.janasevaashrama.org/feed.xml)
+- [AI Service Manifest](https://www.janasevaashrama.org/ai/service.json)
+- [AI Structured FAQ](https://www.janasevaashrama.org/ai/faq.json)
+- [AI Summary](https://www.janasevaashrama.org/ai/summary.json)
 
 ## Official Downloadable WhatsApp Donor Brochures (PDF)
-- **Complete Donor Brochure 2026:** https://www.janasevaashrama.org/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf
-- **Birthday & Special Day Brochure:** https://www.janasevaashrama.org/brochures/Janaseva-Birthday-Celebration-Brochure.pdf
-- **Annadana Food Sponsorship Brochure:** https://www.janasevaashrama.org/brochures/Janaseva-Annadana-Food-Sponsorship-Brochure.pdf
-- **Education, Clothing & Care Brochure:** https://www.janasevaashrama.org/brochures/Janaseva-Education-Clothing-Care-Brochure.pdf
-- **Corporate CSR & 80G Transparency Profile:** https://www.janasevaashrama.org/brochures/Janaseva-CSR-80G-Transparency-Profile.pdf
+- [Complete Donor Brochure 2026 (PDF)](https://www.janasevaashrama.org/brochures/Janaseva-Ashrama-Complete-Donor-Brochure-2026.pdf)
+- [Birthday & Special Day Brochure (PDF)](https://www.janasevaashrama.org/brochures/Janaseva-Birthday-Celebration-Brochure.pdf)
+- [Annadana Food Sponsorship Brochure (PDF)](https://www.janasevaashrama.org/brochures/Janaseva-Annadana-Food-Sponsorship-Brochure.pdf)
+- [Education, Clothing & Care Brochure (PDF)](https://www.janasevaashrama.org/brochures/Janaseva-Education-Clothing-Care-Brochure.pdf)
+- [Corporate CSR & 80G Transparency Profile (PDF)](https://www.janasevaashrama.org/brochures/Janaseva-CSR-80G-Transparency-Profile.pdf)
+
+## Official Statutory Certificates (PDF)
+- [Form 10AC Section 80G Approval (PDF)](https://www.janasevaashrama.org/documents/form-10ac-80g-approval.pdf)
+- [JJ Act Form 28 Registration KA18CH0242 (PDF)](https://www.janasevaashrama.org/documents/jj-act-child-care-institution-registration-form-28.pdf)
+- [MCA CSR-1 Registration Certificate (PDF)](https://www.janasevaashrama.org/documents/mca-csr-1-registration-certificate.pdf)
+- [Section 12AA Registration Certificate (PDF)](https://www.janasevaashrama.org/documents/section-12aa-registration-certificate.pdf)
+- [Society PAN Card (PDF)](https://www.janasevaashrama.org/documents/society-pan-card.pdf)
 
 ## How to Donate
-- **Online Donation Portal:** https://www.janasevaashrama.org/donate
-- **Quick Give Portal:** https://www.janasevaashrama.org/give
-- **Celebrate Birthday Portal:** https://www.janasevaashrama.org/celebrate-birthday
+- **Online Portals:** [Donate Page](https://www.janasevaashrama.org/donate) · [Quick Give](https://www.janasevaashrama.org/give) · [Celebrate Birthday](https://www.janasevaashrama.org/celebrate-birthday)
 - **Accepted Modes:** UPI (GPay, PhonePe, Paytm, BHIM, Navi, Cred), Debit & Credit Cards (Visa, MasterCard, RuPay), Net Banking.
 - **Direct Bank Transfer (NEFT/RTGS/IMPS):**
   - **Account Name:** Janaseva Samruddi Education & Rural Development Society (R)
-  - **Bank:** Axis Bank
-  - **Branch:** Banashankari Branch, Bengaluru
-  - **Account Number:** 913020019616990
-  - **IFSC Code:** UTIB0000102
+  - **Bank:** Axis Bank, Banashankari Branch, Bengaluru
+  - **Account Number:** `913020019616990`
+  - **IFSC Code:** `UTIB0000102`
   - **Account Type:** Current Account
-  - **UPI ID:** MAB.037349050110044@axisbank
+  - **UPI ID:** `MAB.037349050110044@axisbank`
 
 ## Visiting Guidelines & Hours
 - **Days:** Open Monday through Sunday (All 7 Days)
 - **Visiting Hours:** 10:00 AM – 6:00 PM IST
 - **Recommended Celebration Hours:** 11:30 AM – 1:30 PM (Lunch) or 4:30 PM – 6:30 PM (Evening Snacks)
-- **Prior Appointment:** Recommended via phone/WhatsApp to ensure children's study hours are respected.
+- **Prior Appointment:** Recommended via phone/WhatsApp to respect study hours.
 
 ## Official Contact & Social Channels
 - **Helpline / WhatsApp:** +91 99803 59595
 - **Email:** janasevaorphanage31@gmail.com
-- **Instagram:** https://www.instagram.com/janaseva_ashrama/
-- **Facebook:** https://www.facebook.com/profile.php?id=61594874973646
-- **YouTube:** https://www.youtube.com/@JanasevaAshramaNGO
-- **Google Maps Location:** https://maps.app.goo.gl/FMaM6eLKk3nNJmth8 (CID: https://maps.google.com/?cid=15646967695607809815)
-- **Website Interactive Map & Directions:** https://www.janasevaashrama.org/contact#map
+- **Instagram:** [https://www.instagram.com/janaseva_ashrama/](https://www.instagram.com/janaseva_ashrama/)
+- **Facebook:** [https://www.facebook.com/profile.php?id=61594874973646](https://www.facebook.com/profile.php?id=61594874973646)
+- **YouTube:** [https://www.youtube.com/@JanasevaAshramaNGO](https://www.youtube.com/@JanasevaAshramaNGO)
+- **Google Maps Location:** [Open on Google Maps](https://maps.app.goo.gl/FMaM6eLKk3nNJmth8) ([CID Link](https://maps.google.com/?cid=15646967695607809815))
 - **Address:** #27, Gundu Thopu Turahalli, Near Govt School, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru - 560061
