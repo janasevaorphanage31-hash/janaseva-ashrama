@@ -98,16 +98,18 @@ export function UrgentDonationBar() {
   }
 
   return (
-    <motion.aside
-      initial={{ opacity: 0, y: 20, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+    <aside
       aria-label="Floating Urgent Donation Bar"
       className={`mobile-urgent-bar no-print ${
         total > 0 ? "block" : "hidden md:block"
       }`}
     >
-      <div className="glass-dock relative overflow-hidden rounded-2xl md:rounded-[1.75rem] text-white p-2 sm:p-3">
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+        className="glass-dock relative overflow-hidden rounded-2xl md:rounded-[1.75rem] text-white p-2 sm:p-3"
+      >
         {/* Ambient Glow */}
         <div className="pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full bg-saffron/20 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-amber-400/15 blur-2xl" />
@@ -249,7 +251,7 @@ export function UrgentDonationBar() {
             </div>
           </div>
         )}
-      </div>
-    </motion.aside>
+      </motion.div>
+    </aside>
   );
 }
