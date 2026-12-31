@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 300;
+export const revalidate = 3600; // 1 hour — keeps Neon Postgres well within the 100 CU-hrs/mo Free Tier
 
 export default async function Home() {
   const [updates, docs, metrics, totals, siteContent, approvedMedia] = await Promise.all([

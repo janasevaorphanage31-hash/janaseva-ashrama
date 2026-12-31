@@ -63,12 +63,20 @@ export async function GET() {
       { donations: items },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
+          "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
         },
       }
     );
   } catch (err) {
     console.error("Failed loading recent public donations:", err);
-    return NextResponse.json({ donations: [] }, { status: 200 });
+    return NextResponse.json(
+      { donations: [] },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=1800",
+        },
+      }
+    );
   }
 }
