@@ -1,9 +1,7 @@
-name: Keep Render Alive
+name: Health Check (Manual)
 
 on:
-  schedule:
-    # Runs every 10 minutes to prevent Render free container from sleeping
-    - cron: '*/10 * * * *'
+  # Site runs on Vercel (serverless), so the legacy Render 10-minute cron is disabled.
   workflow_dispatch:
 
 jobs:
@@ -20,4 +18,5 @@ jobs:
             echo "Service is healthy and active."
           else
             echo "Warning: Received HTTP $STATUS"
+            exit 1
           fi
