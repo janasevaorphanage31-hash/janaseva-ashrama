@@ -4,6 +4,8 @@ export interface MarketingConfig {
   metaPixelId: string;
   metaCapiToken: string;
   metaCapiTestEventCode: string;
+  facebookPageId?: string;
+  instagramAccountId?: string;
   googleAdsCustomerId: string;
   googleAdsId?: string;
   googleAnalyticsId?: string;
