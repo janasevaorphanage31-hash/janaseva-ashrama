@@ -126,7 +126,7 @@ export function UrgentDonationBar() {
                   Giving Basket: {formatINR(total)}
                 </p>
                 <p className="text-[10px] text-white/70 truncate hidden xs:block">
-                  100% Direct Allocation to 25 Resident Boys · Form 10AC 80G Tax Exemption
+                  100% Direct Allocation to 25 Resident Children · Form 10AC 80G Tax Exemption
                 </p>
               </div>
             </div>
@@ -168,7 +168,7 @@ export function UrgentDonationBar() {
                       LIVE NEED
                     </span>
                     <span className="text-xs font-bold text-white truncate">
-                      Feed 25 Resident Boys
+                      Feed 25 Resident Children
                     </span>
                   </div>
                   <p className="text-[10px] text-white/70 hidden lg:block truncate">

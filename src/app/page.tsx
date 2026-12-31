@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "Janaseva Ashrama: Verified Orphanage in Bangalore | 80G NGO",
   },
   description:
-    "Support 25 orphaned boys at Janaseva Ashrama, Bengaluru. Govt JJ Act (KA18CH0242) home offering Section 80G Form 10AC Annadana meals, birthdays & schooling.",
+    "Support 25 orphaned children at Janaseva Ashrama, Bengaluru. Govt JJ Act (KA18CH0242) home offering Section 80G Form 10AC Annadana meals, birthdays & schooling.",
   keywords: [
     "best ngo in bangalore",
     "verified orphanage in bangalore",
@@ -63,7 +63,7 @@ export default async function Home() {
         isPartOf: { "@id": `${SITE.url}/#website` },
         about: { "@id": `${SITE.url}/#organization` },
         description:
-          "Official website of Janaseva Ashrama, a registered children's home & orphanage in Bengaluru, Karnataka nurturing 25 resident boys with meals, shelter, education, and 80G tax exemption.",
+          "Official website of Janaseva Ashrama, a registered children's home & orphanage in Bengaluru, Karnataka nurturing 25 resident scholars with meals, shelter, education, and 80G tax exemption.",
         speakable: {
           "@type": "SpeakableSpecification",
           cssSelector: ["h1", ".speakable-summary", "#hero-story"],
@@ -81,9 +81,9 @@ export default async function Home() {
       {
         "@type": "VideoObject",
         "@id": `${SITE.url}/#hero-video`,
-        name: "Daily Annadana Prayers and Meals for 25 Boys at Janaseva Ashrama Bangalore",
+        name: "Daily Annadana Prayers and Meals for 25 Children at Janaseva Ashrama Bangalore",
         description:
-          "Authentic video of 25 resident boys reciting daily prayers before receiving hot, nutritious Annadana meals at Janaseva Ashrama in Turahalli, Bengaluru.",
+          "Authentic video of 25 resident students reciting daily prayers before receiving hot, nutritious Annadana meals at Janaseva Ashrama in Turahalli, Bengaluru.",
         thumbnailUrl: [
           `${SITE.url}/media/poster-desktop.webp?v=2`,
           `${SITE.url}/media/poster-mobile.webp?v=2`,

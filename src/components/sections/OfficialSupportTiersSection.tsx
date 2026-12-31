@@ -111,7 +111,7 @@ const CONCISE_META: Record<
 export const SCHEME_PRICE_CARDS = [
   {
     amount: 1800,
-    label: "Clothes · 3 Boys",
+    label: "Clothes · 3 Kids",
     sub: "3 cotton outfit sets",
     image: "/media/real-boys-family-saffron.jpg",
     catId: "cloth_one_set",
@@ -119,7 +119,7 @@ export const SCHEME_PRICE_CARDS = [
   },
   {
     amount: 2000,
-    label: "1 Mo Ration · 1 Boy",
+    label: "1 Mo Ration · 1 Child",
     sub: "Rice, dal & groceries",
     image: "/media/real-tiffin-bottles-kit.jpg",
     catId: "food_one_month",
@@ -127,7 +127,7 @@ export const SCHEME_PRICE_CARDS = [
   },
   {
     amount: 2500,
-    label: "1 Meal · 25 Boys",
+    label: "1 Meal · 25 Children",
     sub: "Hot lunch with sweet payasam",
     image: "/media/real-warm-milk-mugs.jpg",
     catId: "food_one_day",
@@ -135,7 +135,7 @@ export const SCHEME_PRICE_CARDS = [
   },
   {
     amount: 3000,
-    label: "2 Meals · 25 Boys",
+    label: "2 Meals · 25 Children",
     sub: "Lunch & dinner feast",
     image: "/media/real-warm-milk-mugs.jpg",
     catId: "food_one_day",
@@ -143,7 +143,7 @@ export const SCHEME_PRICE_CARDS = [
   },
   {
     amount: 4500,
-    label: "Full Day · 25 Boys",
+    label: "Full Day · 25 Residents",
     sub: "All 4 daily meals (B/L/S/D)",
     badge: "Most Chosen ⭐",
     image: "/media/real-warm-milk-mugs.jpg",
@@ -152,7 +152,7 @@ export const SCHEME_PRICE_CARDS = [
   },
   {
     amount: 6000,
-    label: "1 Mo Ration · 4 Boys",
+    label: "1 Mo Ration · 4 Kids",
     sub: "Monthly pantry provisions",
     badge: "Popular Care",
     image: "/media/real-tiffin-bottles-kit.jpg",
@@ -161,7 +161,7 @@ export const SCHEME_PRICE_CARDS = [
   },
   {
     amount: 7500,
-    label: "Non-Veg Feast · 25 Boys",
+    label: "Non-Veg Feast · 25 Residents",
     sub: "Biryani, Kababs & Boiled Eggs",
     badge: "Special Feast 🍗",
     image: "/media/non-veg-biryani-feast.jpg?v=2",
@@ -170,7 +170,7 @@ export const SCHEME_PRICE_CARDS = [
   },
   {
     amount: 9600,
-    label: "Schooling · 12 Boys",
+    label: "Schooling · 12 Students",
     sub: "Monthly education & kits",
     image: "/media/real-study-hall-teacher.jpg",
     catId: "education_one_month",
@@ -214,7 +214,7 @@ export function OfficialSupportTiersSection({
     return [
       {
         amount: clothOpt3?.amount || 1800,
-        label: clothOpt3?.label ? `Clothes · ${clothOpt3.label.replace(" (1 Set Cloth)", "")}` : "Clothes · 3 Boys",
+        label: clothOpt3?.label ? `Clothes · ${clothOpt3.label.replace(" (1 Set Cloth)", "")}` : "Clothes · 3 Kids",
         sub: clothOpt3?.subLabel || "3 cotton outfit sets",
         image: cloth?.imageUrl || TIER_IMAGES.cloth_one_set,
         catId: "cloth_one_set",
@@ -222,7 +222,7 @@ export function OfficialSupportTiersSection({
       },
       {
         amount: foodMonthOpt1?.amount || 2000,
-        label: foodMonthOpt1?.label ? `Ration · ${foodMonthOpt1.label.replace(" (1 Month)", "")}` : "1 Mo Ration · 1 Boy",
+        label: foodMonthOpt1?.label ? `Ration · ${foodMonthOpt1.label.replace(" (1 Month)", "")}` : "1 Mo Ration · 1 Child",
         sub: foodMonthOpt1?.subLabel || "Rice, dal & groceries",
         image: foodMonth?.imageUrl || TIER_IMAGES.food_one_month,
         catId: "food_one_month",
@@ -230,7 +230,7 @@ export function OfficialSupportTiersSection({
       },
       {
         amount: foodDayOpt1?.amount || 2500,
-        label: foodDayOpt1?.label || "1 Meal · 25 Boys",
+        label: foodDayOpt1?.label || "1 Meal · 25 Children",
         sub: foodDayOpt1?.subLabel || "Hot lunch with sweet payasam",
         image: foodDay?.imageUrl || TIER_IMAGES.food_one_day,
         catId: "food_one_day",
@@ -238,7 +238,7 @@ export function OfficialSupportTiersSection({
       },
       {
         amount: foodDayOpt2?.amount || 3000,
-        label: foodDayOpt2?.label || "2 Meals · 25 Boys",
+        label: foodDayOpt2?.label || "2 Meals · 25 Children",
         sub: foodDayOpt2?.subLabel || "Lunch & dinner feast",
         image: "/media/real-warm-milk-mugs.jpg",
         catId: "food_one_day",
@@ -246,7 +246,7 @@ export function OfficialSupportTiersSection({
       },
       {
         amount: foodDayOptFull?.amount || 4500,
-        label: foodDayOptFull?.label ? foodDayOptFull.label.replace(" (All Children)", " · 25 Boys") : "Full Day · 25 Boys",
+        label: foodDayOptFull?.label ? foodDayOptFull.label.replace(" (All Children)", " · 25 Residents") : "Full Day · 25 Residents",
         sub: foodDayOptFull?.subLabel || "All 4 daily meals (B/L/S/D)",
         badge: "Most Chosen ⭐",
         image: foodDay?.imageUrl || TIER_IMAGES.food_one_day,
@@ -255,7 +255,7 @@ export function OfficialSupportTiersSection({
       },
       {
         amount: foodMonthOpt4?.amount || 6000,
-        label: foodMonthOpt4?.label ? `Ration · ${foodMonthOpt4.label.replace(" (1 Month)", "")}` : "1 Mo Ration · 4 Boys",
+        label: foodMonthOpt4?.label ? `Ration · ${foodMonthOpt4.label.replace(" (1 Month)", "")}` : "1 Mo Ration · 4 Kids",
         sub: foodMonthOpt4?.subLabel || "Monthly pantry provisions",
         badge: "Popular Care",
         image: foodMonth?.imageUrl || TIER_IMAGES.food_one_month,
@@ -264,7 +264,7 @@ export function OfficialSupportTiersSection({
       },
       {
         amount: foodDayOptNonVeg?.amount || 7500,
-        label: "Non-Veg Feast · 25 Boys",
+        label: "Non-Veg Feast · 25 Residents",
         sub: foodDayOptNonVeg?.subLabel || "Biryani, Kababs & Boiled Eggs",
         badge: "Special Feast 🍗",
         image: "/media/non-veg-biryani-feast.jpg?v=2",
@@ -273,7 +273,7 @@ export function OfficialSupportTiersSection({
       },
       {
         amount: eduMonthOpt12?.amount || 9600,
-        label: eduMonthOpt12?.label ? `Schooling · ${eduMonthOpt12.label.replace(" (1 Month)", "")}` : "Schooling · 12 Boys",
+        label: eduMonthOpt12?.label ? `Schooling · ${eduMonthOpt12.label.replace(" (1 Month)", "")}` : "Schooling · 12 Students",
         sub: eduMonthOpt12?.subLabel || "Monthly education & kits",
         image: eduMonth?.imageUrl || TIER_IMAGES.education_one_month,
         catId: "education_one_month",
