@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Download } from "lucide-react";
 
 
 export function ReceiptActions({ donationPublicId }: { donationPublicId: string }) {
@@ -32,6 +33,22 @@ export function ReceiptActions({ donationPublicId }: { donationPublicId: string 
   return (
     <div className="space-y-4">
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</p>}
+
+      <div className="rounded-2xl bg-teal-950 p-4 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h3 className="font-display text-lg font-bold">Download Official 80G PDF Receipt</h3>
+          <p className="text-xs text-white/75">
+            Includes Form 10AC URN, PAN, INR words, QR verification code &amp; FY invoice number.
+          </p>
+        </div>
+        <a
+          href={`/api/receipts/${encodeURIComponent(donationPublicId)}/pdf`}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-sm font-bold text-white hover:bg-saffron-dark transition shrink-0"
+        >
+          <Download className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+          Download PDF
+        </a>
+      </div>
 
       <div className="rounded-2xl bg-sand p-4">
         <h3 className="font-display text-lg font-bold text-teal-900">Impact Certificate</h3>
