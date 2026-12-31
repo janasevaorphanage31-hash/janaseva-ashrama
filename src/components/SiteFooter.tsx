@@ -78,8 +78,13 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/about" className="hover:text-gold transition font-medium flex items-center gap-1.5">
+                <span>🏛️</span> About Us &amp; Mission
+              </Link>
+            </li>
+            <li>
               <Link href="/campus" className="hover:text-gold transition font-medium flex items-center gap-1.5">
-                <span>🏛️</span> About Us &amp; Campus (25 Boys)
+                <span>📍</span> Ashrama Campus &amp; Visiting
               </Link>
             </li>
             <li>

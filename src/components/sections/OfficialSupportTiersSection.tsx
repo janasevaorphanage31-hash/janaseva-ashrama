@@ -60,10 +60,10 @@ const CONCISE_META: Record<
     tabLabel: "Tier 1: Food",
     oneLineDesc: "Wholesome daily Annadana: hot breakfast, nutritious lunch, snacks & dinner for all 25 children.",
     pillOptions: [
-      { id: "non_veg_feast", label: "Non-Veg", impact: "25 Boys · Chicken Biryani, Kabab & Egg Feast" },
-      { id: "all_children", label: "Full Day", impact: "All 25 Boys · 4 Complete Meals (Breakfast, Lunch, Snacks, Dinner)" },
-      { id: "two_times", label: "2 Meals", impact: "All 25 Boys · Lunch & Dinner" },
-      { id: "one_time", label: "1 Meal", impact: "All 25 Boys · Single Meal Feast" },
+      { id: "non_veg_feast", label: "Non-Veg", impact: "25 Residents · Chicken Biryani, Kabab & Egg Feast" },
+      { id: "all_children", label: "Full Day", impact: "All 25 Children · 4 Complete Meals (Breakfast, Lunch, Snacks, Dinner)" },
+      { id: "two_times", label: "2 Meals", impact: "All 25 Children · Lunch & Dinner" },
+      { id: "one_time", label: "1 Meal", impact: "All 25 Children · Single Meal Feast" },
     ],
   },
   food_one_month: {
@@ -71,9 +71,9 @@ const CONCISE_META: Record<
     tabLabel: "Tier 2: Ration",
     oneLineDesc: "Essential monthly rice, toor dal, fresh vegetables, milk & fruits for resident children.",
     pillOptions: [
-      { id: "4_children", label: "4 Boys", impact: "4 Boys · 1 Month Full Groceries" },
-      { id: "2_children", label: "2 Boys", impact: "2 Boys · 1 Month Full Groceries" },
-      { id: "1_child", label: "1 Boy", impact: "1 Boy · 1 Month Full Groceries" },
+      { id: "4_children", label: "4 Children", impact: "4 Children · 1 Month Full Groceries" },
+      { id: "2_children", label: "2 Children", impact: "2 Children · 1 Month Full Groceries" },
+      { id: "1_child", label: "1 Child", impact: "1 Child · 1 Month Full Groceries" },
     ],
   },
   cloth_one_set: {
@@ -81,9 +81,9 @@ const CONCISE_META: Record<
     tabLabel: "Tier 3: Clothes",
     oneLineDesc: "Durable everyday cotton outfits, traditional festival wear & daily clothing sets.",
     pillOptions: [
-      { id: "8_children", label: "8 Boys", impact: "8 Full Outfits & Festival Sets" },
-      { id: "6_children", label: "6 Boys", impact: "6 Full Outfits & Festival Sets" },
-      { id: "3_children", label: "3 Boys", impact: "3 Full Outfits & Festival Sets" },
+      { id: "8_children", label: "8 Kids", impact: "8 Full Outfits & Festival Sets" },
+      { id: "6_children", label: "6 Kids", impact: "6 Full Outfits & Festival Sets" },
+      { id: "3_children", label: "3 Kids", impact: "3 Full Outfits & Festival Sets" },
     ],
   },
   education_one_month: {
@@ -91,9 +91,9 @@ const CONCISE_META: Record<
     tabLabel: "Tier 4: Education",
     oneLineDesc: "School tuition, notebooks, stationery, exam preparation & evening tutoring.",
     pillOptions: [
-      { id: "12_children", label: "12 Boys", impact: "12 Boys · Batch Tuition & Schooling" },
-      { id: "8_children", label: "8 Boys", impact: "8 Boys · Monthly Schooling & Kits" },
-      { id: "4_children", label: "4 Boys", impact: "4 Boys · Monthly Education Support" },
+      { id: "12_children", label: "12 Students", impact: "12 Students · Batch Tuition & Schooling" },
+      { id: "8_children", label: "8 Students", impact: "8 Students · Monthly Schooling & Kits" },
+      { id: "4_children", label: "4 Students", impact: "4 Students · Monthly Education Support" },
     ],
   },
   education_one_year: {
@@ -101,9 +101,9 @@ const CONCISE_META: Record<
     tabLabel: "Tier 5: Full Year",
     oneLineDesc: "Annual school fees, textbook bundles, school bags, shoes & full academic year.",
     pillOptions: [
-      { id: "3_children", label: "3 Boys", impact: "3 Boys · Complete Academic School Year" },
-      { id: "2_children", label: "2 Boys", impact: "2 Boys · Complete Academic School Year" },
-      { id: "1_child", label: "1 Boy", impact: "1 Boy · Complete Academic School Year" },
+      { id: "3_children", label: "3 Scholars", impact: "3 Scholars · Complete Academic School Year" },
+      { id: "2_children", label: "2 Scholars", impact: "2 Scholars · Complete Academic School Year" },
+      { id: "1_child", label: "1 Scholar", impact: "1 Scholar · Complete Academic School Year" },
     ],
   },
 };

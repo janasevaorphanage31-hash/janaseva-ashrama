@@ -392,6 +392,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
         {/* Machine-Readable AI & Authorship Discovery Links */}
         <link rel="author" href="/about/sunita-bai" type="text/html" />
+        <link rel="alternate" href="/feed.xml" type="application/rss+xml" title="Janaseva Ashrama Updates &amp; Stories" />
         <link rel="alternate" href="/llms.txt" type="text/plain" title="Janaseva Ashrama AI Fact Sheet" />
         <link rel="help" href="/ai/faq.json" type="application/json" />
         <link rel="describedby" href="/ai/summary.json" type="application/json" />
