@@ -12,7 +12,7 @@ import { LiveVisitorTracker } from "@/components/LiveVisitorTracker";
 import { getMarketingConfig } from "@/lib/marketing-agent";
 import { SITE_LAST_UPDATED_ISO } from "@/lib/seo-schema";
 
-export const revalidate = 300;
+export const revalidate = 3600; // 1 hour — keeps Neon Postgres well within the 100 CU-hrs/mo Free Tier
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
