@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
+import { ArrowRight, Heart, X } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { formatINR } from "@/lib/site";
 import { track } from "@/lib/track";
@@ -96,13 +98,16 @@ export function UrgentDonationBar() {
   }
 
   return (
-    <aside
+    <motion.aside
+      initial={{ opacity: 0, y: 20, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 400, damping: 32 }}
       aria-label="Floating Urgent Donation Bar"
-      className={`mobile-urgent-bar no-print transition-all duration-300 animate-fadeIn ${
+      className={`mobile-urgent-bar no-print ${
         total > 0 ? "block" : "hidden md:block"
       }`}
     >
-      <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-teal-950 text-white p-2 sm:p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-1 ring-amber-400/40 border border-white/15">
+      <div className="glass-dock relative overflow-hidden rounded-2xl md:rounded-[1.75rem] text-white p-2 sm:p-3">
         {/* Ambient Glow */}
         <div className="pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full bg-saffron/20 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-amber-400/15 blur-2xl" />
@@ -130,16 +135,17 @@ export function UrgentDonationBar() {
                 rel="nofollow"
                 className="focus-ring tap-scale inline-flex items-center gap-1.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-saffron to-amber-600 px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg hover:brightness-110 transition active:scale-95"
               >
-                <span>Checkout Now →</span>
+                <span>Checkout Now</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               </Link>
               <button
                 type="button"
                 onClick={() => setMinimized(true)}
                 aria-label="Minimize bar"
-                className="text-white/60 hover:text-white p-1 text-xs shrink-0 cursor-pointer"
+                className="text-white/60 hover:text-white p-1 shrink-0 cursor-pointer"
                 title="Minimize"
               >
-                ✕
+                <X className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -174,10 +180,10 @@ export function UrgentDonationBar() {
                 type="button"
                 onClick={() => setMinimized(true)}
                 aria-label="Minimize urgent donation bar"
-                className="sm:hidden text-white/60 hover:text-white p-1 text-xs shrink-0 cursor-pointer"
+                className="sm:hidden text-white/60 hover:text-white p-1 shrink-0 cursor-pointer"
                 title="Minimize"
               >
-                ✕
+                <X className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
               </button>
             </div>
 
@@ -218,34 +224,32 @@ export function UrgentDonationBar() {
                 })}
               </div>
 
-              {/* Pulsing Blinking Donate Button */}
-              <button
+              {/* Pulsing Donate Button */}
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.94 }}
                 onClick={handleDonateNow}
-                className="focus-ring tap-scale group flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-saffron to-amber-600 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg hover:from-saffron-dark hover:to-amber-700 transition active:scale-95 cursor-pointer animate-heartbeat whitespace-nowrap shrink-0"
+                className="focus-ring group flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 via-saffron to-saffron-dark px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-[0_6px_20px_rgba(217,121,36,0.4),inset_0_1px_0_rgba(255,255,255,0.3)] hover:brightness-105 transition cursor-pointer whitespace-nowrap shrink-0"
               >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-white opacity-90"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-200"></span>
-                </span>
-                <span>DONATE 💝</span>
-                <span className="hidden sm:inline text-[10px] opacity-90 font-normal">({formatINR(activePreset)})</span>
-              </button>
+                <Heart className="h-3.5 w-3.5 fill-white/90 text-white shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>DONATE</span>
+                <span className="tabular-nums hidden sm:inline text-[10px] opacity-95 font-bold">({formatINR(activePreset)})</span>
+              </motion.button>
 
               {/* Desktop Dismiss/Minimize */}
               <button
                 type="button"
                 onClick={() => setMinimized(true)}
                 aria-label="Minimize bar"
-                className="hidden sm:block text-white/50 hover:text-white p-1 text-xs shrink-0 ml-1 cursor-pointer"
+                className="hidden sm:flex h-7 w-7 items-center justify-center rounded-full text-white/55 hover:bg-white/10 hover:text-white transition shrink-0 ml-0.5 cursor-pointer"
                 title="Minimize floating banner"
               >
-                ✕
+                <X className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
               </button>
             </div>
           </div>
         )}
       </div>
-    </aside>
+    </motion.aside>
   );
 }

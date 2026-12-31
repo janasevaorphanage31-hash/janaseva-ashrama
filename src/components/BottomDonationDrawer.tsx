@@ -2,6 +2,9 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { Drawer } from "vaul";
+import { motion } from "motion/react";
+import { ArrowRight, Check, ClipboardList, Landmark, X, Zap } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { formatINR, BANK_DETAILS, SITE } from "@/lib/site";
 import { SUPPORTER_CATEGORIES } from "@/lib/supporter-form";
@@ -114,7 +117,7 @@ export function BottomDonationDrawer() {
     };
   }, [isBottomDonateOpen, closeBottomDonate, isCheckoutRoute]);
 
-  if (isCheckoutRoute || !isBottomDonateOpen) return null;
+  if (isCheckoutRoute) return null;
 
   const currentAmount = customInput && Number(customInput) > 0 ? Number(customInput) : selectedAmount;
   const amountInWords = numberToIndianWords(currentAmount);
@@ -166,28 +169,26 @@ export function BottomDonationDrawer() {
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="bottom-donate-title"
-      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center no-print"
+    <Drawer.Root
+      open={isBottomDonateOpen}
+      onOpenChange={(next) => {
+        if (!next) closeBottomDonate();
+      }}
     >
-      {/* Dark backdrop scrim */}
-      <div
-        onClick={closeBottomDonate}
-        className="fixed inset-0 bg-teal-950/75 backdrop-blur-sm transition-opacity duration-300"
-        aria-hidden="true"
-      />
+      <Drawer.Portal>
+        {/* Dark frosted backdrop scrim */}
+        <Drawer.Overlay className="fixed inset-0 bg-teal-950/65 backdrop-blur-md no-print" />
 
-      {/* Main Drawer Container */}
-      <div
-        ref={drawerRef}
-        className="relative z-10 w-full max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-teal-900/15 overflow-hidden transform transition-all duration-300 ease-out animate-in slide-in-from-bottom"
-      >
+        {/* Main iOS Draggable Drawer / Sheet Container */}
+        <Drawer.Content
+          ref={drawerRef}
+          aria-labelledby="bottom-donate-title"
+          className="fixed inset-x-0 bottom-0 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] flex flex-col rounded-t-[2rem] sm:rounded-[2rem] bg-cream/98 backdrop-blur-2xl shadow-2xl border border-white/60 overflow-hidden outline-none no-print"
+        >
         {/* Pull Handle & Header */}
-        <div className="relative bg-gradient-to-r from-teal-950 via-teal-900 to-teal-950 text-white p-5 sm:p-6 pb-4">
-          <div className="flex justify-center -mt-2 pb-2 sm:hidden" aria-hidden="true">
-            <div className="h-1.5 w-12 rounded-full bg-white/30" />
+        <div className="relative bg-gradient-to-br from-teal-950 via-teal-900 to-teal-950 text-white p-5 sm:p-6 pb-4">
+          <div className="flex justify-center -mt-2 pb-3" aria-hidden="true">
+            <Drawer.Handle className="h-1.5 w-11 rounded-full bg-white/35" />
           </div>
 
           <div className="flex items-start justify-between gap-4">
@@ -201,55 +202,56 @@ export function BottomDonationDrawer() {
                   Direct Sponsorship · 25 Resident Boys
                 </span>
               </div>
-              <h2 id="bottom-donate-title" className="font-display text-xl sm:text-2xl font-bold leading-tight">
+              <Drawer.Title id="bottom-donate-title" className="font-display text-xl sm:text-2xl font-bold leading-tight">
                 Empower a Child&apos;s Life Today
-              </h2>
-              <p className="text-xs text-white/80 mt-1">
+              </Drawer.Title>
+              <Drawer.Description className="text-xs text-white/80 mt-1">
                 100% Direct Allocation to Janaseva Ashrama (Makkala Ashraya Kendra) · Form 10AC 80G Tax Deductible
-              </p>
+              </Drawer.Description>
             </div>
 
             <button
               type="button"
               onClick={closeBottomDonate}
               aria-label="Close donation panel"
-              className="focus-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+              className="focus-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 hover:bg-white/22 text-white transition cursor-pointer backdrop-blur-md"
             >
-              <svg className="h-5 w-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="h-4.5 w-4.5" strokeWidth={2.25} aria-hidden="true" />
             </button>
           </div>
 
-          {/* Navigation Tabs */}
-          <div className="mt-4 flex rounded-xl bg-white/10 p-1 border border-white/15">
-            <button
-              type="button"
-              onClick={() => setActiveTab("quick")}
-              className={`flex-1 rounded-lg py-2 text-xs font-bold transition cursor-pointer ${
-                activeTab === "quick" ? "bg-amber-500 text-teal-950 font-black shadow-sm" : "text-white/85 hover:text-white"
-              }`}
-            >
-              ⚡ Quick Impact
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("tiers")}
-              className={`flex-1 rounded-lg py-2 text-xs font-bold transition cursor-pointer ${
-                activeTab === "tiers" ? "bg-amber-500 text-teal-950 font-black shadow-sm" : "text-white/85 hover:text-white"
-              }`}
-            >
-              📋 Official 5 Tiers
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("bank")}
-              className={`flex-1 rounded-lg py-2 text-xs font-bold transition cursor-pointer ${
-                activeTab === "bank" ? "bg-amber-500 text-teal-950 font-black shadow-sm" : "text-white/85 hover:text-white"
-              }`}
-            >
-              🏦 Direct Bank Transfer
-            </button>
+          {/* iOS Sliding Segmented Control Tabs */}
+          <div className="mt-4 flex rounded-2xl bg-white/10 p-1 border border-white/15 backdrop-blur-md">
+            {(
+              [
+                { id: "quick", label: "Quick Impact", Icon: Zap },
+                { id: "tiers", label: "Official 5 Tiers", Icon: ClipboardList },
+                { id: "bank", label: "Bank Transfer", Icon: Landmark },
+              ] as const
+            ).map(({ id, label, Icon }) => {
+              const isSelected = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTab(id)}
+                  className={`relative flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-colors cursor-pointer ${
+                    isSelected ? "text-teal-950 font-black" : "text-white/85 hover:text-white"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="drawerTabPill"
+                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                      className="absolute inset-0 rounded-xl bg-amber-400 shadow-sm"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon className="relative z-10 h-3.5 w-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                  <span className="relative z-10 whitespace-nowrap">{label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -709,24 +711,27 @@ export function BottomDonationDrawer() {
           {/* Trust Footnote */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-teal-950/70 pt-2 border-t border-teal-900/10">
             <span className="flex items-center gap-1 text-emerald-800">
-              <span>✓</span> Form 10AC Section 80G Tax Exemption
+              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              Form 10AC Section 80G Tax Exemption
             </span>
             <span className="flex items-center gap-1 text-teal-800">
-              <span>✓</span> JJ Act Reg: KA18CH0242
+              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              JJ Act Reg: KA18CH0242
             </span>
             <span className="flex items-center gap-1 text-teal-800">
-              <span>✓</span> 100% Direct Allocation to 25 Boys
+              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              100% Direct Allocation to 25 Boys
             </span>
           </div>
         </div>
 
         {/* Footer Action Bar */}
-        <div className="bg-white p-4 sm:p-5 border-t border-teal-900/15 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+        <div className="bg-white/95 backdrop-blur-xl p-4 sm:p-5 border-t border-teal-900/10 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-center sm:text-left">
             <span className="text-[10px] font-bold uppercase tracking-wider text-teal-950/60 block">
-              Total Contribution Amount:
+              Total Contribution Amount
             </span>
-            <span className="font-display text-2xl font-black text-teal-900">
+            <span className="tabular-nums font-display text-2xl font-black text-teal-950">
               {formatINR(currentAmount)}
             </span>
           </div>
@@ -735,22 +740,26 @@ export function BottomDonationDrawer() {
             <button
               type="button"
               onClick={closeBottomDonate}
-              className="flex-1 sm:flex-none px-4 py-3 rounded-xl border border-teal-900/20 text-xs font-bold text-teal-900 hover:bg-sand/30 transition cursor-pointer"
+              className="flex-1 sm:flex-none px-4 py-3 rounded-full border border-teal-900/15 text-xs font-bold text-teal-950 hover:bg-sand/40 transition cursor-pointer tap-scale"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleProceedOnline}
-              className="flex-2 sm:flex-none btn-primary px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider cursor-pointer shadow-lg animate-heartbeat"
+              className="flex-2 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 via-saffron to-saffron-dark px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white cursor-pointer shadow-[0_8px_22px_rgba(217,121,36,0.36)] hover:brightness-105 transition tap-scale"
             >
-              {frequency === "onetime"
-                ? "DONATE ONLINE (UPI / CARDS) →"
-                : `SET UP ${frequency.toUpperCase()} AUTO-PAY →`}
+              <span>
+                {frequency === "onetime"
+                  ? "Donate Online (UPI / Cards)"
+                  : `Set Up ${frequency.toUpperCase()} Auto-Pay`}
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
             </button>
           </div>
         </div>
-      </div>
-    </div>
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
   );
 }

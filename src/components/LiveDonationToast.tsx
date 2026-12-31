@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { Heart, X } from "lucide-react";
 import { formatINR } from "@/lib/site";
 import { useCart } from "./CartProvider";
 import { track } from "@/lib/track";
@@ -81,47 +83,54 @@ export function LiveDonationToast() {
 
   return (
     <div
-      className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-2.5 right-auto z-35 max-w-[calc(100vw-4.75rem)] sm:max-w-xs md:bottom-24 md:left-6 md:z-30 no-print ${
+      className={`fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-3 right-auto z-35 max-w-[calc(100vw-4.75rem)] sm:max-w-xs md:bottom-24 md:left-6 md:z-30 no-print ${
         total > 0 ? "hidden md:block" : ""
-      } ${
-        visible ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
-      <div
-        role="status"
-        aria-live="polite"
-        onClick={handleClick}
-        className={`group flex items-center gap-2.5 rounded-2xl bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs text-teal-950 shadow-[0_8px_24px_rgba(5,47,44,0.16)] ring-1 ring-teal-900/10 border border-teal-900/5 transition-all duration-300 hover:shadow-xl md:hover:scale-[1.02] cursor-pointer ${
-          visible ? "translate-y-0 opacity-100 scale-100" : "translate-y-2 opacity-0 scale-95"
-        }`}
-      >
-        {/* Heart Icon Badge */}
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 text-sm shadow-2xs">
-          🧡
-        </span>
+      <AnimatePresence mode="wait">
+        {visible && (
+          <motion.div
+            key={current.id}
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleClick}
+            className="glass-toast pointer-events-auto group flex items-center gap-2.5 rounded-2xl px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs text-teal-950 cursor-pointer"
+          >
+            {/* Heart Icon Badge */}
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-saffron/15 text-saffron-dark">
+              <Heart className="h-3.5 w-3.5 fill-saffron/80 text-saffron-dark" strokeWidth={2} aria-hidden="true" />
+            </span>
 
-        {/* Donor Text */}
-        <div className="min-w-0 pr-1">
-          <p className="font-bold leading-tight truncate text-teal-950">
-            <span>{current.donorName}</span>{" "}
-            <span className="text-teal-950/70 font-normal">donated</span>{" "}
-            <span className="font-extrabold text-saffron-dark">{formatINR(current.amount)}</span>
-          </p>
-          <p className="text-[10px] text-teal-950/60 leading-tight truncate mt-0.5">
-            {current.timeAgo} · <span className="text-teal-900 font-semibold">{current.cause}</span>
-          </p>
-        </div>
+            {/* Donor Text */}
+            <div className="min-w-0 pr-1">
+              <p className="font-bold leading-tight truncate text-teal-950">
+                <span>{current.donorName}</span>{" "}
+                <span className="text-teal-950/65 font-normal">donated</span>{" "}
+                <span className="tabular-nums font-extrabold text-saffron-dark">{formatINR(current.amount)}</span>
+              </p>
+              <p className="text-[10px] text-teal-950/60 leading-tight truncate mt-0.5">
+                {current.timeAgo} · <span className="text-teal-900 font-semibold">{current.cause}</span>
+              </p>
+            </div>
 
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={handleDismiss}
-          aria-label="Dismiss recent donation notification"
-          className="ml-1 -mr-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg text-teal-950/40 hover:bg-sand/60 hover:text-teal-950 transition cursor-pointer text-sm"
-        >
-          ×
-        </button>
-      </div>
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={handleDismiss}
+              aria-label="Dismiss recent donation notification"
+              className="ml-1 -mr-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-teal-950/40 hover:bg-teal-950/8 hover:text-teal-950 transition cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden="true" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

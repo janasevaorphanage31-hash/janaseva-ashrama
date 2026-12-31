@@ -5,6 +5,7 @@ import { CartProvider } from "@/components/CartProvider";
 import { PublicSiteChrome } from "@/components/PublicSiteChrome";
 import { getImpactItems } from "@/lib/content";
 import { PWARegister } from "@/components/PWARegister";
+import { AppleUiProvider } from "@/components/AppleUiProvider";
 import { SITE } from "@/lib/site";
 import { TrackingScripts } from "@/components/TrackingScripts";
 import { LiveVisitorTracker } from "@/components/LiveVisitorTracker";
@@ -418,11 +419,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
       </head>
       <body className="antialiased min-h-screen w-full max-w-full overflow-x-clip">
-        <CartProvider catalog={catalog}>
-          <PWARegister />
-          <LiveVisitorTracker />
-          <PublicSiteChrome>{children}</PublicSiteChrome>
-        </CartProvider>
+        <AppleUiProvider>
+          <CartProvider catalog={catalog}>
+            <PWARegister />
+            <LiveVisitorTracker />
+            <PublicSiteChrome>{children}</PublicSiteChrome>
+          </CartProvider>
+        </AppleUiProvider>
       </body>
     </html>
   );

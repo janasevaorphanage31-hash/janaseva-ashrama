@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ChevronDown, ChevronLeft, Heart, Menu, ShieldCheck, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { useCart } from "./CartProvider";
 import { track } from "@/lib/track";
@@ -191,11 +193,11 @@ export function SiteHeader() {
     <>
       {/* ── HEADER ── */}
       <header
-        className={`sticky top-0 z-40 w-full no-print border-b transition-colors duration-200 h-14 sm:h-16 ${
+        className={`sticky top-0 z-40 w-full no-print border-b border-white/10 transition-all duration-300 text-white ${
           scrolled
-            ? "bg-teal-950/98 border-teal-900/60 shadow-lg"
-            : "bg-teal-950/95 border-teal-900/40"
-        } text-white backdrop-blur-md`}
+            ? "glass-nav-scrolled h-14 sm:h-[58px]"
+            : "glass-nav h-14 sm:h-16"
+        }`}
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Left group: Logo (strictly shrink-0, impossible to squeeze or overlap) */}
@@ -209,24 +211,20 @@ export function SiteHeader() {
                 className="focus-ring tap-scale md:hidden flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
               >
                 <span className="sr-only">{mobileMenuOpen ? "Close" : "Menu"}</span>
-                <svg className="h-5 w-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
-                  {mobileMenuOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  ) : (
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                  )}
-                </svg>
+                {mobileMenuOpen ? (
+                  <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Menu className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                )}
               </button>
             ) : (
               <button
                 type="button"
                 onClick={goBack}
                 aria-label="Go back to Janaseva Ashrama"
-                className="focus-ring tap-scale relative z-50 pointer-events-auto touch-manipulation flex items-center gap-1.5 rounded-xl border border-white/35 bg-white/20 active:bg-white/30 px-3 py-2 text-xs font-extrabold text-white hover:bg-white/25 shadow-sm shrink-0 min-h-[40px] cursor-pointer"
+                className="focus-ring tap-scale relative z-50 pointer-events-auto touch-manipulation flex items-center gap-1 rounded-full border border-white/30 bg-white/15 active:bg-white/25 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/25 shadow-xs shrink-0 min-h-[38px] cursor-pointer backdrop-blur-md"
               >
-                <svg className="h-4 w-4 fill-none stroke-current stroke-2 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
+                <ChevronLeft className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
                 <span className="text-xs font-bold">Back</span>
               </button>
             )}
@@ -281,59 +279,63 @@ export function SiteHeader() {
                 }`}
               >
                 <span>Explore</span>
-                <svg
+                <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    moreDropdownOpen ? "rotate-180 text-gold" : "opacity-70"
+                    moreDropdownOpen ? "rotate-180 text-gold" : "opacity-75"
                   }`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+                  strokeWidth={2.25}
+                  aria-hidden="true"
+                />
               </button>
 
-              {moreDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-teal-950/98 p-2 text-white shadow-2xl ring-1 ring-teal-800/80 border border-teal-800 backdrop-blur-xl z-50 animate-fadeIn">
-                  <div className="px-3 py-1.5 border-b border-white/10 mb-1">
-                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-gold/80">
-                      Explore Ashrama Programs
-                    </p>
-                  </div>
-                  <ul className="space-y-1">
-                    {moreMenuLinks.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setMoreDropdownOpen(false)}
-                          className="flex items-start gap-2.5 rounded-xl p-2.5 text-left transition hover:bg-white/10 group"
-                        >
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-gold group-hover:bg-gold group-hover:text-teal-950 transition">
-                            <NavIcon type={item.icon} />
-                          </span>
-                          <div className="min-w-0">
-                            <span className="block text-xs font-bold text-white group-hover:text-gold transition">
-                              {item.label}
+              <AnimatePresence>
+                {moreDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 460, damping: 32 }}
+                    className="glass-dropdown absolute right-0 top-full mt-2.5 w-80 rounded-3xl p-2 text-white z-50 origin-top-right"
+                  >
+                    <div className="px-3 py-1.5 border-b border-white/10 mb-1">
+                      <p className="text-[10px] font-extrabold uppercase tracking-widest text-gold/85">
+                        Explore Ashrama Programs
+                      </p>
+                    </div>
+                    <ul className="space-y-0.5">
+                      {moreMenuLinks.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setMoreDropdownOpen(false)}
+                            className="flex items-start gap-2.5 rounded-2xl p-2.5 text-left transition hover:bg-white/12 group"
+                          >
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold group-hover:bg-gold group-hover:text-teal-950 transition">
+                              <NavIcon type={item.icon} />
                             </span>
-                            <span className="block text-[11px] text-white/60 truncate">
-                              {item.desc}
-                            </span>
-                          </div>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                            <div className="min-w-0">
+                              <span className="block text-xs font-bold text-white group-hover:text-gold transition">
+                                {item.label}
+                              </span>
+                              <span className="block text-[11px] text-white/65 truncate">
+                                {item.desc}
+                              </span>
+                            </div>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </nav>
 
           {/* Right Action: Primary Highlighted Donation CTA or Secure Checkout Trust Badge */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 z-20">
             {pathname === "/checkout" || pathname === "/donate" || pathname === "/give" ? (
-              <div className="flex items-center gap-1.5 rounded-xl bg-emerald-500/25 border border-emerald-400/50 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-emerald-200">
-                <span>🛡️</span>
+              <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 px-3 py-1.5 text-xs font-bold text-emerald-200 backdrop-blur-md">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
                 <span>80G Certified</span>
               </div>
             ) : (
@@ -341,11 +343,12 @@ export function SiteHeader() {
                 href={total > 0 ? `/checkout?amount=${total}` : "/checkout"}
                 rel="nofollow"
                 onClick={() => track("cta_make_impact", { where: "header", amount: total })}
-                className="focus-ring tap-scale relative flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-black tracking-wide text-white shadow-md shadow-orange-500/25 transition active:scale-95 whitespace-nowrap cursor-pointer shrink-0"
+                className="focus-ring tap-scale relative flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 px-3.5 sm:px-4.5 py-2 text-xs font-black tracking-wide text-white shadow-[0_6px_18px_rgba(217,121,36,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] transition active:scale-95 whitespace-nowrap cursor-pointer shrink-0"
               >
-                <span>DONATE 💝</span>
+                <Heart className="h-3.5 w-3.5 fill-white/90 text-white shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>DONATE</span>
                 {count > 0 && (
-                  <span className="grid h-4.5 min-w-4.5 sm:h-5 sm:min-w-5 place-items-center rounded-md bg-teal-950 px-1 text-[10px] font-extrabold text-gold shadow-sm">
+                  <span className="tabular-nums grid h-4.5 min-w-4.5 sm:h-5 sm:min-w-5 place-items-center rounded-full bg-teal-950 px-1.5 text-[10px] font-extrabold text-gold shadow-xs">
                     {count}
                   </span>
                 )}
@@ -355,26 +358,35 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* ── MOBILE DRAWER ── */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-50 md:hidden no-print"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site Navigation"
-        >
-          {/* Backdrop */}
+      {/* ── MOBILE DRAWER (Spring-animated frosted glass) ── */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
           <div
-            className="absolute inset-0 bg-teal-950/75 backdrop-blur-sm"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-
-          {/* Drawer container */}
-          <div
-            ref={drawerRef}
-            className="drawer-left absolute inset-y-0 left-0 w-[84vw] max-w-sm bg-teal-950 text-white shadow-2xl flex flex-col justify-between"
+            className="fixed inset-0 z-50 md:hidden no-print"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site Navigation"
           >
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="absolute inset-0 bg-teal-950/65 backdrop-blur-md"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+
+            {/* Drawer container */}
+            <motion.div
+              ref={drawerRef}
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 390, damping: 36 }}
+              className="absolute inset-y-0 left-0 w-[84vw] max-w-sm bg-teal-950/94 backdrop-blur-2xl text-white shadow-2xl border-r border-white/10 flex flex-col justify-between"
+            >
             {/* Header */}
             <div>
               <div className="flex h-14 items-center justify-between border-b border-teal-900/60 px-4">
@@ -440,9 +452,10 @@ export function SiteHeader() {
                 Official Registered Society · Bengaluru
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
-      )}
+        )}
+      </AnimatePresence>
     </>
   );
 }

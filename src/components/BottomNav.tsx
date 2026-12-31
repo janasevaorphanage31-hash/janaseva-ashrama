@@ -3,6 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Drawer } from "vaul";
+import { motion } from "motion/react";
+import {
+  Cake,
+  ChevronRight,
+  Heart,
+  Home,
+  Landmark,
+  Menu,
+  MessageCircle,
+  Phone,
+  X,
+} from "lucide-react";
 import { useCart } from "./CartProvider";
 import { SITE } from "@/lib/site";
 import { track } from "@/lib/track";
@@ -74,40 +87,19 @@ interface NavItem {
 }
 
 function HomeIcon() {
-  return (
-    <svg className="h-[22px] w-[22px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
-    </svg>
-  );
+  return <Home className="h-[20px] w-[20px]" strokeWidth={1.9} aria-hidden="true" />;
 }
 function TiersNavIcon() {
-  return (
-    <svg className="h-[22px] w-[22px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 1L3 5v2h18V5L12 1zm-7 8v8h2V9H5zm5 0v8h2V9h-2zm5 0v8h2V9h-2zm5 0v8h2V9h-2zM2 19v2h20v-2H2z" />
-    </svg>
-  );
+  return <Landmark className="h-[20px] w-[20px]" strokeWidth={1.9} aria-hidden="true" />;
 }
 function BirthdayNavIcon() {
-  return (
-    <svg className="h-[22px] w-[22px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 1l-1.71 1.97C10.1 3.27 10 3.62 10 4c0 1.1.89 2 2 2zm6 5h-1V9c0-1.1-.9-2-2-2h-6c-1.1 0-2 .9-2 2v2H6c-1.66 0-3 1.34-3 3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7c0-1.66-1.34-3-3-3zm-9-2h6v2H9V9zm10 11H5v-5c0-.55.45-1 1-1h12c.55 0 1 .45 1 1v5z" />
-    </svg>
-  );
+  return <Cake className="h-[20px] w-[20px]" strokeWidth={1.9} aria-hidden="true" />;
 }
 function ImpactHeartIcon() {
-  return (
-    <svg className="h-[26px] w-[26px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-    </svg>
-  );
+  return <Heart className="h-[22px] w-[22px] fill-white/90 text-white" strokeWidth={1.85} aria-hidden="true" />;
 }
-
 function MenuIcon() {
-  return (
-    <svg className="h-[22px] w-[22px] fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-    </svg>
-  );
+  return <Menu className="h-[20px] w-[20px]" strokeWidth={1.9} aria-hidden="true" />;
 }
 
 export function BottomNav() {
@@ -288,48 +280,43 @@ export function BottomNav() {
 
   return (
     <>
-      {/* ── MORE SHEET ── */}
-      {open && (
-        <div
-          className="fixed inset-0 z-50 md:hidden no-print"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Explore Janaseva Ashrama"
-        >
-          <button
-            aria-label="Close menu"
-            className="absolute inset-0 bg-teal-950/70 backdrop-blur-xs fade-in"
-            onClick={() => setOpen(false)}
-          />
-          <div className="sheet-in absolute inset-x-0 bottom-0 rounded-t-3xl bg-cream shadow-2xl max-h-[88vh] flex flex-col">
-            {/* Pull handle */}
-            <div className="flex justify-center pt-3 pb-1" aria-hidden="true">
-              <div className="h-1.5 w-12 rounded-full bg-teal-900/20" />
+      {/* ── MORE SHEET (iOS Draggable Vaul Sheet) ── */}
+      <Drawer.Root open={open} onOpenChange={setOpen}>
+        <Drawer.Portal>
+          <Drawer.Overlay className="fixed inset-0 bg-teal-950/60 backdrop-blur-sm md:hidden no-print" />
+          <Drawer.Content
+            aria-label="Explore Janaseva Ashrama"
+            className="glass-sheet fixed inset-x-0 bottom-0 rounded-t-[2rem] max-h-[88vh] flex flex-col outline-none md:hidden no-print"
+          >
+            {/* Draggable iOS grabber handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <Drawer.Handle className="h-1.5 w-11 rounded-full bg-teal-950/20" />
             </div>
 
             {/* Header */}
             <div className="flex items-center justify-between px-5 pb-3 pt-1 border-b border-teal-900/10">
               <div>
-                <h3 className="font-display text-base font-bold text-teal-900">
+                <Drawer.Title className="font-display text-base font-bold text-teal-950">
                   Explore Janaseva Ashrama
-                </h3>
-                <p className="text-[11px] text-teal-950/60 font-medium">
+                </Drawer.Title>
+                <Drawer.Description className="text-[11px] text-teal-950/60 font-medium">
                   25 Resident Boys · Thurahalli, South Bangalore
-                </p>
+                </Drawer.Description>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-900/10 text-teal-900 hover:bg-teal-900/20 transition text-sm font-bold cursor-pointer"
+                aria-label="Close menu"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-950/8 text-teal-950 hover:bg-teal-950/15 transition cursor-pointer"
               >
-                ✕
+                <X className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
               </button>
             </div>
 
             {/* Categorized List */}
             <div className="p-4 space-y-4 overflow-y-auto no-scrollbar pb-10">
               {/* Caretaker & Social Channels Fast Banner */}
-              <div className="p-3.5 rounded-2xl bg-teal-950 text-white border border-amber-400/30 shadow-sm">
+              <div className="p-3.5 rounded-2xl bg-teal-950 text-white border border-amber-400/25 shadow-sm">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-1.5">
                     <span className="relative flex h-2 w-2">
@@ -346,25 +333,27 @@ export function BottomNav() {
                   <a
                     href={`tel:${SITE.phoneIntl}`}
                     onClick={() => track("menu_call_click")}
-                    className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center gap-1.5"
+                    className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center gap-1.5 tap-scale"
                   >
-                    <span>📞 Call Ashrama</span>
+                    <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                    <span>Call Ashrama</span>
                   </a>
                   <a
                     href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello Janaseva Ashrama, I would like to visit and support the 25 boys.")}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => track("menu_wa_click")}
-                    className="py-2 px-3 rounded-xl bg-[#25D366] text-teal-950 flex items-center justify-center gap-1.5 font-black"
+                    className="py-2.5 px-3 rounded-xl bg-[#25D366] text-teal-950 flex items-center justify-center gap-1.5 font-black tap-scale"
                   >
-                    <span>💬 WhatsApp</span>
+                    <MessageCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                    <span>WhatsApp</span>
                   </a>
                 </div>
               </div>
 
               {MORE_SECTIONS.map((sec) => (
                 <div key={sec.title} className="space-y-2">
-                  <span className="block text-[11px] font-black uppercase tracking-wider text-teal-950/60 px-1">
+                  <span className="block text-[11px] font-black uppercase tracking-wider text-teal-950/55 px-1">
                     {sec.title}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -373,7 +362,7 @@ export function BottomNav() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpen(false)}
-                        className="flex items-center justify-between p-3 rounded-2xl bg-white border border-teal-900/10 shadow-2xs hover:border-teal-900/30 transition tap-scale group"
+                        className="flex items-center justify-between p-3 rounded-2xl bg-white/90 border border-teal-900/8 shadow-[0_2px_10px_rgba(5,47,44,0.04)] hover:border-teal-900/20 transition tap-scale group"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span className="text-xl shrink-0 select-none">{item.icon}</span>
@@ -383,7 +372,7 @@ export function BottomNav() {
                                 {item.label}
                               </span>
                               {item.badge && (
-                                <span className="rounded bg-saffron/15 text-saffron-dark px-1.5 py-0.2 text-[9px] font-black uppercase">
+                                <span className="rounded-md bg-saffron/15 text-saffron-dark px-1.5 py-0.5 text-[9px] font-black uppercase">
                                   {item.badge}
                                 </span>
                               )}
@@ -395,9 +384,7 @@ export function BottomNav() {
                             )}
                           </div>
                         </div>
-                        <svg className="h-4 w-4 fill-none stroke-current stroke-2 text-teal-900/30 group-hover:text-teal-900 transition ml-2 shrink-0" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 18l6-6-6-6" />
-                        </svg>
+                        <ChevronRight className="h-4 w-4 text-teal-900/30 group-hover:text-teal-900 transition ml-2 shrink-0" strokeWidth={2} aria-hidden="true" />
                       </Link>
                     ))}
                   </div>
@@ -418,18 +405,18 @@ export function BottomNav() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
 
-      {/* ── BOTTOM NAV BAR ── */}
+      {/* ── FLOATING LIQUID GLASS BOTTOM PILL TAB BAR (iOS 26 Style) ── */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="mobile-bottom-nav border-t border-teal-900/10 shadow-[0_-6px_24px_rgba(6,49,47,0.09)] md:hidden no-print"
+        className="mobile-bottom-nav-floating glass-pill-bar md:hidden no-print"
       >
-        <ul className="mx-auto flex h-16 max-w-md items-center justify-around px-1">
+        <ul className="mx-auto flex h-16 max-w-md items-center justify-around px-1.5">
 
-          {/* LEFT NAV ITEMS (HOME, BIRTHDAYS) */}
+          {/* LEFT NAV ITEMS (HOME, SPONSOR 25) */}
           {leftNavItems.map((item) => {
             const isActive = isItemActive(item);
             return (
@@ -438,21 +425,28 @@ export function BottomNav() {
                   href={item.href}
                   onClick={(e) => handleItemClick(e, item)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`focus-ring tap-scale flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 py-1 transition-colors duration-200 ${
-                    isActive ? "text-teal-900" : "text-teal-950/45 hover:text-teal-950/70"
+                  className={`relative focus-ring tap-scale flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-colors duration-200 ${
+                    isActive ? "text-teal-950" : "text-teal-950/50 hover:text-teal-950/75"
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="bottomNavActivePill"
+                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                      className="absolute inset-x-1 inset-y-0.5 rounded-2xl bg-teal-950/8 ring-1 ring-teal-950/6"
+                      aria-hidden="true"
+                    />
+                  )}
                   <span
-                    className={`transition-transform duration-200 ${
-                      isActive ? "scale-110" : "scale-100"
+                    className={`relative z-10 transition-transform duration-200 ${
+                      isActive ? "scale-105 text-saffron-dark" : "scale-100"
                     }`}
                   >
                     {item.icon}
                   </span>
-                  <span className={`text-[9px] font-bold tracking-wide ${isActive ? "text-teal-900" : ""}`}>
+                  <span className={`relative z-10 text-[9px] font-bold tracking-wide ${isActive ? "text-teal-950" : ""}`}>
                     {item.label}
                   </span>
-                  {isActive && <span className="h-1 w-3 rounded-full bg-saffron mt-0.5" />}
                 </Link>
               </li>
             );
@@ -460,36 +454,37 @@ export function BottomNav() {
 
           {/* CENTER IMPACT BUTTON (DONATE) */}
           <li className="flex-1 text-center">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={() => {
                 track("cta_make_impact", { where: "bottom_nav" });
                 openBottomDonate(total > 0 ? total : 2500, "meal");
               }}
               aria-label="Open donation options for 25 boys"
-              className="focus-ring -mt-4 relative flex flex-col items-center justify-center group tap-scale cursor-pointer"
+              className="focus-ring -mt-5 relative flex flex-col items-center justify-center group cursor-pointer mx-auto"
             >
               <div
-                className={`relative flex h-13 w-13 items-center justify-center rounded-2xl text-white shadow-lg ring-4 ring-white transition animate-heartbeat ${
+                className={`relative flex h-13 w-13 items-center justify-center rounded-full text-white shadow-[0_10px_24px_rgba(217,121,36,0.42),inset_0_1px_0_rgba(255,255,255,0.4)] ring-[3px] ring-cream transition ${
                   active("/impact")
                     ? "bg-saffron-dark"
-                    : "bg-saffron hover:bg-saffron-dark"
+                    : "bg-gradient-to-br from-amber-500 via-saffron to-saffron-dark"
                 }`}
               >
                 <ImpactHeartIcon />
                 {count > 0 && (
-                  <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-md bg-teal-950 px-1 text-[10px] font-extrabold text-gold shadow">
+                  <span className="tabular-nums absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-teal-950 px-1 text-[10px] font-extrabold text-gold shadow ring-2 ring-cream">
                     {count}
                   </span>
                 )}
               </div>
               <span className="mt-0.5 text-[9px] font-extrabold tracking-wide text-saffron-dark">
-                DONATE 💝
+                DONATE
               </span>
-            </button>
+            </motion.button>
           </li>
 
-          {/* RIGHT NAV ITEMS (VOLUNTEER) */}
+          {/* RIGHT NAV ITEMS (BIRTHDAYS) */}
           {rightNavItems.map((item) => {
             const isActive = isItemActive(item);
             return (
@@ -498,21 +493,28 @@ export function BottomNav() {
                   href={item.href}
                   onClick={(e) => handleItemClick(e, item)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`focus-ring tap-scale flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 py-1 transition-colors duration-200 ${
-                    isActive ? "text-teal-900" : "text-teal-950/45 hover:text-teal-950/70"
+                  className={`relative focus-ring tap-scale flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-colors duration-200 ${
+                    isActive ? "text-teal-950" : "text-teal-950/50 hover:text-teal-950/75"
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="bottomNavActivePill"
+                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                      className="absolute inset-x-1 inset-y-0.5 rounded-2xl bg-teal-950/8 ring-1 ring-teal-950/6"
+                      aria-hidden="true"
+                    />
+                  )}
                   <span
-                    className={`transition-transform duration-200 ${
-                      isActive ? "scale-110" : "scale-100"
+                    className={`relative z-10 transition-transform duration-200 ${
+                      isActive ? "scale-105 text-saffron-dark" : "scale-100"
                     }`}
                   >
                     {item.icon}
                   </span>
-                  <span className={`text-[9px] font-bold tracking-wide ${isActive ? "text-teal-900" : ""}`}>
+                  <span className={`relative z-10 text-[9px] font-bold tracking-wide ${isActive ? "text-teal-950" : ""}`}>
                     {item.label}
                   </span>
-                  {isActive && <span className="h-1 w-3 rounded-full bg-saffron mt-0.5" />}
                 </Link>
               </li>
             );
@@ -521,18 +523,26 @@ export function BottomNav() {
           {/* MORE */}
           <li className="flex-1 text-center">
             <button
+              type="button"
               onClick={() => setOpen(true)}
               aria-label="Open more navigation options"
               aria-expanded={open}
-              className={`focus-ring tap-scale flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 py-1 transition-colors duration-200 ${
-                open || moreActive ? "text-teal-900" : "text-teal-950/45 hover:text-teal-950/70"
+              className={`relative focus-ring tap-scale flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-colors duration-200 cursor-pointer ${
+                open || moreActive ? "text-teal-950" : "text-teal-950/50 hover:text-teal-950/75"
               }`}
             >
-              <span className={`transition-transform duration-200 ${open || moreActive ? "scale-110" : "scale-100"}`}>
+              {(open || moreActive) && (
+                <motion.span
+                  layoutId="bottomNavActivePill"
+                  transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                  className="absolute inset-x-1 inset-y-0.5 rounded-2xl bg-teal-950/8 ring-1 ring-teal-950/6"
+                  aria-hidden="true"
+                />
+              )}
+              <span className={`relative z-10 transition-transform duration-200 ${open || moreActive ? "scale-105 text-saffron-dark" : "scale-100"}`}>
                 <MenuIcon />
               </span>
-              <span className="text-[9px] font-bold tracking-wide">MORE</span>
-              {(open || moreActive) && <span className="nav-dot" />}
+              <span className="relative z-10 text-[9px] font-bold tracking-wide">MORE</span>
             </button>
           </li>
         </ul>
