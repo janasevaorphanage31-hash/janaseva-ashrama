@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Typecheck & Tests (PostgreSQL 16)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_local_password
+          POSTGRES_DB: janaseva_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://postgres:ci_local_password@127.0.0.1:5432/janaseva_ci
+      ADMIN_EMAIL: ci@janasevaashrama.org
+      ADMIN_PASSWORD: ci-test-password-placeholder
+      ADMIN_SESSION_SECRET: ci-test-session-secret-must-be-at-least-32-chars-long
+      ALLOW_DEMO_SEED: "true"
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Push Drizzle schema & sync tables
+        run: |
+          npx drizzle-kit push --force
+          npm run db:sync
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run unit & PostgreSQL integration tests
+        run: npm test
