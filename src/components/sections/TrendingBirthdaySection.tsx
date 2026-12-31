@@ -119,14 +119,14 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     kannada: "ವಿಶೇಷ ಚಿಕನ್ ಬಿರಿಯಾನಿ, ಕಬಾಬ್ ಮತ್ತು ಮೊಟ್ಟೆ ಭೋಜನ",
     cost: 7500,
     popular: true,
-    description: "A royal 1-time feast for all 25 boys featuring aromatic Bengaluru dum chicken biryani, hot crispy chicken kababs, boiled farm eggs, raita, and sweet dessert.",
-    servings: "Grand feast for all 25 resident boys (1 Time Meal)",
+    description: "A royal 1-time feast for all 25 resident children featuring aromatic Bengaluru dum chicken biryani, hot crispy chicken kababs, boiled farm eggs, raita, and sweet dessert.",
+    servings: "Grand feast for all 25 residents (1 Time Meal)",
     icon: "🍗",
     image: "/media/non-veg-biryani-feast.jpg?v=2",
     features: [
       "Aromatic Bengaluru Dum Chicken Biryani Rice",
       "Crispy hot Chicken Kababs with lemon & onions",
-      "Farm fresh boiled eggs for all 25 boys",
+      "Farm fresh boiled eggs for every child",
       "Onion raita, biryani salan gravy & sweet dessert",
       "Personalized WhatsApp prayer & singing blessing video",
       "Instant Form 10AC Section 80G tax exemption receipt",
@@ -140,8 +140,8 @@ export const TRENDING_BIRTHDAY_PACKAGES: BirthdayPackage[] = [
     tag: "👑 Complete 24h Seva",
     kannada: "ಸಂಪೂರ್ಣ ದಿನದ ಅನ್ನದಾನ ಹಾಗೂ ಪೋಷಣೆ",
     cost: 7501,
-    description: "Sponsor breakfast, cake, festive lunch with sweets, evening fruits, and dinner for the entire 24-hour cycle for all 25 boys.",
-    servings: "Full 24-hour Ashrama coverage for 25 boys",
+    description: "Sponsor breakfast, cake, festive lunch with sweets, evening fruits, and dinner for the entire 24-hour cycle for all 25 residents.",
+    servings: "Full 24-hour Ashrama coverage for 25 children",
     icon: "👑",
     image: "/media/real-birthday-family-visit.jpg",
     features: [
@@ -315,7 +315,7 @@ export function TrendingBirthdaySection({
         <div className="flex flex-col items-center justify-center text-center mb-3">
           <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-orange-500 px-3.5 sm:px-4.5 py-1.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-md glow-saffron animate-shimmer">
             <BirthdayCakeIcon className="h-4 w-4 text-white shrink-0" />
-            <span>Celebrate Your Birthday with 25 Orphaned Boys in Bengaluru</span>
+            <span>Celebrate Your Birthday with 25 Children in Bengaluru</span>
           </div>
 
           <p className="mt-2 text-[11px] sm:text-xs font-bold text-amber-900/80 uppercase tracking-widest">
@@ -326,7 +326,7 @@ export function TrendingBirthdaySection({
         <Head
           eyebrow="Heartfelt Seva · 100% Direct Allocation · Turahalli Bangalore"
           title="Turn Your Special Day into 25 Smiling Faces"
-          lead="A party lasts an evening. Feeding 25 resident boys steaming meals, cutting a cake, and hearing their sweet voices chant your name in morning prayers creates blessings that last a lifetime."
+          lead="A party lasts an evening. Feeding 25 resident children steaming meals, cutting a cake, and hearing their sweet voices chant your name in morning prayers creates blessings that last a lifetime."
         />
 
         {/* ── 2. TRUST HIGHLIGHT BAR ── */}
@@ -337,7 +337,7 @@ export function TrendingBirthdaySection({
             </span>
             <div className="min-w-0">
               <p className="font-extrabold text-teal-950 text-xs truncate">WhatsApp Video</p>
-              <p className="text-[10px] text-teal-950/60 font-medium truncate">Boys singing your name</p>
+              <p className="text-[10px] text-teal-950/60 font-medium truncate">Children singing your name</p>
             </div>
           </div>
 
@@ -347,7 +347,7 @@ export function TrendingBirthdaySection({
             </span>
             <div className="min-w-0">
               <p className="font-extrabold text-teal-950 text-xs truncate">Fresh Cake &amp; Feast</p>
-              <p className="text-[10px] text-teal-950/60 font-medium truncate">Served to 25 boys</p>
+              <p className="text-[10px] text-teal-950/60 font-medium truncate">Served to 25 residents</p>
             </div>
           </div>
 
@@ -394,7 +394,7 @@ export function TrendingBirthdaySection({
             {/* Header Inside Background Card */}
             <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-10">
               <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 border border-amber-300/40 px-3.5 sm:px-4.5 py-1.5 text-xs font-black uppercase tracking-wider text-amber-300 shadow-md mb-3">
-                <span>✨ 100% Direct Seva · 25 Boys in Turahalli, Bengaluru</span>
+                <span>✨ 100% Direct Seva · 25 Residents in Turahalli, Bengaluru</span>
               </div>
 
             <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-white leading-tight">
@@ -402,7 +402,7 @@ export function TrendingBirthdaySection({
             </h3>
 
             <p className="mt-1 font-display text-lg sm:text-xl md:text-2xl font-extrabold text-amber-300">
-              Transparent Birthday Packages for 25 Boys
+              Transparent Birthday Packages for 25 Children
             </p>
 
             <p className="mt-1.5 text-[11px] sm:text-xs font-bold text-amber-200/80 uppercase tracking-widest">
