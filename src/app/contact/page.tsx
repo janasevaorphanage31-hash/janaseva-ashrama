@@ -8,34 +8,34 @@ import { getSiteContentMap } from "@/lib/site-content";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us · Janaseva Ashrama Bangalore",
+  title: "Contact Janaseva Ashrama · +91 99803 59595 (10 AM–6 PM)",
   description:
-    "Contact Janaseva Ashrama in Turahalli, Bengaluru. Call, WhatsApp, email, or visit our children's home for meals & 80G tax receipts.",
+    "Call/WhatsApp +91 99803 59595 or visit Turahalli, South Bengaluru (Daily 10 AM–6 PM). Book Annadana meals, birthdays & get instant 80G.",
   alternates: {
     canonical: `${SITE.url}/contact`,
   },
   openGraph: {
-    title: "Contact Janaseva Ashrama · Bangalore Children's Home",
+    title: "Contact Janaseva Ashrama · +91 99803 59595 (10 AM–6 PM)",
     description:
-      "Reach out to Janaseva Ashrama in Turahalli, Bengaluru. Call or WhatsApp to visit, dedicate meals, or inquire about 80G tax receipts.",
+      "Call or WhatsApp +91 99803 59595 to visit our Turahalli, Bengaluru campus, dedicate meals, or get instant 80G receipts.",
     url: `${SITE.url}/contact`,
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/hero-star-hearts.jpg`,
+        url: `${SITE.url}/og-image.jpg`,
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "Contact Janaseva Ashrama Bangalore",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Janaseva Ashrama Bangalore",
-    description: "Call or message us on WhatsApp to schedule visits or dedicate meals.",
-    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
+    title: "Contact Janaseva Ashrama · +91 99803 59595",
+    description: "Call/WhatsApp +91 99803 59595 or visit Turahalli, Bengaluru (10 AM–6 PM daily).",
+    images: [`${SITE.url}/og-image.jpg`],
   },
 };
 

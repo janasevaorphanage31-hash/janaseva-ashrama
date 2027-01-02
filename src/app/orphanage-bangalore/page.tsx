@@ -9,9 +9,9 @@ import { BANGALORE_LOCALITIES } from "@/lib/locations-data";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Orphanage in Bangalore | Janaseva Ashrama (Turahalli)",
+  title: "Orphanage in Bangalore (Near Me) · Meals ₹101+ | 80G NGO",
   description:
-    "Govt JJ Act (KA18CH0242) registered orphanage in Bangalore nurturing 25 boys with daily meals, schooling & shelter. Form 10AC 80G tax-exempt NGO.",
+    "Visit Janaseva Ashrama (4.8★, 55 reviews) in South Bangalore. JJ Act (KA18CH0242) home for 25 boys — meals ₹101+, birthdays & 80G receipt.",
   keywords: [
     "orphanage in bangalore",
     "orphanage near me bangalore",
@@ -33,18 +33,18 @@ export const metadata: Metadata = {
     canonical: `${SITE.url}/orphanage-bangalore`,
   },
   openGraph: {
-    title: "Orphanage in Bangalore · Janaseva Ashrama",
+    title: "Orphanage in Bangalore (Near Me) · Meals ₹101+ | Janaseva Ashrama",
     description:
-      "Licensed children's home nurturing 25 resident boys in South Bangalore. Sponsor hot meals, education kits, and celebrate family milestones. 80G tax exemption.",
+      "Visit Janaseva Ashrama (4.8★, 55 reviews) in South Bangalore. Sponsor hot meals, education kits, and birthdays with instant 80G tax receipts.",
     url: `${SITE.url}/orphanage-bangalore`,
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: `${SITE.url}/media/hero-star-hearts.jpg`,
+        url: `${SITE.url}/og-image.jpg`,
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "Janaseva Ashrama Orphanage Bangalore",
       },
     ],
