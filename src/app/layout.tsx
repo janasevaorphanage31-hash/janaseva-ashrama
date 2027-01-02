@@ -91,8 +91,8 @@ export const metadata: Metadata = {
       {
         url: `${SITE.url}/media/hero-star-hearts.jpg`,
         secureUrl: `${SITE.url}/media/hero-star-hearts.jpg`,
-        width: 1200,
-        height: 675,
+        width: 1280,
+        height: 853,
         type: "image/jpeg",
         alt: "Original Photo of Janaseva Ashrama Campus & Resident Children Bengaluru",
       },
@@ -230,6 +230,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             identifier: SITE.jjActNumber,
             issuedBy: {
               "@type": "GovernmentOrganization",
+              "@id": `${SITE.url}/#gov-dcp-karnataka`,
               name: "Directorate of Child Protection, Government of Karnataka",
             },
             validThrough: "2030-03-26",
@@ -240,6 +241,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             identifier: SITE.urn,
             issuedBy: {
               "@type": "GovernmentOrganization",
+              "@id": `${SITE.url}/#gov-income-tax-india`,
               name: "Income Tax Department, Government of India",
             },
             validThrough: "2027-03-31",
@@ -250,6 +252,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             identifier: SITE.csrNumber,
             issuedBy: {
               "@type": "GovernmentOrganization",
+              "@id": `${SITE.url}/#gov-mca-india`,
               name: "Ministry of Corporate Affairs, Government of India",
             },
           },
@@ -267,8 +270,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               ],
             },
             recipient: {
-              "@type": "Organization",
-              name: SITE.name,
+              "@id": `${SITE.url}/#organization`,
             },
           },
           {
@@ -283,8 +285,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               ],
             },
             recipient: {
-              "@type": "Organization",
-              name: SITE.name,
+              "@id": `${SITE.url}/#organization`,
             },
           },
         ],
@@ -293,6 +294,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         "@type": ["Place", "ChildCare"],
         "@id": `${SITE.url}/#place`,
         name: `${SITE.name} Children's Home & Orphanage`,
+        url: SITE.url,
+        priceRange: "₹11 - ₹100,000",
         image: `${SITE.url}/media/hero-star-hearts.jpg`,
         hasMap: {
           "@type": "Map",
@@ -402,15 +405,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <TrackingScripts
-          metaPixelId={marketingConfig?.metaPixelId}
-          googleAdsId={marketingConfig?.googleAdsId}
-          googleAnalyticsId={marketingConfig?.googleAnalyticsId || process.env.NEXT_PUBLIC_GA4_ID}
-          googleAdsConversionLabel={marketingConfig?.googleAdsConversionLabel}
-          googleAdsCallLabel={marketingConfig?.googleAdsCallLabel}
-          googleAdsDirectionsLabel={marketingConfig?.googleAdsDirectionsLabel}
-          googleTagManagerId={marketingConfig?.googleTagManagerId}
-        />
         <script
           id="seo-geo-aeo-jsonld"
           type="application/ld+json"
@@ -420,6 +414,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
       </head>
       <body className="antialiased min-h-screen w-full max-w-full overflow-x-clip">
+        <TrackingScripts
+          metaPixelId={marketingConfig?.metaPixelId}
+          googleAdsId={marketingConfig?.googleAdsId}
+          googleAnalyticsId={marketingConfig?.googleAnalyticsId || process.env.NEXT_PUBLIC_GA4_ID}
+          googleAdsConversionLabel={marketingConfig?.googleAdsConversionLabel}
+          googleAdsCallLabel={marketingConfig?.googleAdsCallLabel}
+          googleAdsDirectionsLabel={marketingConfig?.googleAdsDirectionsLabel}
+          googleTagManagerId={marketingConfig?.googleTagManagerId}
+        />
         <AppleUiProvider>
           <CartProvider catalog={catalog}>
             <PWARegister />

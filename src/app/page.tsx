@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     absolute: "Janaseva Ashrama: Verified Orphanage in Bangalore | 80G NGO",
   },
   description:
-    "Support 25 orphaned children at Janaseva Ashrama, Bengaluru. Govt JJ Act (KA18CH0242) home offering Section 80G Form 10AC Annadana meals, birthdays & schooling.",
+    "Janaseva Ashrama, Bengaluru: Govt JJ Act (KA18CH0242) home for 25 boys. Section 80G tax-exempt Annadana meals, birthdays & schooling.",
   keywords: [
     "best ngo in bangalore",
     "verified orphanage in bangalore",
@@ -73,8 +73,8 @@ export default async function Home() {
           "@id": `${SITE.url}/#primaryimage`,
           url: `${SITE.url}/media/hero-star-hearts.jpg`,
           contentUrl: `${SITE.url}/media/hero-star-hearts.jpg`,
-          width: 1200,
-          height: 675,
+          width: 1280,
+          height: 853,
           caption: "Janaseva Ashrama Children's Home & Orphanage Campus in Turahalli, Bengaluru",
         },
       },

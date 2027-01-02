@@ -14,6 +14,10 @@ const securityHeaders = [
     value: "strict-origin-when-cross-origin",
   },
   {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin-allow-popups",
+  },
+  {
     key: "Permissions-Policy",
     value: "payment=*, camera=*, microphone=(), geolocation=(), otp-credentials=*, publickey-credentials-get=*",
   },
@@ -32,6 +36,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   cacheMaxMemorySize: 0,
   typescript: {
     ignoreBuildErrors: true,

@@ -382,7 +382,7 @@ export function CinematicHero({ content }: { content?: Partial<SiteContentMap> }
             <button
               type="button"
               onClick={toggleSound}
-              aria-label={isMuted ? "Unmute video sound" : "Mute video sound"}
+              aria-label={isMuted ? "Sound Off — unmute video" : "Sound On — mute video"}
               className="focus-ring tap-scale flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full border border-white/25 bg-black/75 px-2.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white shadow-lg transition cursor-pointer"
             >
               {isMuted ? (

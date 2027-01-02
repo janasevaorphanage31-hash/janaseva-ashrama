@@ -483,12 +483,14 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
               {/* Core Input Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-1">
                 <div>
-                  <label className="block text-xs font-bold text-teal-950 mb-1">
+                  <label htmlFor="volunteer-name" className="block text-xs font-bold text-teal-950 mb-1">
                     Your Full Name <span className="text-amber-600">*</span>
                   </label>
                   <input
+                    id="volunteer-name"
                     type="text"
                     required
+                    autoComplete="name"
                     placeholder="e.g. Ramesh Kumar"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -497,7 +499,7 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-teal-950 mb-1">
+                  <label htmlFor="volunteer-phone" className="block text-xs font-bold text-teal-950 mb-1">
                     WhatsApp Mobile Number <span className="text-amber-600">*</span>
                   </label>
                   <div className="relative">
@@ -505,8 +507,10 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
                       +91
                     </span>
                     <input
+                      id="volunteer-phone"
                       type="tel"
                       required
+                      autoComplete="tel"
                       placeholder="98765 43210"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -516,12 +520,14 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-teal-950 mb-1">
+                  <label htmlFor="volunteer-email" className="block text-xs font-bold text-teal-950 mb-1">
                     Email Address <span className="text-amber-600">*</span>
                   </label>
                   <input
+                    id="volunteer-email"
                     type="email"
                     required
+                    autoComplete="email"
                     placeholder="name@example.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -530,11 +536,13 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-teal-950 mb-1">
+                  <label htmlFor="volunteer-city" className="block text-xs font-bold text-teal-950 mb-1">
                     City / Locality
                   </label>
                   <input
+                    id="volunteer-city"
                     type="text"
+                    autoComplete="address-level2"
                     placeholder="e.g. Bengaluru (South, Jayanagar, etc.)"
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
@@ -543,10 +551,11 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-teal-950 mb-1">
+                  <label htmlFor="volunteer-handle" className="block text-xs font-bold text-teal-950 mb-1">
                     {currentPathway.handleLabel}
                   </label>
                   <input
+                    id="volunteer-handle"
                     type="text"
                     placeholder={currentPathway.placeholderHandle}
                     value={form.handleOrOrg}
@@ -556,10 +565,11 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-teal-950 mb-1">
+                  <label htmlFor="volunteer-slot" className="block text-xs font-bold text-teal-950 mb-1">
                     Weekend Slot Preference
                   </label>
                   <input
+                    id="volunteer-slot"
                     type="text"
                     placeholder="e.g. Saturday Mornings, Sunday Afternoons"
                     value={form.reach}
@@ -571,10 +581,11 @@ export function CommunityV2Section({ standalone = false }: { standalone?: boolea
 
               {/* Message / Motivation */}
               <div>
-                <label className="block text-xs font-bold text-teal-950 mb-1">
+                <label htmlFor="volunteer-message" className="block text-xs font-bold text-teal-950 mb-1">
                   Tell us a bit about why you want to volunteer (Optional):
                 </label>
                 <textarea
+                  id="volunteer-message"
                   rows={2}
                   placeholder="e.g. I want to help kids learn Spoken English and build confidence. I am free on Sundays..."
                   value={form.message}

@@ -477,7 +477,6 @@ export function HomeSectionsHub({
       <div className="space-y-0">
         {/* ── CHAPTER 1: SPONSOR 25 BOYS (OFFICIAL 5 SUPPORT TIERS - 90% FOCUS) ── */}
         <section id="section-tiers" className="scroll-mt-24 sm:scroll-mt-28">
-          <div id="official-tiers" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="tiers" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="sponsor" className="scroll-mt-24 sm:scroll-mt-28" />
           <OfficialSupportTiersSection
@@ -488,7 +487,6 @@ export function HomeSectionsHub({
 
         {/* ── CHAPTER 2: CELEBRATE BIRTHDAYS & MILESTONES ── */}
         <section id="section-celebrate" className="scroll-mt-24 sm:scroll-mt-28">
-          <div id="celebrate" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="birthday" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="birthdays" className="scroll-mt-24 sm:scroll-mt-28" />
           <TrendingBirthdaySection
@@ -500,7 +498,6 @@ export function HomeSectionsHub({
 
         {/* ── CHAPTER 3: DAILY NEEDS & GIVING CATALOG (ANNADANA) ── */}
         <section id="section-annadana" className="scroll-mt-24 sm:scroll-mt-28">
-          <div id="today" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="annadana" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="meals" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="food" className="scroll-mt-24 sm:scroll-mt-28" />
@@ -512,20 +509,16 @@ export function HomeSectionsHub({
 
         {/* ── CHAPTER 4: CAMPUS LIFE & DOCUMENTARY ── */}
         <section id="section-life" className="scroll-mt-24 sm:scroll-mt-28">
-          <div id="boys-gallery" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="life" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="gallery" className="scroll-mt-24 sm:scroll-mt-28" />
-          <div id="ashrama-life" className="scroll-mt-24 sm:scroll-mt-28" />
           <RealBoysGallerySection customMedia={approvedMedia} />
           <TodaySection updates={updates} mode="updates-only" />
-          <div id="documentary" className="scroll-mt-24 sm:scroll-mt-28" />
           <DocumentaryVideoSection chapters={siteContent?.docChapters} />
           <EmotionalQuotesSection quotes={siteContent?.quotes} />
         </section>
 
         {/* ── CHAPTER 5: VOLUNTEER & COMMUNITY OUTREACH ── */}
         <section id="section-community" className="scroll-mt-24 sm:scroll-mt-28">
-          <div id="volunteer" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="community" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="crew" className="scroll-mt-24 sm:scroll-mt-28" />
           <CommunityV2Section />
@@ -534,15 +527,13 @@ export function HomeSectionsHub({
 
         {/* ── CHAPTER 6: 80G TRUST, LEGAL ACCREDITATIONS & BANKING ── */}
         <section id="section-trust" className="scroll-mt-24 sm:scroll-mt-28">
-          <div id="transparency" className="scroll-mt-24 sm:scroll-mt-28" />
-          <div id="trust" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="80g" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="tax" className="scroll-mt-24 sm:scroll-mt-28" />
           <div id="bank" className="scroll-mt-24 sm:scroll-mt-28" />
           <TransparencySection docs={docs} />
           <TrustSection content={siteContent} />
           <VerifiedImpactSection metrics={metrics} totals={totals} />
-          <section id="faq" className="scroll-mt-14 py-10 md:py-16 bg-sand/35 w-full max-w-full overflow-hidden">
+          <section id="section-faq" className="scroll-mt-14 py-10 md:py-16 bg-sand/35 w-full max-w-full overflow-hidden">
             <Container>
               <DonationFAQ faqs={siteContent?.faqs} />
             </Container>
