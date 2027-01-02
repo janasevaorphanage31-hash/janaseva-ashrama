@@ -37,13 +37,23 @@ export function PublicSiteChrome({ children }: { children: ReactNode }) {
     );
   }
 
+  const skipLink = (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-teal-950 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-cream focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-saffron"
+    >
+      Skip to main content
+    </a>
+  );
+
   // Pure focused checkout experience: strictly omit floating drawers, sticky bars, toasts,
   // and bottom nav to eliminate any possibility of overlays intercepting mobile touch events.
   if (isCheckout) {
     return (
       <>
+        {skipLink}
         <SiteHeader />
-        <main className="w-full max-w-full min-w-0 overflow-x-clip">{children}</main>
+        <main id="main-content" className="w-full max-w-full min-w-0 overflow-x-clip">{children}</main>
         <SiteFooter />
       </>
     );
@@ -51,8 +61,9 @@ export function PublicSiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <>
+      {skipLink}
       <SiteHeader />
-      <main className="w-full max-w-full min-w-0 overflow-x-clip">{children}</main>
+      <main id="main-content" className="w-full max-w-full min-w-0 overflow-x-clip">{children}</main>
       <SiteFooter />
       <FloatingSocials />
       <ScrollToTopButton />
