@@ -89,20 +89,20 @@ export const metadata: Metadata = {
       "Caring for 25 resident boys with daily meals, schooling, and shelter in Bengaluru. Verified JJ Act KA18CH0242 & Form 10AC 80G tax benefit.",
     images: [
       {
+        url: `${SITE.url}/og-image.jpg`,
+        secureUrl: `${SITE.url}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Janaseva Ashrama Children's Home Bangalore — 25 Resident Boys",
+      },
+      {
         url: `${SITE.url}/media/hero-star-hearts.jpg`,
         secureUrl: `${SITE.url}/media/hero-star-hearts.jpg`,
         width: 1280,
         height: 853,
         type: "image/jpeg",
         alt: "Original Photo of Janaseva Ashrama Campus & Resident Children Bengaluru",
-      },
-      {
-        url: `${SITE.url}/og-image.jpg`,
-        secureUrl: `${SITE.url}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "Janaseva Ashrama Children's Home Bangalore",
       },
     ],
   },
@@ -111,7 +111,7 @@ export const metadata: Metadata = {
     title: "Janaseva Ashrama: Bangalore Orphanage & Children's Home",
     description:
       "Support 25 resident boys at Janaseva Ashrama Bangalore. Sponsor hot meals, education kits, and birthday celebrations. 80G tax-exempt & JJ Act registered.",
-    images: [`${SITE.url}/media/hero-star-hearts.jpg`],
+    images: [`${SITE.url}/og-image.jpg`],
   },
   alternates: {
     canonical: SITE.url,
