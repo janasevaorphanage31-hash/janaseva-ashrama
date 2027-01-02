@@ -252,7 +252,7 @@ export const SITE = {
     "https://maps.google.com/maps?cid=15646967695607809815&hl=en&z=16&output=embed",
   mapsRating: {
     ratingValue: "4.8",
-    reviewCount: "53",
+    reviewCount: "55",
   },
   taxExemption: "Provisional 80G Approval (Form 10AC, URN: AABTJ7431MF20231) · 12AA Certified · CSR Eligible (CSR00078800)",
   registeredTrust: "Child Care Institution (JJ Act KA18CH0242) · Registered Charitable Society (Karnataka) under Section 12AA/80G",
